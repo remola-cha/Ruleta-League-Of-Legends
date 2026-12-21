@@ -14680,6 +14680,8 @@
     }
 
     function bindEvents() {
+      let resetTourArmed = false;
+      let resetDefaultsArmed = false;
       // Selector de Modo de Juego (ARAM vs GRIETA)
       document.getElementById("gameModeAramBtn").addEventListener("click", () => switchGameMode("aram"));
       document.getElementById("gameModeGrietaBtn").addEventListener("click", () => switchGameMode("grieta"));
