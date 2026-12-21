@@ -443,6 +443,36 @@
       animation: spinSlow 1.05s linear infinite;
       box-shadow: 0 0 24px rgba(255, 204, 0, 0.28);
     }
+  
+    @keyframes stickIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes stickCheer {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      40% { transform: translateY(-10px) scale(1.06); }
+      70% { transform: translateY(-3px) scale(0.98); }
+    }
+    @keyframes stickDefeat {
+      0%, 100% { transform: translateY(2px) rotate(-3deg); }
+      50% { transform: translateY(4px) rotate(2deg); }
+    }
+    @keyframes crownBob {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-3px) rotate(4deg); }
+    }
+    .stickman-idle { animation: stickIdle 1.9s ease-in-out infinite; }
+    .stickman-win { animation: stickCheer 0.95s ease-in-out infinite; }
+    .stickman-lose { animation: stickDefeat 2.4s ease-in-out infinite; opacity: 0.72; }
+    .stickman-crown { animation: crownBob 1.8s ease-in-out infinite; transform-origin: center; }
+    .manager-item-card {
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .manager-item-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 204, 0, 0.48);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
   </style>
 </head>
 <body class="relative antialiased selection:bg-hexgold/30 selection:text-hexgoldlight">
@@ -536,6 +566,9 @@
         </button>
         <button id="openRulesBtn" class="rounded-xl border border-emerald-400/55 bg-emerald-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-emerald-100 hover:bg-emerald-500/30">
           📜 Reglas
+        </button>
+        <button id="openChangelogBtn" type="button" title="Ver versión y novedades de la página" class="rounded-xl border border-amber-300/55 bg-amber-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
+          ✨ v2026.13
         </button>
         <button id="openManagerBtn" class="rounded-xl border border-hexgold/50 bg-hexpanel px-3 py-2 text-xs sm:text-sm font-bold text-hexgold hover:bg-hexgold/15">
           ⚙️ Gestionar
@@ -1742,76 +1775,92 @@
   <!-- ========================================================= -->
   <!-- MODAL GESTOR / EDITOR DE RULETAS Y CAMPEONES              -->
   <!-- ========================================================= -->
-  <div id="managerModal" class="modal-backdrop-in fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
-    <div class="modal-pop-in hex-border flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl bg-hexpanel shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/20 px-6 py-4">
-        <div>
-          <h3 class="font-display text-xl font-bold text-hexgoldlight">⚙️ GESTOR / EDITOR DE RULETAS Y CAMPEONES</h3>
-          <p class="text-sm text-amber-200/75">Añade, modifica o elimina cualquier opción y edita la lista de campeones elegibles.</p>
+  <div id="managerModal" class="modal-backdrop-in fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-5 backdrop-blur-md">
+    <div class="modal-pop-in hex-border flex max-h-[93vh] w-full max-w-7xl flex-col overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#25150b] via-hexpanel to-[#140b06] shadow-[0_24px_80px_rgba(0,0,0,0.8)]">
+      <!-- Cabecera Moderna + Selector ARAM / GRIETA -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hexgold/20 bg-hexbg/60 px-6 py-4">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-hexgold/45 bg-hexgold/15 text-2xl shadow-inner">⚙️</div>
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-hexgold trufa-title-glow leading-tight">GESTOR DE RULETAS Y CAMPEONES</h3>
+            <p class="text-xs sm:text-sm text-amber-200/75">Edita opciones de <strong>ARAM Ruleta</strong> y <strong>Grieta Ruleta</strong> en un mismo lugar.</p>
+          </div>
+          <!-- Selector de Modo dentro del Gestor -->
+          <div class="inline-flex items-center rounded-2xl border border-hexgold/35 bg-hexbg p-1 shadow-inner">
+            <button id="managerModeAramBtn" type="button" class="rounded-xl px-3.5 py-1.5 font-display text-xs sm:text-sm font-bold transition">🌉 ARAM (3vs3)</button>
+            <button id="managerModeGrietaBtn" type="button" class="rounded-xl px-3.5 py-1.5 font-display text-xs sm:text-sm font-bold transition">🌲 GRIETA (5vs5)</button>
+          </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="exportCurrentWheelJsonBtn" class="rounded-xl border border-emerald-400/55 bg-emerald-500/15 px-3.5 py-2 text-sm font-bold text-emerald-100 hover:bg-emerald-500/30">💾 Exportar esta Ruleta</button>
-          <button id="exportJsonBtn" class="rounded-xl border border-hexcyan/50 bg-hexcyan/15 px-3.5 py-2 text-sm font-bold text-orange-100 hover:bg-hexcyan/30">💾 Exportar Todo</button>
-          <label class="cursor-pointer rounded-xl border border-hexgold/50 bg-hexgold/15 px-3.5 py-2 text-sm font-bold text-hexgoldlight hover:bg-hexgold/30">
-            📂 Importar JSON
+          <button id="exportCurrentWheelJsonBtn" class="rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-emerald-100 hover:bg-emerald-500/30">💾 Esta Ruleta</button>
+          <button id="exportJsonBtn" class="rounded-xl border border-hexcyan/50 bg-hexcyan/15 px-3 py-2 text-xs sm:text-sm font-bold text-orange-100 hover:bg-hexcyan/30">💾 Todo</button>
+          <label class="cursor-pointer rounded-xl border border-hexgold/50 bg-hexgold/15 px-3 py-2 text-xs sm:text-sm font-bold text-hexgoldlight hover:bg-hexgold/30 transition">
+            📂 Importar
             <input id="importJsonInput" type="file" accept=".json" class="hidden" />
           </label>
-          <button id="resetDefaultsBtn" class="rounded-xl border border-rose-500/60 bg-rose-950/70 px-3.5 py-2 text-sm font-bold text-rose-100 hover:bg-rose-900/80">🔄 Restaurar por defecto</button>
+          <button id="resetDefaultsBtn" class="rounded-xl border border-rose-500/60 bg-rose-950/70 px-3 py-2 text-xs sm:text-sm font-bold text-rose-100 hover:bg-rose-900/80">🔄 Restaurar</button>
           <button id="closeManagerBtn" class="rounded-xl border border-amber-200/25 bg-hexcard px-3.5 py-2 text-sm font-bold text-amber-100 hover:border-hexgold">✕</button>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/15 bg-hexbg/70 px-6 py-3">
+      <!-- Barra de Ruletas (1, 2, 3) + Nueva Opción -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/15 bg-hexbg/40 px-6 py-3">
         <div id="managerTabs" class="flex flex-wrap gap-2"></div>
-        <button id="managerNewItemBtn" class="rounded-xl border border-emerald-400/60 bg-emerald-500/20 px-4 py-2 text-sm font-bold text-emerald-100 hover:bg-emerald-500/35">+ Nueva Opción</button>
+        <button id="managerNewItemBtn" class="btn-trufa-primary rounded-xl px-4 py-2 font-display text-xs sm:text-sm font-bold">+ Nueva Opción</button>
       </div>
 
+      <!-- Cuerpo en 2 Columnas Espaciosas -->
       <div class="grid flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-12">
-        <!-- Lista -->
-        <div class="border-b border-amber-200/15 p-5 lg:col-span-7 lg:border-b-0 lg:border-r space-y-3">
+        <!-- Lista de opciones -->
+        <div class="border-b border-amber-200/15 p-5 sm:p-6 lg:col-span-7 lg:border-b-0 lg:border-r space-y-4">
           <div class="flex flex-wrap gap-2.5">
-            <input id="managerSearchInput" type="text" placeholder="Buscar opción o campeón..." class="flex-1 rounded-xl border border-amber-200/25 bg-hexbg px-4 py-2.5 text-sm text-white outline-none focus:border-hexgold" />
-            <select id="managerCategoryFilter" class="rounded-xl border border-amber-200/25 bg-hexbg px-4 py-2.5 text-sm text-amber-100 outline-none"></select>
+            <input id="managerSearchInput" type="text" placeholder="🔍 Buscar opción o campeón..." class="flex-1 rounded-2xl border border-amber-200/25 bg-hexbg/90 px-4 py-2.5 text-sm font-semibold text-white outline-none focus:border-hexgold" />
+            <select id="managerCategoryFilter" class="rounded-2xl border border-amber-200/25 bg-hexbg/90 px-4 py-2.5 text-sm font-bold text-amber-100 outline-none focus:border-hexgold"></select>
           </div>
-          <div id="managerItemsList" class="max-h-[54vh] space-y-2 overflow-y-auto pr-1"></div>
+          <div id="managerItemsList" class="max-h-[55vh] space-y-2.5 overflow-y-auto pr-1.5"></div>
         </div>
 
-        <!-- Formulario Editor Estructurado (protege filtros y formato) -->
-        <div class="p-5 lg:col-span-5 space-y-3.5 bg-hexbg/45">
-          <h4 id="editorFormTitle" class="font-display text-lg font-bold text-hexgold">➕ Añadir nueva opción</h4>
-
-          <div>
-            <label class="block text-xs font-extrabold uppercase text-amber-200/80 mb-1">Categoría / Filtro de esta ruleta</label>
-            <select id="editorCategorySelect" class="w-full rounded-xl border border-hexgold/40 bg-hexbg px-3.5 py-2.5 text-sm font-bold text-hexgoldlight outline-none focus:border-hexgold"></select>
-            <input id="editorCustomCategoryInput" type="text" class="mt-2 hidden w-full rounded-xl border border-hexcyan/50 bg-hexbg px-3.5 py-2 text-sm font-bold text-white outline-none focus:border-hexgold" placeholder="Escribe el nombre de la nueva categoría..." />
+        <!-- Formulario Editor Estructurado -->
+        <div class="p-5 sm:p-6 lg:col-span-5 space-y-4 bg-hexbg/50">
+          <div class="flex items-center justify-between border-b border-hexgold/15 pb-2.5">
+            <h4 id="editorFormTitle" class="font-display text-lg sm:text-xl font-bold text-hexgold">➕ Añadir nueva opción</h4>
+            <span id="managerModeActiveTag" class="rounded-lg border border-hexgold/40 bg-hexgold/15 px-2.5 py-0.5 text-[11px] font-extrabold text-hexgoldlight">🌉 ARAM</span>
           </div>
 
-          <div>
-            <label class="block text-xs font-extrabold uppercase text-amber-200/80 mb-1">Título / Condición principal</label>
-            <input id="editorItemTitle" type="text" class="w-full rounded-xl border border-amber-200/25 bg-hexbg px-3.5 py-2.5 text-sm font-semibold text-white outline-none focus:border-hexgold" placeholder="Ej: Academia de Combate (skin o campeón de esa línea)" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-extrabold uppercase text-amber-200/80 mb-1">Descripción / Detalle (opcional)</label>
-            <textarea id="editorItemDesc" rows="2" class="w-full rounded-xl border border-amber-200/25 bg-hexbg p-3 text-sm text-white outline-none focus:border-hexgold" placeholder="Ej: El primer equipo que logre esto gana un giro en Beneficios"></textarea>
-          </div>
-
-          <div class="rounded-xl border border-hexgold/30 bg-hexpanel/80 px-3.5 py-2.5 space-y-1">
-            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-hexgold/80">👁️ Vista previa (formato exacto del filtro)</span>
-            <p id="editorPreviewText" class="text-xs sm:text-sm font-semibold text-amber-100/85 break-words">Selecciona categoría y escribe la condición...</p>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-xs font-extrabold uppercase text-amber-200/80">Campeones elegibles (separados por comas, opcional)</label>
-              <span id="editorChampLiveCount" class="text-xs font-bold text-amber-200/75">0 campeones</span>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-200/80 mb-1.5">Categoría / Filtro</label>
+              <select id="editorCategorySelect" class="w-full rounded-2xl border border-hexgold/40 bg-hexbg px-4 py-2.5 text-sm font-bold text-hexgoldlight outline-none focus:border-hexgold"></select>
+              <input id="editorCustomCategoryInput" type="text" class="mt-2 hidden w-full rounded-2xl border border-hexcyan/50 bg-hexbg px-4 py-2 text-sm font-bold text-white outline-none focus:border-hexgold" placeholder="Escribe el nombre de la nueva categoría..." />
             </div>
-            <textarea id="editorChampsInput" rows="4" class="w-full rounded-xl border border-amber-200/25 bg-hexbg p-3 text-sm text-white outline-none focus:border-hexgold" placeholder="Ahri, Ezreal, Lux, Jinx, Thresh, Yasuo..."></textarea>
+
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-200/80 mb-1.5">Título / Condición principal</label>
+              <input id="editorItemTitle" type="text" class="w-full rounded-2xl border border-amber-200/25 bg-hexbg px-4 py-2.5 text-sm font-semibold text-white outline-none focus:border-hexgold" placeholder="Ej: Academia de Combate (skin o campeón de esa línea)" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-200/80 mb-1.5">Descripción / Detalle (opcional)</label>
+              <textarea id="editorItemDesc" rows="2" class="w-full rounded-2xl border border-amber-200/25 bg-hexbg p-3.5 text-sm text-white outline-none focus:border-hexgold" placeholder="Ej: El primer equipo que logre esto gana un giro en Beneficios"></textarea>
+            </div>
+
+            <div class="rounded-2xl border border-hexgold/30 bg-hexpanel/90 px-4 py-3 space-y-1">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-hexgold/80">👁️ Vista previa (formato exacto del filtro)</span>
+              <p id="editorPreviewText" class="text-xs sm:text-sm font-semibold text-amber-100/85 break-words">Selecciona categoría y escribe la condición...</p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-[11px] font-extrabold uppercase tracking-wider text-amber-200/80">Campeones elegibles (comas, opcional)</label>
+                <span id="editorChampLiveCount" class="rounded-lg bg-hexgold/15 px-2 py-0.5 text-[11px] font-bold text-hexgoldlight">0 campeones</span>
+              </div>
+              <textarea id="editorChampsInput" rows="3" class="w-full rounded-2xl border border-amber-200/25 bg-hexbg p-3.5 text-sm text-white outline-none focus:border-hexgold" placeholder="Ahri, Ezreal, Lux, Jinx, Thresh, Yasuo..."></textarea>
+            </div>
           </div>
 
           <div class="flex gap-2.5 pt-1">
-            <button id="editorSaveBtn" class="btn-trufa-primary flex-1 rounded-xl py-2.5 text-sm font-bold">💾 Guardar Opción</button>
-            <button id="editorCancelBtn" class="rounded-xl border border-amber-200/25 bg-hexcard px-4 py-2.5 text-sm font-semibold text-amber-100 hover:border-hexgold/50">Limpiar</button>
+            <button id="editorSaveBtn" class="btn-trufa-primary flex-1 rounded-2xl py-3 text-sm font-bold shadow-lg">💾 Guardar Opción</button>
+            <button id="editorCancelBtn" class="rounded-2xl border border-amber-200/25 bg-hexcard px-5 py-3 text-sm font-semibold text-amber-100 hover:border-hexgold/50">Limpiar</button>
           </div>
         </div>
       </div>
@@ -8493,6 +8542,7 @@
           waitingTeamId: "",
           registeredPlayers: [],
           discordUsers: {},
+          resetAt: 0,
           balanceByElo: true,
           departedPlayers: [],
           matchups: [],
@@ -8601,6 +8651,7 @@
             waitingTeamId: parsed.tournament.waitingTeamId || "",
             registeredPlayers: Array.isArray(parsed.tournament.registeredPlayers) ? parsed.tournament.registeredPlayers : [],
             discordUsers: (parsed.tournament.discordUsers && typeof parsed.tournament.discordUsers === "object") ? parsed.tournament.discordUsers : {},
+            resetAt: Number(parsed.tournament.resetAt) || 0,
             balanceByElo: typeof parsed.tournament.balanceByElo === "boolean" ? parsed.tournament.balanceByElo : true,
             departedPlayers: Array.isArray(parsed.tournament.departedPlayers) ? parsed.tournament.departedPlayers : [],
             matchups: Array.isArray(parsed.tournament.matchups) ? parsed.tournament.matchups : [],
@@ -14004,7 +14055,31 @@
       modal.classList.remove("flex");
     }
 
+    function syncManagerModeButtons() {
+      const isGrieta = activeGameMode === "grieta";
+      const aramBtn = document.getElementById("managerModeAramBtn");
+      const grietaBtn = document.getElementById("managerModeGrietaBtn");
+      const modeTag = document.getElementById("managerModeActiveTag");
+      if (aramBtn) {
+        aramBtn.className = isGrieta
+          ? "rounded-xl px-3.5 py-1.5 font-display text-xs sm:text-sm font-bold text-amber-100/70 hover:text-hexgoldlight transition"
+          : "rounded-xl px-3.5 py-1.5 font-display text-xs sm:text-sm font-bold bg-hexgold text-hexbg shadow-md transition";
+      }
+      if (grietaBtn) {
+        grietaBtn.className = isGrieta
+          ? "rounded-xl px-3.5 py-1.5 font-display text-xs sm:text-sm font-bold bg-emerald-400 text-hexbg shadow-md transition"
+          : "rounded-xl px-3.5 py-1.5 font-display text-xs sm:text-sm font-bold text-amber-100/70 hover:text-emerald-200 transition";
+      }
+      if (modeTag) {
+        modeTag.textContent = isGrieta ? "🌲 GRIETA 5VS5" : "🌉 ARAM 3VS3";
+        modeTag.className = isGrieta
+          ? "rounded-lg border border-emerald-400/45 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-200"
+          : "rounded-lg border border-hexgold/40 bg-hexgold/15 px-2.5 py-0.5 text-[11px] font-extrabold text-hexgoldlight";
+      }
+    }
+
     function renderManagerTabs() {
+      syncManagerModeButtons();
       const tabsEl = document.getElementById("managerTabs");
       if (!tabsEl) return;
       tabsEl.innerHTML = "";
@@ -15015,12 +15090,16 @@
         state.tournament.rewards = savedRewards;
         state.tournament.teamSize = savedSize;
         state.tournament.mode = savedMode;
+        state.tournament.resetAt = Date.now();
         ["w1", "w2", "w3"].forEach(id => { state.wheels[id].lastWinners = []; });
         updateCombinedBar();
         renderTournamentUI();
         updateActiveMatchBanner();
         saveState();
-        showToast("🗑️ Nuevo torneo iniciado (tarifas de Trufas conservadas).");
+        if (typeof window.TrufasCloud?.clearAllRegistrations === "function") {
+          window.TrufasCloud.clearAllRegistrations();
+        }
+        showToast("🗑️ Nuevo torneo iniciado. Jugadores devueltos al menú de inscripción.");
       });
 
       document.getElementById("tourRoundNameInput").addEventListener("input", e => {
@@ -15199,6 +15278,20 @@
 
       // Gestor / Editor de Ruletas
       document.getElementById("closeManagerBtn").addEventListener("click", closeManagerModal);
+      document.getElementById("managerModeAramBtn").addEventListener("click", () => {
+        if (activeGameMode !== "aram") switchGameMode("aram");
+        managerState.editingIndex = -1;
+        resetEditorForm();
+        renderManagerTabs();
+        renderManagerList();
+      });
+      document.getElementById("managerModeGrietaBtn").addEventListener("click", () => {
+        if (activeGameMode !== "grieta") switchGameMode("grieta");
+        managerState.editingIndex = -1;
+        resetEditorForm();
+        renderManagerTabs();
+        renderManagerList();
+      });
       document.getElementById("managerModal").addEventListener("click", e => {
         if (e.target.id === "managerModal") closeManagerModal();
       });
@@ -15345,7 +15438,7 @@
           <label class="block text-xs font-extrabold uppercase text-amber-200/80 mb-1">Usuario de Discord * <span class="font-normal normal-case text-amber-200/60">(para entregarte tus Trufas)</span></label>
           <input id="regDiscordInput" type="text" maxlength="36" required class="w-full rounded-xl border border-amber-200/25 bg-hexbg px-3.5 py-2.5 text-sm font-semibold text-white outline-none focus:border-emerald-400" placeholder="Ej: remolacha" />
         </div>
-        <div class="rounded-2xl border border-purple-400/35 bg-purple-950/25 p-3.5 space-y-2.5">
+        <div id="regSubBlock" class="rounded-2xl border border-purple-400/35 bg-purple-950/25 p-3.5 space-y-2.5">
           <label class="flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-purple-200 cursor-pointer">
             <input id="regIsSubCheck" type="checkbox" class="h-4 w-4 accent-purple-400" />
             🔄 Vengo de reemplazo / suplente
@@ -15400,6 +15493,7 @@
     let latestRegistrations = [];
     let registrationOpenRemote = true;
     let subRegistrationOpenRemote = true;
+    let remoteResetAt = 0;
 
     const ELO_LABEL_TO_ID = {
       "sin rango": "unranked", "unranked": "unranked",
@@ -15451,7 +15545,7 @@
 
     function canPublicSubmit(isSub) {
       if (isAdminUser) return true;
-      if (isSub) return registrationOpenRemote || subRegistrationOpenRemote;
+      if (isSub) return subRegistrationOpenRemote;
       return registrationOpenRemote;
     }
 
@@ -15462,7 +15556,10 @@
       submitRegistration: (entry) => canPublicSubmit(Boolean(entry?.isSub))
         ? push(ref(db, "registrations"), sanitizeFirebaseKeys(entry))
         : Promise.reject(new Error("REGISTRATIONS_CLOSED")),
-      removeRegistration: (id) => remove(ref(db, `registrations/${id}`))
+      removeRegistration: (id) => remove(ref(db, `registrations/${id}`)),
+      clearAllRegistrations: () => isAdminUser
+        ? Promise.allSettled(latestRegistrations.map(r => remove(ref(db, `registrations/${r.id}`))))
+        : Promise.resolve()
     };
     window.TrufasCloud = cloud;
 
@@ -15714,7 +15811,7 @@
         }
       }
       if (openRegBtn) openRegBtn.classList.toggle("hidden", !registrationOpenRemote);
-      if (openSubBtn) openSubBtn.classList.toggle("hidden", !(registrationOpenRemote || subRegistrationOpenRemote));
+      if (openSubBtn) openSubBtn.classList.toggle("hidden", !subRegistrationOpenRemote);
       if (closedHint) closedHint.classList.toggle("hidden", registrationOpenRemote);
 
       const modeBadge = document.getElementById("gameModeHeaderBadge")?.textContent || "ARAM RULETA";
@@ -15723,6 +15820,17 @@
 
       let mine = null;
       try { mine = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
+      const currentTourResetAt = Number(window.TrufasApp?.getState?.()?.tournament?.resetAt || remoteResetAt || 0);
+      if (mine && mine.name && currentTourResetAt > 0) {
+        const mineReset = Number(mine.tournamentResetAt || 0);
+        const mineCreated = Number(mine.createdAt || 0);
+        if (mineReset < currentTourResetAt && mineCreated < currentTourResetAt) {
+          try { localStorage.removeItem("trufas_my_registration_v1"); } catch {}
+          mine = null;
+          window.__trufasLastPublicResultKey = "";
+          closePublicEndResultModal();
+        }
+      }
 
       const welcomeCard = document.getElementById("publicWelcomeCard");
       const waitingCard = document.getElementById("publicWaitingCard");
@@ -16012,17 +16120,138 @@
       }
 
       if (nextRoundEl) nextRoundEl.textContent = nextLabel;
+      function buildStickmanSvg(side, mood, isLeader, colorHex) {
+        // side: 'blue' (mira derecha) | 'red' (mira izquierda)
+        // mood: 'idle' | 'win' | 'lose'
+        const flip = side === "red" ? 'transform="scale(-1,1) translate(-48,0)"' : "";
+        const crown = isLeader
+          ? `<g class="stickman-crown"><path d="M16 11 L19 4 L24 8 L29 4 L32 11 Z" fill="#ffcc00" stroke="#fff7de" stroke-width="1.2" stroke-linejoin="round"/></g>`
+          : "";
+        if (mood === "win") {
+          return `
+            <svg viewBox="0 0 48 64" class="h-14 w-11 mx-auto overflow-visible stickman-win">
+              ${crown}
+              <g ${flip} stroke="${colorHex}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <circle cx="24" cy="20" r="6.5" fill="#1d1109"/>
+                <path d="M21.5 21.5 Q24 24 26.5 21.5" stroke-width="1.8"/>
+                <line x1="24" y1="26.5" x2="24" y2="44"/>
+                <polyline points="24,31 14,22 10,16"/>
+                <polyline points="24,31 34,22 38,16"/>
+                <line x1="24" y1="44" x2="16" y2="59"/>
+                <line x1="24" y1="44" x2="32" y2="59"/>
+              </g>
+            </svg>`;
+        }
+        if (mood === "lose") {
+          return `
+            <svg viewBox="0 0 48 64" class="h-14 w-11 mx-auto overflow-visible stickman-lose">
+              ${crown}
+              <g ${flip} stroke="${colorHex}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <circle cx="24" cy="28" r="6.5" fill="#1d1109"/>
+                <path d="M21.5 31 Q24 28.5 26.5 31" stroke-width="1.8"/>
+                <line x1="24" y1="34.5" x2="24" y2="49"/>
+                <polyline points="24,39 16,46 14,52"/>
+                <polyline points="24,39 32,46 34,52"/>
+                <line x1="24" y1="49" x2="17" y2="60"/>
+                <line x1="24" y1="49" x2="31" y2="60"/>
+              </g>
+            </svg>`;
+        }
+        return `
+          <svg viewBox="0 0 48 64" class="h-14 w-11 mx-auto overflow-visible stickman-idle">
+            ${crown}
+            <g ${flip} stroke="${colorHex}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <circle cx="24" cy="21" r="6.5" fill="#1d1109"/>
+              <circle cx="26.5" cy="20" r="1" fill="${colorHex}"/>
+              <line x1="24" y1="27.5" x2="24" y2="45"/>
+              <polyline points="24,32 16,38 14,44"/>
+              <polyline points="24,32 33,35 39,30"/>
+              <line x1="24" y1="45" x2="17" y2="60"/>
+              <line x1="24" y1="45" x2="31" y2="60"/>
+            </g>
+          </svg>`;
+      }
+
+      function renderStickmenSquad(teamObj, side, mood) {
+        const players = Array.isArray(teamObj?.players) ? teamObj.players : [];
+        const colorHex = side === "blue" ? "#38bdf8" : "#fb7185";
+        if (!players.length) {
+          return `<span class="text-xs text-amber-200/60 italic">Por definir</span>`;
+        }
+        return `
+          <div class="flex flex-wrap items-end justify-center gap-2 sm:gap-3 pt-1">
+            ${players.map((p, idx) => {
+              const pName = typeof p === "string" ? p : (p?.name || "");
+              const isMe = pName.trim().toLowerCase() === myNameLow;
+              const isLdr = Boolean(p?.isLeader);
+              const delay = (idx * 0.16).toFixed(2);
+              return `
+                <div class="flex flex-col items-center w-16 sm:w-20" style="animation-delay:${delay}s">
+                  ${buildStickmanSvg(side, mood, isLdr, isMe ? "#ffcc00" : colorHex)}
+                  <span class="mt-0.5 max-w-full truncate rounded-md px-1.5 py-0.5 text-[10px] sm:text-[11px] font-bold ${isMe ? "bg-hexgold/25 text-hexgoldlight border border-hexgold/50" : "text-amber-100/85"}">${esc(pName)}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      // Si no hay próximo cruce pendiente, mostrar el último cruce jugado del equipo (para ver victoria/derrota animada)
+      let displayMatch = nextMatch;
+      if (!displayMatch) {
+        if (t.mode === "points") {
+          const playedMine = (t.leagueMatches || []).filter(m => m.played && (m.t1Id === myTeam.id || m.t2Id === myTeam.id));
+          if (playedMine.length) {
+            displayMatch = playedMine[playedMine.length - 1];
+            nextLabel = `Último resultado • Jornada ${displayMatch.round || displayMatch.jornada || 1}`;
+          }
+        } else {
+          const rounds = (Array.isArray(t.bracketRounds) && t.bracketRounds.length) ? t.bracketRounds : [];
+          for (let i = rounds.length - 1; i >= 0; i--) {
+            const m = (rounds[i].matchups || []).find(x => x.winnerId && (x.t1Id === myTeam.id || x.t2Id === myTeam.id));
+            if (m) { displayMatch = m; nextLabel = `Último resultado • ${rounds[i].name || "Ronda"}`; break; }
+          }
+        }
+      }
+
+      if (nextRoundEl) nextRoundEl.textContent = nextLabel;
       if (nextBodyEl) {
-        if (nextMatch) {
-          const n1 = getTeamName(nextMatch.t1Id, nextMatch.t1Placeholder);
-          const n2 = getTeamName(nextMatch.t2Id, nextMatch.t2Placeholder);
-          const is1 = nextMatch.t1Id === myTeam.id;
-          const is2 = nextMatch.t2Id === myTeam.id;
+        if (displayMatch) {
+          const tm1Obj = teams.find(x => x.id === displayMatch.t1Id) || null;
+          const tm2Obj = teams.find(x => x.id === displayMatch.t2Id) || null;
+          const n1 = getTeamName(displayMatch.t1Id, displayMatch.t1Placeholder);
+          const n2 = getTeamName(displayMatch.t2Id, displayMatch.t2Placeholder);
+          const is1 = displayMatch.t1Id === myTeam.id;
+          const is2 = displayMatch.t2Id === myTeam.id;
+          const mood1 = displayMatch.winnerId ? (displayMatch.winnerId === displayMatch.t1Id ? "win" : "lose") : "idle";
+          const mood2 = displayMatch.winnerId ? (displayMatch.winnerId === displayMatch.t2Id ? "win" : "lose") : "idle";
+
           nextBodyEl.innerHTML = `
-            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-              <span class="rounded-2xl border ${is1 ? "border-hexgold bg-sky-500/25 text-white shadow-[0_0_20px_rgba(255,204,0,0.2)]" : "border-sky-400/40 bg-sky-950/50 text-sky-100"} px-4 py-2 font-display text-lg sm:text-xl font-bold">🔵 ${esc(n1)}${is1 ? " ★" : ""}</span>
-              <span class="font-display text-xl font-bold text-hexgold">VS</span>
-              <span class="rounded-2xl border ${is2 ? "border-hexgold bg-rose-500/25 text-white shadow-[0_0_20px_rgba(255,204,0,0.2)]" : "border-rose-400/40 bg-rose-950/50 text-rose-100"} px-4 py-2 font-display text-lg sm:text-xl font-bold">🔴 ${esc(n2)}${is2 ? " ★" : ""}</span>
+            <div class="grid grid-cols-1 md:grid-cols-11 items-center gap-4">
+              <!-- Lado Azul -->
+              <div class="md:col-span-5 rounded-2xl border ${is1 ? "border-hexgold/80 bg-sky-950/55 shadow-[0_0_24px_rgba(255,204,0,0.16)]" : "border-sky-400/35 bg-sky-950/35"} p-3.5 space-y-2">
+                <div class="flex items-center justify-center gap-2">
+                  <span class="font-display text-base sm:text-lg font-bold text-sky-200">🔵 ${esc(n1)}${is1 ? " ★" : ""}</span>
+                  ${mood1 === "win" ? `<span class="rounded-lg bg-emerald-500/25 border border-emerald-400/60 px-2 py-0.5 text-[10px] font-extrabold text-emerald-200">🏆 VICTORIA</span>` : ""}
+                  ${mood1 === "lose" ? `<span class="rounded-lg bg-rose-500/20 border border-rose-400/50 px-2 py-0.5 text-[10px] font-extrabold text-rose-200">💀 DERROTA</span>` : ""}
+                </div>
+                ${renderStickmenSquad(tm1Obj, "blue", mood1)}
+              </div>
+
+              <!-- VS Central -->
+              <div class="md:col-span-1 flex flex-col items-center justify-center">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-hexgold/70 bg-hexgold/15 font-display text-base font-bold text-hexgold shadow-[0_0_18px_rgba(255,204,0,0.28)]">VS</span>
+              </div>
+
+              <!-- Lado Rojo -->
+              <div class="md:col-span-5 rounded-2xl border ${is2 ? "border-hexgold/80 bg-rose-950/55 shadow-[0_0_24px_rgba(255,204,0,0.16)]" : "border-rose-400/35 bg-rose-950/35"} p-3.5 space-y-2">
+                <div class="flex items-center justify-center gap-2">
+                  <span class="font-display text-base sm:text-lg font-bold text-rose-200">🔴 ${esc(n2)}${is2 ? " ★" : ""}</span>
+                  ${mood2 === "win" ? `<span class="rounded-lg bg-emerald-500/25 border border-emerald-400/60 px-2 py-0.5 text-[10px] font-extrabold text-emerald-200">🏆 VICTORIA</span>` : ""}
+                  ${mood2 === "lose" ? `<span class="rounded-lg bg-rose-500/20 border border-rose-400/50 px-2 py-0.5 text-[10px] font-extrabold text-rose-200">💀 DERROTA</span>` : ""}
+                </div>
+                ${renderStickmenSquad(tm2Obj, "red", mood2)}
+              </div>
             </div>
           `;
         } else if (myTeam.status === "bye") {
@@ -16172,7 +16401,7 @@
       }
 
       const allowIds = new Set([
-        "homeLogoBtn", "openRulesBtn", "cloudRegisterBtn", "cloudAdminBtn",
+        "homeLogoBtn", "openRulesBtn", "openChangelogBtn", "cloudRegisterBtn", "cloudAdminBtn",
         "cloudToggleRegOpenBtn", "cloudToggleSubOpenBtn"
       ]);
 
@@ -16182,7 +16411,8 @@
           el.closest("#trufasRegModal") ||
           el.closest("#trufasPublicPortal") ||
           el.closest("#rulesModal") ||
-          el.closest("#publicEndResultModal")
+          el.closest("#publicEndResultModal") ||
+          el.closest("#changelogModal")
         ) {
           el.disabled = false;
           el.style.opacity = "";
@@ -16228,9 +16458,15 @@
         if (eloSel && mine.elo) eloSel.value = normalizeEloId(mine.elo);
       }
 
+      const subBlockEl = document.getElementById("regSubBlock");
+      const allowSubNow = isAdminUser || subRegistrationOpenRemote;
       const mustBeSub = forceSub || (!registrationOpenRemote && subRegistrationOpenRemote && !isAdminUser);
+      if (subBlockEl) {
+        subBlockEl.classList.toggle("hidden", !allowSubNow);
+      }
       if (subChk && subBox) {
-        subChk.checked = mustBeSub || Boolean(mine?.isSub && forceSub);
+        subChk.checked = allowSubNow ? (mustBeSub || Boolean(mine?.isSub && forceSub)) : false;
+        subChk.disabled = mustBeSub && !isAdminUser;
         subBox.classList.toggle("hidden", !subChk.checked);
       }
       if (subForIn && !subForIn.value && mine?.subFor) subForIn.value = mine.subFor;
@@ -16432,7 +16668,7 @@
         };
         const pushedRef = await cloud.submitRegistration(regPayload);
         try {
-          localStorage.setItem("trufas_my_registration_v1", JSON.stringify({ id: pushedRef?.key || "", ...regPayload }));
+          localStorage.setItem("trufas_my_registration_v1", JSON.stringify({ id: pushedRef?.key || "", tournamentResetAt: remoteResetAt, ...regPayload }));
         } catch {}
         status.className = "text-xs font-bold text-emerald-300";
         status.textContent = "¡Inscripción enviada! Pasando a tu pantalla de espera...";
@@ -16520,6 +16756,27 @@
       if (typeof data.subRegistrationOpen === "boolean") {
         subRegistrationOpenRemote = data.subRegistrationOpen;
       }
+      const incomingResetAt = Number(data?.tournament?.resetAt || 0);
+      if (incomingResetAt > 0) {
+        remoteResetAt = incomingResetAt;
+      }
+      if (!isAdminUser && incomingResetAt > 0) {
+        try {
+          const mine = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null");
+          if (mine && mine.name) {
+            const mineReset = Number(mine.tournamentResetAt || 0);
+            const mineCreated = Number(mine.createdAt || 0);
+            if (mineReset < incomingResetAt && mineCreated < incomingResetAt) {
+              localStorage.removeItem("trufas_my_registration_v1");
+              window.__trufasLastPublicResultKey = "";
+              closePublicEndResultModal();
+              if (typeof window.showToast === "function") {
+                window.showToast("🔄 El organizador ha reiniciado el torneo. ¡Ya puedes volver a inscribirte!");
+              }
+            }
+          }
+        } catch {}
+      }
       if (!isAdminUser) {
         isApplyingRemote = true;
         try {
@@ -16595,6 +16852,160 @@
       </div>
     </div>
   </div>
+
+
+  <!-- ========================================================= -->
+  <!-- MODAL DE VERSIÓN Y NOVEDADES (CHANGELOG)                  -->
+  <!-- ========================================================= -->
+  <div id="changelogModal" class="modal-backdrop-in fixed inset-0 z-[97] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
+    <div class="modal-pop-in hex-border flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#28160c] via-hexpanel to-[#120a05] shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
+      <!-- Cabecera -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hexgold/25 bg-hexbg/65 px-6 py-4">
+        <div class="flex items-center gap-3.5">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-hexgold/50 bg-hexgold/15 text-2xl shadow-inner">✨</div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-hexgold trufa-title-glow">NOTAS DE VERSIÓN</h3>
+              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.13 • Actual</span>
+            </div>
+            <p class="text-xs sm:text-sm text-amber-200/75">Año 2026 • Todas las mejoras, cambios y arreglos de la plataforma Somos Trufas.</p>
+          </div>
+        </div>
+        <button id="closeChangelogTopBtn" type="button" class="rounded-xl border border-amber-200/25 bg-hexcard px-3.5 py-1.5 text-sm font-bold text-amber-100 hover:border-hexgold">✕</button>
+      </div>
+
+      <!-- Cuerpo con historial de versiones -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-5">
+
+        <!-- VERSIÓN ACTUAL: v2026.13 -->
+        <article class="rounded-2xl border-2 border-hexgold/50 bg-hexbg/80 p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.13</span>
+              <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2.5 py-0.5 text-[11px] font-extrabold text-hexgoldlight">NUEVA</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🔧 Arreglado</span>
+              <span>Al pulsar <strong>🗑️ Nuevo Torneo</strong>, los jugadores que estaban inscritos salen automáticamente del torneo anterior y regresan al <strong>menú principal</strong> listos para volver a inscribirse (sin quedarse atascados en espera).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span>Nueva ventana de <strong>Notas de Versión (v2026.13)</strong> accesible desde la barra superior para consultar novedades, mejoras y arreglos en cualquier momento.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/50 bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">⚡ Mejorado</span>
+              <span>Limpieza automática de inscripciones pendientes en tiempo real cuando el organizador inicia un torneo desde cero.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.12 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/15 pb-2">
+            <span class="font-display text-base sm:text-lg font-bold text-hexgoldlight">v2026.12</span>
+            <span class="text-xs font-semibold text-amber-200/60">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/45 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span><strong>Personitas animadas (palitos)</strong> enfrentadas en tu próximo cruce con corona animada 👑 para el Líder y animaciones de Victoria 🏆 y Derrota 💀.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexcyan/45 bg-hexcyan/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-orange-200">✏️ Modificado</span>
+              <span><strong>Rework del Gestor de Ruletas:</strong> diseño más moderno y espacioso con selector integrado para editar tanto <strong>ARAM (3vs3)</strong> como <strong>Grieta (5vs5)</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/45 bg-rose-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🔧 Arreglado</span>
+              <span>Bloqueo estricto del registro de reemplazos cuando el organizador apaga el interruptor <strong>🔄 Reemplazos: OFF</strong>.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.11 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/15 pb-2">
+            <span class="font-display text-base sm:text-lg font-bold text-hexgoldlight">v2026.11</span>
+            <span class="text-xs font-semibold text-amber-200/60">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/45 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span>Apartado <strong>🎡 Ruletas de tu Partida (En Vivo)</strong> y contador de <strong>🪙 Trufas aseguradas / premio final</strong> dentro de la ficha del jugador.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/45 bg-hexgold/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">⚡ Mejorado</span>
+              <span>Control automático de <strong>disparidad de Elo (±1 rango o Suplente de Staff)</strong> al reemplazar jugadores para evitar partidas desbalanceadas.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.10 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/15 pb-2">
+            <span class="font-display text-base sm:text-lg font-bold text-hexgoldlight">v2026.10</span>
+            <span class="text-xs font-semibold text-amber-200/60">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/45 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span>Portal completo para jugadores con bienvenida, pantalla de espera animada, pase de equipo, pantalla final de Victoria/Derrota y Discord obligatorio para Trufas.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/45 bg-rose-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🔧 Arreglado</span>
+              <span>Restaurados los botones de prueba (<strong>+1 / +6</strong>), doble confirmación de <strong>Nuevo Torneo</strong> y <strong>Restaurar por defecto</strong>.</span>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+
+      <!-- Pie -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-amber-200/20 bg-hexbg/75 px-6 py-4">
+        <span class="text-xs font-semibold text-amber-200/70">Somos Trufas • ARAM Ruleta &amp; Grieta Ruleta</span>
+        <button id="closeChangelogFooterBtn" type="button" class="btn-trufa-primary rounded-xl px-6 py-2.5 font-display text-sm font-bold">¡Entendido!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initChangelogModal() {
+      const APP_VERSION = "2026.13";
+      const SEEN_KEY = "trufas_seen_version_v1";
+      const modal = document.getElementById("changelogModal");
+      const openBtn = document.getElementById("openChangelogBtn");
+      const closeTop = document.getElementById("closeChangelogTopBtn");
+      const closeFooter = document.getElementById("closeChangelogFooterBtn");
+
+      function openChangelog() {
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+      function closeChangelog() {
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        try { localStorage.setItem(SEEN_KEY, APP_VERSION); } catch {}
+      }
+
+      openBtn?.addEventListener("click", openChangelog);
+      closeTop?.addEventListener("click", closeChangelog);
+      closeFooter?.addEventListener("click", closeChangelog);
+      modal?.addEventListener("click", (e) => {
+        if (e.target === modal) closeChangelog();
+      });
+
+      // Mostrar automáticamente una vez por versión nueva
+      try {
+        if (localStorage.getItem(SEEN_KEY) !== APP_VERSION) {
+          setTimeout(openChangelog, 350);
+        }
+      } catch {}
+    })();
+  </script>
 
 </body>
 </html>
