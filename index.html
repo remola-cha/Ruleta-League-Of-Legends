@@ -15079,11 +15079,23 @@
     let latestRegistrations = [];
     let registrationOpenRemote = true;
 
+    function sanitizeFirebaseKeys(val) {
+      if (Array.isArray(val)) return val.map(sanitizeFirebaseKeys);
+      if (val !== null && typeof val === "object") {
+        const out = {};
+        for (const [k, v] of Object.entries(val)) {
+          const safeKey = String(k || "_").replace(/[.#$\/\[\]]/g, "_").trim() || "_";
+          out[safeKey] = sanitizeFirebaseKeys(v);
+        }
+        return out;
+      }
+      return val;
+    }
     const cloud = {
       loginAdmin: (email, pass) => signInWithEmailAndPassword(auth, email, pass),
       logoutAdmin: () => signOut(auth),
-      publishTournament: (payload) => isAdminUser ? set(ref(db, "tournament"), payload) : Promise.resolve(),
-      submitRegistration: (entry) => push(ref(db, "registrations"), entry),
+      publishTournament: (payload) => isAdminUser ? set(ref(db, "tournament"), sanitizeFirebaseKeys(payload)) : Promise.resolve(),
+      submitRegistration: (entry) => push(ref(db, "registrations"), sanitizeFirebaseKeys(entry)),
       removeRegistration: (id) => remove(ref(db, `registrations/${id}`))
     };
     window.TrufasCloud = cloud;
