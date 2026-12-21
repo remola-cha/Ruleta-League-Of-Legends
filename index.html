@@ -1,6 +1,54 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+  import { getDatabase, ref, set, push, onValue, remove } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCnRacGtI7VoZCMMZoRsNwRpWhilBMVSc", //[cite: 24]
+    authDomain: "ruleta-league-of-legends.firebaseapp.com", //[cite: 24]
+    databaseURL: "https://ruleta-league-of-legends-default-rtdb.europe-west1.firebasedatabase.app", //
+    projectId: "ruleta-league-of-legends", //[cite: 24]
+    storageBucket: "ruleta-league-of-legends.firebasestorage.app", //[cite: 24]
+    messagingSenderId: "142326758612", //[cite: 24]
+    appId: "1:142326758612:web:46of4aa4612523c5b56ab5" //[cite: 24]
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  window.TrufasCloud = {
+    auth,
+    db,
+    loginAdmin: (email, pass) => signInWithEmailAndPassword(auth, email, pass),
+    logoutAdmin: () => signOut(auth),
+    onAdminChange: (cb) => onAuthStateChanged(auth, cb),
+    publishTournamentState: (payload) => set(ref(db, "tournament"), payload),
+    watchTournamentState: (cb) => onValue(ref(db, "tournament"), snap => cb(snap.val())),
+    submitDiscordRegistration: ({ name, elo, discord = "" }) => {
+      const cleanName = String(name || "").trim().slice(0, 32);
+      const cleanElo = String(elo || "Sin clasificar").trim().slice(0, 24);
+      const cleanDiscord = String(discord || "").trim().slice(0, 32);
+      if (cleanName.length < 2) return Promise.reject(new Error("Nombre muy corto"));
+      const itemRef = push(ref(db, "registrations"));
+      return set(itemRef, {
+        name: cleanName,
+        elo: cleanElo,
+        discord: cleanDiscord,
+        createdAt: Date.now()
+      });
+    },
+    watchRegistrations: (cb) => onValue(ref(db, "registrations"), snap => {
+      const raw = snap.val() || {};
+      const list = Object.entries(raw).map(([id, v]) => ({ id, ...v }));
+      cb(list);
+    }),
+    removeRegistration: (id) => remove(ref(db, `registrations/${id}`))
+  };
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Somos Trufas — ARAM Ruleta &amp; Grieta Ruleta</title>
