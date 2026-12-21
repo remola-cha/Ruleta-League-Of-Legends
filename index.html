@@ -1,6 +1,91 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <!-- Barra flotante / modal mínimo de Trufas Cloud -->
+<div id="trufasCloudBar" style="position:fixed;bottom:16px;left:16px;z-index:90;display:flex;gap:8px;align-items:center;">
+  <button id="openRegModalBtn" type="button" style="padding:10px 14px;border-radius:12px;border:1px solid #34d399;background:#064e3b;color:#ecfdf5;font-weight:800;cursor:pointer;">📝 Inscribirme</button>
+  <button id="openAdminLoginBtn" type="button" style="padding:10px 14px;border-radius:12px;border:1px solid #ffcc00;background:#1d1109;color:#ffcc00;font-weight:800;cursor:pointer;">🔐 Admin</button>
+</div>
+
+<div id="trufasRegModal" style="display:none;position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:16px;">
+  <div style="width:100%;max-width:420px;background:#1d1109;border:1px solid #ffcc00;border-radius:20px;padding:20px;color:#fff7de;">
+    <h3 style="margin:0 0 10px;font-size:20px;">Inscripción al Torneo</h3>
+    <input id="regName" placeholder="Nombre en LoL / Apodo" style="width:100%;margin-bottom:8px;padding:10px;border-radius:10px;background:#120a05;color:#fff;border:1px solid rgba(255,204,0,.35);" />
+    <input id="regElo" placeholder="Elo (ej. Platino, Oro, Bronce)" style="width:100%;margin-bottom:8px;padding:10px;border-radius:10px;background:#120a05;color:#fff;border:1px solid rgba(255,204,0,.35);" />
+    <input id="regDiscord" placeholder="Usuario de Discord (opcional)" style="width:100%;margin-bottom:12px;padding:10px;border-radius:10px;background:#120a05;color:#fff;border:1px solid rgba(255,204,0,.35);" />
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button id="closeRegModalBtn" type="button" style="padding:9px 14px;border-radius:10px;background:#2c1a0e;color:#fff;border:0;cursor:pointer;">Cerrar</button>
+      <button id="submitRegBtn" type="button" style="padding:9px 14px;border-radius:10px;background:#ffcc00;color:#1a0e07;font-weight:800;border:0;cursor:pointer;">Enviar</button>
+    </div>
+    <p id="regStatusMsg" style="margin:10px 0 0;font-size:13px;color:#6ee7b7;"></p>
+  </div>
+</div>
+
+<script type="module">
+  const cloud = window.TrufasCloud;
+  const regModal = document.getElementById("trufasRegModal");
+  const adminBtn = document.getElementById("openAdminLoginBtn");
+  const openRegBtn = document.getElementById("openRegModalBtn");
+
+  openRegBtn?.addEventListener("click", () => {
+    document.getElementById("regStatusMsg").textContent = "";
+    regModal.style.display = "flex";
+  });
+  document.getElementById("closeRegModalBtn")?.addEventListener("click", () => {
+    regModal.style.display = "none";
+  });
+  document.getElementById("submitRegBtn")?.addEventListener("click", async () => {
+    const status = document.getElementById("regStatusMsg");
+    try {
+      await cloud.submitDiscordRegistration({
+        name: document.getElementById("regName").value,
+        elo: document.getElementById("regElo").value,
+        discord: document.getElementById("regDiscord").value
+      });
+      status.textContent = "✅ Inscripción enviada. Ya le aparecerá al organizador.";
+      document.getElementById("regName").value = "";
+      document.getElementById("regDiscord").value = "";
+    } catch (e) {
+      status.style.color = "#fca5a5";
+      status.textContent = "⚠️ Revisa el nombre (mínimo 2 caracteres).";
+    }
+  });
+
+  function applyPublicLock(isAdmin) {
+    document.querySelectorAll("button, input, select, textarea").forEach(el => {
+      if (el.closest("#trufasCloudBar") || el.closest("#trufasRegModal")) return;
+      if (["homeLogoBtn","navHomeBtn","navWheelsBtn","navTournamentBtn","gameModeAramBtn","gameModeGrietaBtn","tabBtnLive","tabBtnTeams","tabBtnSanctions","tabBtnRewards"].includes(el.id)) return;
+      el.disabled = !isAdmin;
+      el.style.opacity = isAdmin ? "" : "0.55";
+    });
+  }
+
+  cloud?.onAdminChange(user => {
+    if (user) {
+      adminBtn.textContent = "🔓 Salir Admin";
+      applyPublicLock(true);
+      cloud.watchRegistrations(list => console.log("Inscritos:", list));
+    } else {
+      adminBtn.textContent = "🔐 Admin";
+      applyPublicLock(false);
+    }
+  });
+
+  adminBtn?.addEventListener("click", async () => {
+    if (cloud.auth.currentUser) {
+      await cloud.logoutAdmin();
+      return;
+    }
+    const email = prompt("Correo de Admin:");
+    const pass = prompt("Contraseña de Admin:");
+    if (!email || !pass) return;
+    try {
+      await cloud.loginAdmin(email, pass);
+    } catch {
+      alert("Credenciales incorrectas.");
+    }
+  });
+</script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
   import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
