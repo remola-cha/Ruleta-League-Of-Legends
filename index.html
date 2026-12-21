@@ -15930,13 +15930,14 @@
       const rConsol = Math.max(0, Number(t.rewards?.consolation ?? 10000));
       const fmtT = (n) => Number(n || 0).toLocaleString("en-US");
 
+      const isTourFinished = t.mode === "points" ? Boolean(t.leagueFinalized && t.championTeamId) : Boolean(t.championTeamId);
       let myTrufasHtml = "";
       let myFinalTrufasText = "";
       if (myPlayerObj?.isStaffSub) {
         myTrufasHtml = `<span class="text-purple-200 font-extrabold">0 Trufas</span> <span class="text-[11px] text-purple-200/80">(🛡️ Suplente de Staff)</span>`;
         myFinalTrufasText = "0 Trufas (🛡️ Suplente de Staff)";
-      } else if (t.championTeamId) {
-        if (t.championTeamId === myTeam.id) {
+      } else if (isTourFinished) {
+        if (isTourFinished && t.championTeamId === myTeam.id) {
           myTrufasHtml = `<span class="text-hexgold font-extrabold">🥇 ${fmtT(rFirst)} Trufas</span> <span class="text-[11px] text-amber-200/80">(1.er Lugar)</span>`;
           myFinalTrufasText = `🥇 ${fmtT(rFirst)} Trufas (1.er Lugar)`;
         } else if (t.runnerUpTeamId === myTeam.id) {
@@ -15975,14 +15976,16 @@
       const w1Winners = Array.isArray(st?.wheels?.w1?.lastWinners) ? st.wheels.w1.lastWinners : [];
       const w2Winners = Array.isArray(st?.wheels?.w2?.lastWinners) ? st.wheels.w2.lastWinners : [];
       const w3Winners = Array.isArray(st?.wheels?.w3?.lastWinners) ? st.wheels.w3.lastWinners : [];
-      const assignedCond = t.teamConditions?.[myTeam.id] || "";
+      const rawCond = t.teamConditions?.[myTeam.id];
+      const assignedR1 = typeof rawCond === "string" ? rawCond : (rawCond?.r1 || "");
+      const assignedR2 = (rawCond && typeof rawCond === "object") ? (rawCond.r2 || "") : "";
 
       if (wheelsPill) {
         wheelsPill.textContent = isInActiveMatch ? "🔴 Tu partida está en vivo" : "Esperando tu turno";
       }
       if (w1El) {
-        if (assignedCond) {
-          w1El.textContent = assignedCond;
+        if (assignedR1) {
+          w1El.textContent = assignedR1;
         } else if (isInActiveMatch && w1Winners.length) {
           w1El.textContent = w1Winners.length >= 2 ? (isT1Active ? w1Winners[0] : w1Winners[1]) : w1Winners[0];
         } else {
@@ -15990,7 +15993,9 @@
         }
       }
       if (w2El) {
-        if (isInActiveMatch && w2Winners.length) {
+        if (assignedR2) {
+          w2El.textContent = assignedR2;
+        } else if (isInActiveMatch && w2Winners.length) {
           w2El.textContent = w2Winners.join(" • ");
         } else if (w2Winners.length) {
           w2El.textContent = `Última misión en sala: ${w2Winners[0]}`;
@@ -16058,7 +16063,7 @@
 
       // Banner y Modal de Victoria / Derrota cuando ya hay campeón
       const finishedBanner = document.getElementById("publicFinishedBanner");
-      const champTeam = t.championTeamId ? teams.find(x => x.id === t.championTeamId) : null;
+      const champTeam = (isTourFinished && t.championTeamId) ? teams.find(x => x.id === t.championTeamId) : null;
       if (finishedBanner) {
         if (champTeam) {
           const isWinner = champTeam.id === myTeam.id;
