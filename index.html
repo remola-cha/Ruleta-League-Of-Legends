@@ -704,6 +704,31 @@
         <div id="publicNextMatchBody" class="text-center py-2"></div>
       </div>
 
+      <!-- Ruletas Activas de tu Partida (Condición, Misión y Beneficio) -->
+      <div id="publicActiveWheelsCard" class="hex-border-emerald rounded-3xl bg-hexpanel/95 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-400/20 pb-3">
+          <div>
+            <h4 class="font-display text-lg sm:text-xl font-bold text-emerald-300">🎡 RULETAS DE TU PARTIDA (EN VIVO)</h4>
+            <p class="text-xs text-amber-200/70">Condición, Misión y Beneficio activos asignados a tu equipo.</p>
+          </div>
+          <span id="publicWheelsLivePill" class="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-extrabold text-emerald-200">En vivo</span>
+        </div>
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div class="rounded-2xl border border-hexgold/35 bg-hexbg/85 p-4 space-y-1.5">
+            <span class="inline-block rounded-lg bg-hexgold/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-hexgold">1. Condición (Pre-Pick)</span>
+            <p id="publicWheel1Text" class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-relaxed">Sin girar aún...</p>
+          </div>
+          <div class="rounded-2xl border border-hexcyan/35 bg-hexbg/85 p-4 space-y-1.5">
+            <span class="inline-block rounded-lg bg-hexcyan/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-hexcyan">2. Misión (En Partida)</span>
+            <p id="publicWheel2Text" class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-relaxed">Sin girar aún...</p>
+          </div>
+          <div class="rounded-2xl border border-emerald-400/35 bg-hexbg/85 p-4 space-y-1.5">
+            <span class="inline-block rounded-lg bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-emerald-300">3. Beneficio</span>
+            <p id="publicWheel3Text" class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-relaxed">Ninguno aún...</p>
+          </div>
+        </div>
+      </div>
+
       <!-- Tabla / Bracket del Torneo -->
       <div class="hex-border rounded-3xl bg-hexpanel/95 p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/15 pb-3">
@@ -1877,6 +1902,7 @@
           <input id="replaceNewPlayerInput" type="text" class="flex-1 rounded-xl border border-amber-200/30 bg-hexbg px-4 py-3 text-base font-bold text-white outline-none focus:border-hexgold" placeholder="Escribe el nombre del nuevo jugador..." />
           <select id="replaceNewPlayerEloSelect" class="rounded-xl border border-amber-200/30 bg-hexbg px-3.5 py-3 text-sm font-bold text-hexgoldlight outline-none focus:border-hexgold sm:w-48"></select>
         </div>
+        <div id="replaceEloCheckBox" class="hidden rounded-2xl border px-4 py-3 text-xs sm:text-sm font-bold leading-relaxed"></div>
 
         <label class="flex items-start gap-3 cursor-pointer rounded-2xl border-2 border-purple-400/45 bg-purple-950/35 p-4 transition hover:border-purple-300">
           <input id="replaceIsStaffSubCheck" type="checkbox" class="mt-1 h-5 w-5 accent-purple-400" />
@@ -12493,8 +12519,14 @@
       document.getElementById("replaceReasonNoteInput").value = "";
       document.getElementById("replaceNewPlayerInput").value = "";
       const repEloSel = document.getElementById("replaceNewPlayerEloSelect");
-      if (repEloSel) repEloSel.innerHTML = getEloOptionsHtml("unranked");
-      document.getElementById("replaceIsStaffSubCheck").checked = false;
+      if (repEloSel) {
+        repEloSel.innerHTML = getEloOptionsHtml(pl.elo || "gold");
+        repEloSel.onchange = updateReplaceEloWarning;
+      }
+      const staffChkEl = document.getElementById("replaceIsStaffSubCheck");
+      staffChkEl.checked = false;
+      staffChkEl.onchange = updateReplaceEloWarning;
+      updateReplaceEloWarning();
 
       const leaderBox = document.getElementById("replaceLeaderBox");
       const leaderSel = document.getElementById("replaceLeaderTransferSelect");
@@ -12525,6 +12557,32 @@
       replaceModalCtx = null;
     }
 
+    function updateReplaceEloWarning() {
+      const box = document.getElementById("replaceEloCheckBox");
+      if (!box || !replaceModalCtx) return;
+      const tm = getTeamById(replaceModalCtx.teamId);
+      const pl = tm?.players?.find(p => p.id === replaceModalCtx.playerId);
+      if (!pl) { box.classList.add("hidden"); return; }
+
+      const isStaff = Boolean(document.getElementById("replaceIsStaffSubCheck")?.checked);
+      const oldElo = getEloInfo(pl.elo || "gold");
+      const newEloVal = document.getElementById("replaceNewPlayerEloSelect")?.value || "gold";
+      const newElo = getEloInfo(newEloVal);
+      const diff = Math.abs((oldElo.weight || 3) - (newElo.weight || 3));
+
+      box.classList.remove("hidden");
+      if (isStaff) {
+        box.className = "rounded-2xl border border-purple-400/55 bg-purple-950/40 px-4 py-3 text-xs sm:text-sm font-bold text-purple-100 leading-relaxed";
+        box.textContent = "🛡️ Suplente de Staff: permitido sin restricción de Elo (0 Trufas).";
+      } else if (diff <= 1.05) {
+        box.className = "rounded-2xl border border-emerald-400/55 bg-emerald-950/40 px-4 py-3 text-xs sm:text-sm font-bold text-emerald-100 leading-relaxed";
+        box.textContent = `✅ Elo compatible: sale ${oldElo.label} → entra ${newElo.label} (dentro de ±1 rango).`;
+      } else {
+        box.className = "rounded-2xl border-2 border-rose-500/70 bg-rose-950/55 px-4 py-3 text-xs sm:text-sm font-bold text-rose-100 leading-relaxed";
+        box.textContent = `🚫 Disparidad de Elo (${Math.round(diff)} rangos): sale ${oldElo.label} → entra ${newElo.label}. Debe ser ±1 rango o Suplente de Staff (si quiere jugar con otro Elo, que forme un equipo nuevo).`;
+      }
+    }
+
     function confirmPlayerReplacement() {
       if (!replaceModalCtx) return;
       const t = state.tournament;
@@ -12544,6 +12602,20 @@
       const reason = reasonRadio ? reasonRadio.value : "abandon";
       const note = (document.getElementById("replaceReasonNoteInput").value || "").trim();
       const isStaffSub = Boolean(document.getElementById("replaceIsStaffSubCheck").checked);
+      const oldEloInfo = getEloInfo(oldPlayer.elo || "gold");
+      const newEloValCheck = document.getElementById("replaceNewPlayerEloSelect")?.value || "gold";
+      const newEloInfo = getEloInfo(newEloValCheck);
+      const eloDiff = Math.abs((oldEloInfo.weight || 3) - (newEloInfo.weight || 3));
+      if (!isStaffSub && eloDiff > 1.05) {
+        const proceed = confirm(
+          `⚠️ DISPARIDAD DE ELO (${Math.round(eloDiff)} rangos)\n\n` +
+          `Sale: ${oldPlayer.name} (${oldEloInfo.label})\n` +
+          `Entra: ${newName} (${newEloInfo.label})\n\n` +
+          `Se recomienda ±1 rango o Suplente de Staff para evitar partidas injugables.\n` +
+          `¿Seguro que deseas forzar este reemplazo de todas formas?`
+        );
+        if (!proceed) return;
+      }
 
       pushUndoSnapshot(`Reemplazar a ${oldPlayer.name} por ${newName}`);
 
@@ -15290,6 +15362,9 @@
                 <option value="staff_sub">🛡️ Suplente de Staff (0 Trufas)</option>
               </select>
             </div>
+            <p class="rounded-xl border border-amber-400/35 bg-amber-950/35 px-3 py-2 text-[11px] font-semibold text-amber-100/90 leading-snug">
+              ⚖️ <strong>Equilibrio de Elo:</strong> el reemplazo debe tener un Elo similar (<strong>±1 rango</strong>) al jugador que sale, o ser <strong>Suplente de Staff</strong>. Si tu Elo es muy distinto, reúne gente para entrar como equipo nuevo.
+            </p>
           </div>
         </div>
         <p id="regStatusMsg" class="text-xs font-bold text-emerald-300 min-h-[1rem]"></p>
@@ -15533,7 +15608,7 @@
           const opt = Array.from(newEloSel.options).find(o => o.value.toLowerCase() === normElo.toLowerCase());
           if (opt) newEloSel.value = opt.value;
         }
-        if (staffChk) staffChk.checked = item.subType === "staff_sub";
+        if (staffChk) { staffChk.checked = item.subType === "staff_sub"; staffChk.dispatchEvent(new Event("change")); }
         return true;
       }
       return false;
@@ -15742,13 +15817,88 @@
         `;
       }
 
+      const rFirst = Math.max(0, Number(t.rewards?.firstPlace ?? 50000));
+      const rSecond = Math.max(0, Number(t.rewards?.secondPlace ?? 25000));
+      const rConsol = Math.max(0, Number(t.rewards?.consolation ?? 10000));
+      const fmtT = (n) => Number(n || 0).toLocaleString("en-US");
+
+      let myTrufasHtml = "";
+      let myFinalTrufasText = "";
+      if (myPlayerObj?.isStaffSub) {
+        myTrufasHtml = `<span class="text-purple-200 font-extrabold">0 Trufas</span> <span class="text-[11px] text-purple-200/80">(🛡️ Suplente de Staff)</span>`;
+        myFinalTrufasText = "0 Trufas (🛡️ Suplente de Staff)";
+      } else if (t.championTeamId) {
+        if (t.championTeamId === myTeam.id) {
+          myTrufasHtml = `<span class="text-hexgold font-extrabold">🥇 ${fmtT(rFirst)} Trufas</span> <span class="text-[11px] text-amber-200/80">(1.er Lugar)</span>`;
+          myFinalTrufasText = `🥇 ${fmtT(rFirst)} Trufas (1.er Lugar)`;
+        } else if (t.runnerUpTeamId === myTeam.id) {
+          myTrufasHtml = `<span class="text-slate-100 font-extrabold">🥈 ${fmtT(rSecond)} Trufas</span> <span class="text-[11px] text-slate-300/80">(2.º Lugar)</span>`;
+          myFinalTrufasText = `🥈 ${fmtT(rSecond)} Trufas (2.º Lugar)`;
+        } else {
+          myTrufasHtml = `<span class="text-orange-200 font-extrabold">🥉 ${fmtT(rConsol)} Trufas</span> <span class="text-[11px] text-amber-200/75">(Premio de Consuelo)</span>`;
+          myFinalTrufasText = `🥉 ${fmtT(rConsol)} Trufas (Premio de Consuelo)`;
+        }
+      } else if (myTeam.status === "eliminated") {
+        myTrufasHtml = `<span class="text-orange-200 font-extrabold">🥉 ${fmtT(rConsol)} Trufas aseguradas</span> <span class="text-[11px] text-amber-200/75">(Premio de Consuelo)</span>`;
+      } else {
+        myTrufasHtml = `<span class="text-emerald-300 font-extrabold">${fmtT(rConsol)} Trufas aseguradas</span> <span class="block text-[11px] text-amber-200/80 mt-0.5">🥇 ${fmtT(rFirst)} si ganáis • 🥈 ${fmtT(rSecond)} en 2.º lugar</span>`;
+      }
+
       const myStatsBox = document.getElementById("publicMyStatsBox");
       if (myStatsBox) {
         const lostSlots = Number(myPlayerObj?.lostSlots || 0);
         myStatsBox.innerHTML = `
           <p><strong class="text-hexgold">Modo:</strong> ${t.mode === "points" ? "📊 Liga por Puntos" : "🏆 Eliminatoria"} (${t.teamSize || 3}vs${t.teamSize || 3})</p>
           <p><strong class="text-hexgold">Sanciones personales:</strong> ${lostSlots > 0 ? `<span class="text-rose-300 font-bold">${t.mode === "points" ? `${lostSlots} sanción (-${lostSlots * 20} pts)` : `-${lostSlots} casilla(s) de inventario (${Math.max(1, 6 - lostSlots)}/6)`}</span>` : `<span class="text-emerald-300 font-bold">Limpio (sin sanciones)</span>`}</p>
+          <div class="mt-2 pt-2 border-t border-hexgold/20">
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-hexgold/90">🪙 Tus Trufas</span>
+            <div class="mt-0.5">${myTrufasHtml}</div>
+          </div>
         `;
+      }
+
+      // Poblar tarjeta de Ruletas Activas para el equipo del jugador
+      const w1El = document.getElementById("publicWheel1Text");
+      const w2El = document.getElementById("publicWheel2Text");
+      const w3El = document.getElementById("publicWheel3Text");
+      const wheelsPill = document.getElementById("publicWheelsLivePill");
+      const isInActiveMatch = Boolean(t.match && (t.match.team1Id === myTeam.id || t.match.team2Id === myTeam.id));
+      const isT1Active = Boolean(t.match && t.match.team1Id === myTeam.id);
+      const w1Winners = Array.isArray(st?.wheels?.w1?.lastWinners) ? st.wheels.w1.lastWinners : [];
+      const w2Winners = Array.isArray(st?.wheels?.w2?.lastWinners) ? st.wheels.w2.lastWinners : [];
+      const w3Winners = Array.isArray(st?.wheels?.w3?.lastWinners) ? st.wheels.w3.lastWinners : [];
+      const assignedCond = t.teamConditions?.[myTeam.id] || "";
+
+      if (wheelsPill) {
+        wheelsPill.textContent = isInActiveMatch ? "🔴 Tu partida está en vivo" : "Esperando tu turno";
+      }
+      if (w1El) {
+        if (assignedCond) {
+          w1El.textContent = assignedCond;
+        } else if (isInActiveMatch && w1Winners.length) {
+          w1El.textContent = w1Winners.length >= 2 ? (isT1Active ? w1Winners[0] : w1Winners[1]) : w1Winners[0];
+        } else {
+          w1El.textContent = "Aún no se ha girado la Ruleta 1 para tu equipo.";
+        }
+      }
+      if (w2El) {
+        if (isInActiveMatch && w2Winners.length) {
+          w2El.textContent = w2Winners.join(" • ");
+        } else if (w2Winners.length) {
+          w2El.textContent = `Última misión en sala: ${w2Winners[0]}`;
+        } else {
+          w2El.textContent = "Aún no se ha girado la Ruleta 2 (Misiones).";
+        }
+      }
+      if (w3El) {
+        const myBens = Array.isArray(myTeam.benefits) ? myTeam.benefits : [];
+        if (myBens.length) {
+          w3El.textContent = myBens.map(b => typeof b === "string" ? b : (b.text || b.title || "")).join(" • ");
+        } else if (isInActiveMatch && w3Winners.length) {
+          w3El.textContent = w3Winners.join(" • ");
+        } else {
+          w3El.textContent = "Sin beneficio activo por el momento.";
+        }
       }
 
       const teamTitle = document.getElementById("publicTeamTitle");
@@ -15822,7 +15972,7 @@
           const resultKey = `${champTeam.id}_${myTeam.id}`;
           if (window.__trufasLastPublicResultKey !== resultKey) {
             window.__trufasLastPublicResultKey = resultKey;
-            showPublicEndResultModal(isWinner, isRunnerUp, myTeam, champTeam);
+            showPublicEndResultModal(isWinner, isRunnerUp, myTeam, champTeam, myFinalTrufasText);
           }
         } else {
           finishedBanner.classList.add("hidden");
@@ -16133,7 +16283,7 @@
     document.getElementById("publicWaitingRulesBtn")?.addEventListener("click", openRulesFn);
     document.getElementById("publicDashRulesBtn")?.addEventListener("click", openRulesFn);
 
-    function showPublicEndResultModal(isWinner, isRunnerUp, myTeam, champTeam) {
+    function showPublicEndResultModal(isWinner, isRunnerUp, myTeam, champTeam, trufasText = "") {
       const modal = document.getElementById("publicEndResultModal");
       const card = document.getElementById("publicEndResultCard");
       const iconWrap = document.getElementById("publicEndIconWrap");
@@ -16179,6 +16329,9 @@
         if (boxLabel) boxLabel.textContent = `Tu equipo (${myTeam.name})`;
       }
 
+      if (msg && trufasText) {
+        msg.innerHTML = `${esc(msg.textContent)}<br/><span class="mt-2 inline-block rounded-xl border border-hexgold/55 bg-hexgold/15 px-4 py-1.5 text-sm sm:text-base font-extrabold text-hexgoldlight">🪙 Premio ganado: ${esc(trufasText)}</span>`;
+      }
       const listTeam = isWinner ? champTeam : myTeam;
       if (playersList) {
         playersList.innerHTML = (listTeam.players || []).map(p => {
