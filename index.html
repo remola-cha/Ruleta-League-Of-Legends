@@ -10082,7 +10082,7 @@
           if (parts.length === 2 && detectEloFromText(parts[1]) !== "unranked" || (parts.length === 2 && /sin rango|unranked/i.test(parts[1]))) {
             result.push({ name: parts[0], elo: detectEloFromText(parts[1]) });
           } else {
-            parts.forEach(p => result.push({ name: p, elo: "unranked" }));
+            parts.forEach(p => result.push({ name: p, elo: "gold" }));
           }
           return;
         }
@@ -10093,17 +10093,19 @@
           const elo = detectEloFromText(match[2].trim());
           if (nm) result.push({ name: nm, elo });
         } else {
-          result.push({ name: line, elo: "unranked" });
+          result.push({ name: line, elo: "gold" });
         }
       });
       return result;
     }
 
     function addRegisteredPlayer(name, elo = "unranked", skipUndo = false, silentLimit = false) {
+      if (!elo || elo === "unranked") elo = "gold";
       const cleanName = String(name || "").trim();
       if (!cleanName) return false;
       const t = state.tournament;
       if (!Array.isArray(t.registeredPlayers)) t.registeredPlayers = [];
+      t.registeredPlayers.forEach(p => { if (p && (!p.elo || p.elo === "unranked")) p.elo = "gold"; });
 
       const maxP = getMaxTournamentPlayers();
       if (t.registeredPlayers.length >= maxP) {
@@ -10479,7 +10481,7 @@
         teamEditorState.slots = Array.from({ length: size }, (_, i) => ({
           id: `p_${Date.now()}_${i}`,
           name: "",
-          elo: "unranked",
+          elo: "gold",
           isLeader: i === 0,
           sanctions: 0
         }));
@@ -14790,13 +14792,13 @@
 
       // Jugadores con Elo & Equipos Manuales
       const quickEloSel = document.getElementById("quickAddPlayerElo");
-      if (quickEloSel) quickEloSel.innerHTML = getEloOptionsHtml("unranked");
+      if (quickEloSel) quickEloSel.innerHTML = getEloOptionsHtml("gold");
 
       const handleQuickAddPlayer = () => {
         const nameIn = document.getElementById("quickAddPlayerName");
         const eloIn = document.getElementById("quickAddPlayerElo");
         if (!nameIn) return;
-        if (addRegisteredPlayer(nameIn.value, eloIn ? eloIn.value : "unranked")) {
+        if (addRegisteredPlayer(nameIn.value, eloIn ? eloIn.value : "gold")) {
           nameIn.value = "";
           renderRegisteredPlayersList();
           saveState();
@@ -14849,7 +14851,7 @@
         teamEditorState.slots.push({
           id: `p_${Date.now()}_${teamEditorState.slots.length}`,
           name: "",
-          elo: "unranked",
+          elo: "gold",
           isLeader: teamEditorState.slots.length === 0,
           sanctions: 0
         });
@@ -15095,7 +15097,7 @@
       loginAdmin: (email, pass) => signInWithEmailAndPassword(auth, email, pass),
       logoutAdmin: () => signOut(auth),
       publishTournament: (payload) => isAdminUser ? set(ref(db, "tournament"), sanitizeFirebaseKeys(payload)) : Promise.resolve(),
-      submitRegistration: (entry) => push(ref(db, "registrations"), sanitizeFirebaseKeys(entry)),
+      submitRegistration: (entry) => (registrationOpenRemote || isAdminUser) ? push(ref(db, "registrations"), sanitizeFirebaseKeys(entry)) : Promise.reject(new Error("REGISTRATIONS_CLOSED")),
       removeRegistration: (id) => remove(ref(db, `registrations/${id}`))
     };
     window.TrufasCloud = cloud;
@@ -15221,6 +15223,11 @@
 
       // Show registration button to public only when registrationOpenRemote is true
       regBtn.classList.toggle("hidden", !registrationOpenRemote && !isAdminUser);
+        regBtn.disabled = !registrationOpenRemote && !isAdminUser;
+        if (!registrationOpenRemote && !isAdminUser && regModal) {
+          regModal.classList.add("hidden");
+          regModal.classList.remove("flex");
+        }
 
       const allowIds = new Set([
         "homeLogoBtn","navHomeBtn","navWheelsBtn","navTournamentBtn",
@@ -15275,6 +15282,14 @@
     });
 
     regBtn.addEventListener("click", () => {
+      if (!registrationOpenRemote && !isAdminUser) {
+        if (typeof window.showToast === "function") {
+          window.showToast("🔴 Las inscripciones están cerradas.");
+        } else {
+          alert("Las inscripciones están cerradas.");
+        }
+        return;
+      }
       document.getElementById("regStatusMsg").textContent = "";
       regModal.classList.remove("hidden");
       regModal.classList.add("flex");
@@ -15293,6 +15308,11 @@
         return;
       }
       status.className = "text-xs font-bold text-amber-200";
+      if (!registrationOpenRemote && !isAdminUser) {
+        status.className = "text-xs font-bold text-rose-300";
+        status.textContent = "Las inscripciones están cerradas.";
+        return;
+      }
       status.textContent = "Enviando...";
       try {
         await cloud.submitRegistration({ name, elo, discord, createdAt: Date.now() });
