@@ -15089,17 +15089,28 @@
     window.TrufasCloud = cloud;
 
     // Populate Elo dropdown in registration modal from existing quickAddPlayerElo if available
+    const ELO_FALLBACK_LIST = [
+      "Hierro", "Bronce", "Plata", "Oro", "Platino",
+      "Esmeralda", "Diamante", "Maestro", "Gran Maestro", "Retador"
+    ];
+    function ensureEloSelectPopulated(selectEl) {
+      if (!selectEl) return;
+      if (selectEl.options.length === 0) {
+        ELO_FALLBACK_LIST.forEach(r => {
+          const opt = document.createElement("option");
+          opt.value = r;
+          opt.textContent = r;
+          selectEl.appendChild(opt);
+        });
+      }
+    }
     const srcElo = document.getElementById("quickAddPlayerElo");
     const dstElo = document.getElementById("regEloSelect");
+    ensureEloSelectPopulated(srcElo);
     if (srcElo && dstElo && srcElo.options.length > 0) {
       dstElo.innerHTML = srcElo.innerHTML;
-    } else if (dstElo) {
-      ["Hierro", "Bronce", "Plata", "Oro", "Platino", "Esmeralda", "Diamante", "Maestro"].forEach(r => {
-        const opt = document.createElement("option");
-        opt.value = r;
-        opt.textContent = r;
-        dstElo.appendChild(opt);
-      });
+    } else {
+      ensureEloSelectPopulated(dstElo);
     }
 
     // Inject header buttons right next to openManagerBtn
@@ -15283,17 +15294,42 @@
       }
     });
 
+    function getCurrentStorageKeySafe() {
+      if (typeof window.getActiveStorageKey === "function") {
+        return window.getActiveStorageKey();
+      }
+      const badge = document.getElementById("gameModeHeaderBadge")?.textContent || "";
+      return badge.toUpperCase().includes("GRIETA") ? "lol_grieta_ruleta_5vs5_v3" : "lol_aram_ruleta_3vs3_v5";
+    }
+
+    const origSetItem = localStorage.setItem.bind(localStorage);
+
     toggleRegOpenBtn.addEventListener("click", async () => {
       if (!isAdminUser) return;
-      registrationOpenRemote = !registrationOpenRemote;
-      const current = JSON.parse(localStorage.getItem(getActiveStorageKey()) || "{}");
-      current.registrationOpen = registrationOpenRemote;
-      await cloud.publishTournament(current);
+      const nextState = !registrationOpenRemote;
+      const activeKey = getCurrentStorageKeySafe();
+      let current = {};
+      try {
+        current = JSON.parse(localStorage.getItem(activeKey) || "{}");
+      } catch {
+        current = {};
+      }
+      current.registrationOpen = nextState;
+      origSetItem(activeKey, JSON.stringify(current));
+      try {
+        await cloud.publishTournament(current);
+        registrationOpenRemote = nextState;
+        if (typeof window.showToast === "function") {
+          window.showToast(nextState ? "🟢 Inscripciones abiertas para el público" : "🔴 Inscripciones cerradas para el público");
+        }
+      } catch (err) {
+        console.error("Error al cambiar estado de inscripciones:", err);
+        alert("No se pudo actualizar en Firebase. Revisa las reglas de /tournament.");
+      }
       applyRoleUI();
     });
 
     // Hook localStorage.setItem so admin edits automatically publish to Realtime Database
-    const origSetItem = localStorage.setItem.bind(localStorage);
     localStorage.setItem = function(key, value) {
       origSetItem(key, value);
       if (!isApplyingRemote && isAdminUser && (key === "lol_aram_ruleta_3vs3_v5" || key === "lol_grieta_ruleta_5vs5_v3")) {
@@ -15315,7 +15351,7 @@
       if (!isAdminUser) {
         isApplyingRemote = true;
         try {
-          origSetItem(getActiveStorageKey(), JSON.stringify(data));
+          origSetItem(getCurrentStorageKeySafe(), JSON.stringify(data));
           if (typeof loadState === "function") loadState();
           if (typeof renderAll === "function") renderAll();
         } finally {
