@@ -428,6 +428,21 @@
         transition-duration: 0.01ms !important;
       }
     }
+  
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .trufa-spinner {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      border: 4px solid rgba(255, 204, 0, 0.16);
+      border-top-color: #ffcc00;
+      border-right-color: #fb923c;
+      animation: spinSlow 1.05s linear infinite;
+      box-shadow: 0 0 24px rgba(255, 204, 0, 0.28);
+    }
   </style>
 </head>
 <body class="relative antialiased selection:bg-hexgold/30 selection:text-hexgoldlight">
@@ -477,7 +492,7 @@
       </button>
 
       <!-- Selectores de Modo de Juego (ARAM vs GRIETA) y Espacio -->
-      <div class="flex flex-wrap items-center gap-2">
+      <div id="headerAdminNavWrap" class="flex flex-wrap items-center gap-2">
         <div class="flex items-center rounded-xl border border-emerald-400/35 bg-hexpanel/95 p-1 shadow-inner" title="Cambia entre ARAM Ruleta (3vs3) y Grieta Ruleta (5vs5 Sabotaje)">
           <button id="gameModeAramBtn" type="button" class="rounded-lg px-3 py-1.5 font-display text-xs font-bold tracking-wide transition">
             🌉 ARAM
@@ -529,7 +544,167 @@
     </div>
   </header>
 
-  <main class="mx-auto max-w-[1720px] px-5 py-6 space-y-6">
+    <!-- ========================================================= -->
+  <!-- PORTAL PÚBLICO (NO-ADMIN): BIENVENIDA, ESPERA Y MI EQUIPO -->
+  <!-- ========================================================= -->
+  <div id="trufasPublicPortal" class="hidden mx-auto max-w-5xl px-4 sm:px-6 py-7 space-y-6 animate-view-in">
+
+    <!-- ESTADO 1: BIENVENIDA -->
+    <section id="publicWelcomeCard" class="space-y-6">
+      <div class="hex-border relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2d180c] via-[#1c1008] to-[#110804] p-6 sm:p-9 shadow-2xl space-y-6">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-hexgold/12 blur-3xl"></div>
+        <div class="relative flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-2 rounded-full border border-hexgold/45 bg-hexgold/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-hexgoldlight">
+            <span class="live-dot"></span>
+            SOMOS TRUFAS • EVENTO EN VIVO
+          </div>
+          <span id="publicRegStatusPill" class="rounded-full border border-emerald-400/50 bg-emerald-500/15 px-4 py-1 text-xs sm:text-sm font-extrabold text-emerald-200">
+            🟢 Inscripciones Abiertas
+          </span>
+        </div>
+
+        <div class="relative space-y-2.5 max-w-3xl">
+          <h2 id="publicWelcomeTitle" class="font-display text-3xl sm:text-5xl font-bold text-hexgold trufa-title-glow leading-tight">
+            ¡Bienvenido al Torneo!
+          </h2>
+          <p class="text-sm sm:text-base text-amber-100/85 leading-relaxed">
+            Inscríbete con tu apodo de <strong>League of Legends</strong>, tu <strong>Elo actual</strong> y tu <strong>usuario de Discord (obligatorio)</strong> para que podamos asignarte equipo y acreditar tus <strong>Trufas</strong> al finalizar el evento.
+          </p>
+        </div>
+
+        <div class="relative flex flex-wrap items-center gap-3 pt-1">
+          <button id="publicOpenRegBtn" type="button" class="btn-trufa-primary rounded-2xl px-6 py-3.5 font-display text-base sm:text-lg font-bold shadow-lg">
+            📝 Inscribirme al Torneo
+          </button>
+          <button id="publicOpenSubRegBtn" type="button" class="rounded-2xl border border-purple-400/60 bg-purple-500/20 px-5 py-3.5 font-display text-sm sm:text-base font-bold text-purple-100 hover:bg-purple-500/35">
+            🔄 Entrar como Reemplazo
+          </button>
+          <button id="publicOpenRulesBtn" type="button" class="rounded-2xl border border-emerald-400/55 bg-emerald-500/15 px-5 py-3.5 font-display text-sm sm:text-base font-bold text-emerald-100 hover:bg-emerald-500/30">
+            📜 Ver Reglas Completas
+          </button>
+        </div>
+
+        <p id="publicClosedHint" class="hidden rounded-2xl border border-rose-500/40 bg-rose-950/45 px-4 py-3 text-xs sm:text-sm font-bold text-rose-200">
+          🔴 Las inscripciones generales están cerradas en este momento. Si vienes a cubrir una baja, usa el botón de reemplazo cuando el organizador lo habilite.
+        </p>
+      </div>
+
+      <!-- Resumen básico de cómo funciona -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="hex-border rounded-2xl bg-hexpanel/90 p-5 space-y-2">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-hexgold/40 bg-hexgold/15 text-xl">⚖️</span>
+          <h3 class="font-display text-lg font-bold text-hexgoldlight">1. Equipos Equilibrados</h3>
+          <p class="text-xs sm:text-sm text-amber-100/75 leading-relaxed">
+            Indica tu Elo real al inscribirte. El organizador sorteará los equipos de forma balanceada para partidas justas.
+          </p>
+        </div>
+        <div class="hex-border-cyan rounded-2xl bg-hexpanel/90 p-5 space-y-2">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-hexcyan/40 bg-hexcyan/15 text-xl">🎡</span>
+          <h3 class="font-display text-lg font-bold text-hexgoldlight">2. Ruletas &amp; Misiones</h3>
+          <p class="text-xs sm:text-sm text-amber-100/75 leading-relaxed">
+            Cada partida se juega con condiciones de la Ruleta 1, misiones en vivo (Ruleta 2) y beneficios tácticos (Ruleta 3).
+          </p>
+        </div>
+        <div class="hex-border-emerald rounded-2xl bg-hexpanel/90 p-5 space-y-2">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/40 bg-emerald-500/15 text-xl">🪙</span>
+          <h3 class="font-display text-lg font-bold text-emerald-300">3. Premios en Trufas</h3>
+          <p class="text-xs sm:text-sm text-amber-100/75 leading-relaxed">
+            Tu usuario de Discord es obligatorio para incluirte automáticamente en el reporte final de Trufas sin errores.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTADO 2: PANTALLA DE CARGA / ESPERA -->
+    <section id="publicWaitingCard" class="hidden hex-border relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#24140a] via-hexpanel to-[#120a05] p-6 sm:p-9 shadow-2xl space-y-6">
+      <div class="flex flex-col items-center text-center space-y-4">
+        <div class="relative flex items-center justify-center">
+          <div class="trufa-spinner"></div>
+          <span class="absolute text-xl">⏳</span>
+        </div>
+        <div class="space-y-1.5">
+          <span id="publicWaitingBadge" class="inline-flex items-center gap-2 rounded-full border border-hexgold/45 bg-hexgold/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-hexgoldlight">
+            EN ESPERA DE INGRESO
+          </span>
+          <h3 id="publicWaitingTitle" class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Esperando a que el organizador te ingrese al torneo...
+          </h3>
+          <p id="publicWaitingSubtext" class="text-sm text-amber-100/75 max-w-xl mx-auto">
+            No hace falta recargar la página. En cuanto te asignen un equipo, aquí mismo aparecerán tu equipo y tus cruces automáticamente.
+          </p>
+        </div>
+      </div>
+
+      <div id="publicWaitingDetails" class="mx-auto max-w-xl rounded-2xl border border-hexgold/25 bg-hexbg/85 p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm"></div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <button id="publicWaitingRulesBtn" type="button" class="rounded-xl border border-emerald-400/55 bg-emerald-500/15 px-4 py-2.5 text-xs sm:text-sm font-bold text-emerald-100 hover:bg-emerald-500/30">
+          📜 Leer Reglas mientras esperas
+        </button>
+        <button id="publicResetSessionBtn" type="button" class="rounded-xl border border-amber-200/25 bg-hexcard px-4 py-2.5 text-xs sm:text-sm font-bold text-amber-100 hover:border-hexgold">
+          ✏️ Cambiar / Corregir mis datos
+        </button>
+      </div>
+    </section>
+
+    <!-- ESTADO 3: PASE PERSONAL DEL JUGADOR (MI INFO + MI EQUIPO + TABLA/CRUCES) -->
+    <section id="publicPlayerDashboard" class="hidden space-y-6">
+      <!-- Cabecera personal + Mi Equipo -->
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <!-- Mi Ficha -->
+        <div class="lg:col-span-5 hex-border rounded-3xl bg-gradient-to-br from-[#27160b] via-hexpanel to-[#130a05] p-6 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-hexgold">🎟️ TU FICHA EN EL TORNEO</span>
+              <h3 id="publicMyNameTitle" class="font-display text-2xl font-bold text-white mt-0.5">Jugador</h3>
+            </div>
+            <button id="publicLeaveDashboardBtn" type="button" class="rounded-xl border border-amber-200/20 bg-hexcard px-3 py-1.5 text-xs font-bold text-amber-100/85 hover:border-hexgold">Cambiar</button>
+          </div>
+          <div id="publicMyBadges" class="flex flex-wrap gap-2"></div>
+          <div id="publicMyStatsBox" class="rounded-2xl border border-amber-200/15 bg-hexbg/80 p-3.5 text-xs sm:text-sm text-amber-100/85 space-y-1.5"></div>
+        </div>
+
+        <!-- Mi Equipo -->
+        <div class="lg:col-span-7 hex-border-cyan rounded-3xl bg-hexpanel/95 p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexcyan/20 pb-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-hexcyan">🛡️ TU EQUIPO</span>
+              <h3 id="publicTeamTitle" class="font-display text-2xl font-bold text-hexgold mt-0.5">Equipo</h3>
+            </div>
+            <span id="publicTeamStatusBadge" class="rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold text-emerald-200">En juego</span>
+          </div>
+          <div id="publicTeamRoster" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+          <div id="publicTeamBenefitsWrap" class="hidden rounded-2xl border border-emerald-400/35 bg-emerald-950/30 p-3.5 space-y-1.5">
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">🎁 Beneficios de tu equipo</span>
+            <div id="publicTeamBenefitsList" class="flex flex-wrap gap-1.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Próximo Enfrentamiento Destacado -->
+      <div id="publicNextMatchCard" class="hex-border rounded-3xl bg-gradient-to-r from-sky-950/60 via-hexpanel/95 to-rose-950/60 p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-hexgold">⚔️ TU PRÓXIMO ENFRENTAMIENTO</span>
+          <span id="publicNextMatchRound" class="rounded-xl border border-hexgold/40 bg-hexgold/15 px-3 py-0.5 text-xs font-extrabold text-hexgoldlight">Ronda</span>
+        </div>
+        <div id="publicNextMatchBody" class="text-center py-2"></div>
+      </div>
+
+      <!-- Tabla / Bracket del Torneo -->
+      <div class="hex-border rounded-3xl bg-hexpanel/95 p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/15 pb-3">
+          <div>
+            <h4 id="publicBoardTitle" class="font-display text-xl font-bold text-hexgoldlight">🏆 TABLA Y CRUCES DEL TORNEO</h4>
+            <p id="publicBoardSubtitle" class="text-xs text-amber-200/70">Actualizado en tiempo real por el organizador.</p>
+          </div>
+          <button id="publicDashRulesBtn" type="button" class="rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-bold text-emerald-100 hover:bg-emerald-500/30">📜 Reglas</button>
+        </div>
+        <div id="publicBracketSummary" class="space-y-4"></div>
+      </div>
+    </section>
+  </div>
+
+<main class="mx-auto max-w-[1720px] px-5 py-6 space-y-6">
 
     <!-- BANNER PARTIDA ACTIVA (SIEMPRE VISIBLE Y LEGIBLE EN STREAM) -->
     <div id="activeMatchTopBanner" class="hidden flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-hexgold/45 bg-gradient-to-r from-sky-950/75 via-hexpanel/95 to-rose-950/75 px-5 py-3.5 shadow-xl">
@@ -8277,6 +8452,7 @@
           salvationQueue: [],
           waitingTeamId: "",
           registeredPlayers: [],
+          discordUsers: {},
           balanceByElo: true,
           departedPlayers: [],
           matchups: [],
@@ -8308,6 +8484,15 @@
     let confettiAnimId = null;
     let audioCtx = null;
 
+    window.TrufasApp = {
+      getState: () => state,
+      saveState: () => saveState(),
+      loadState: () => loadState(),
+      renderAll: () => { if (typeof renderTournamentUI === "function") renderTournamentUI(); if (typeof renderRewardsSection === "function") renderRewardsSection(); },
+      openReplacePlayerModal: (tid, pid) => openReplacePlayerModal(tid, pid),
+      computeLeagueStandings: () => computeLeagueStandings(),
+      getEloInfo: (id) => getEloInfo(id)
+    };
     function loadState() {
       try {
         const def = getModeDefaults(activeGameMode);
@@ -8375,6 +8560,7 @@
             salvationQueue: Array.isArray(parsed.tournament.salvationQueue) ? parsed.tournament.salvationQueue : [],
             waitingTeamId: parsed.tournament.waitingTeamId || "",
             registeredPlayers: Array.isArray(parsed.tournament.registeredPlayers) ? parsed.tournament.registeredPlayers : [],
+            discordUsers: (parsed.tournament.discordUsers && typeof parsed.tournament.discordUsers === "object") ? parsed.tournament.discordUsers : {},
             balanceByElo: typeof parsed.tournament.balanceByElo === "boolean" ? parsed.tournament.balanceByElo : true,
             departedPlayers: Array.isArray(parsed.tournament.departedPlayers) ? parsed.tournament.departedPlayers : [],
             matchups: Array.isArray(parsed.tournament.matchups) ? parsed.tournament.matchups : [],
@@ -13584,7 +13770,7 @@
         return `
           <tr class="hover:bg-hexpanel/70 ${r.rewardMode === "abandon" ? "opacity-70" : ""}">
             <td class="px-4 py-3">
-              <div class="font-bold text-hexgoldlight">${r.isLeader ? "👑 " : ""}${escapeHtml(r.player)}</div>
+              <div class="font-bold text-hexgoldlight">${r.isLeader ? "👑 " : ""}${escapeHtml(r.player)}${(typeof window.getDiscordForPlayer === "function" && window.getDiscordForPlayer(r.player)) ? ` <span class="ml-1 rounded-md border border-indigo-400/40 bg-indigo-500/15 px-1.5 py-0.5 text-[11px] font-semibold text-indigo-200">@${escapeHtml(window.getDiscordForPlayer(r.player))}</span>` : ""}</div>
               ${r.note ? `<div class="mt-0.5 text-xs italic text-amber-200/65">${escapeHtml(r.note)}</div>` : ""}
             </td>
             <td class="px-4 py-3 text-amber-100/85 font-semibold">${escapeHtml(r.team)}</td>
@@ -13617,7 +13803,9 @@
       rows.forEach((r, idx) => {
         const extra = r.statusLabel ? ` — ${r.statusLabel}` : "";
         const noteStr = r.note ? `: ${r.note}` : "";
-        lines.push(`${idx + 1}. **${r.player}** (${r.team}) → **${formatNum(r.total)} Trufas** _(${r.placementLabel}${extra}${noteStr})_`);
+        const dHandle = (typeof window.getDiscordForPlayer === "function") ? window.getDiscordForPlayer(r.player) : "";
+        const dTag = dHandle ? ` (@${dHandle})` : "";
+        lines.push(`${idx + 1}. **${r.player}**${dTag} (${r.team}) → **${formatNum(r.total)} Trufas** _(${r.placementLabel}${extra}${noteStr})_`);
       });
       lines.push("", `💰 **TOTAL A REPARTIR (${rows.length} participantes):** ${formatNum(grandTotal)} Trufas`);
       return lines.join("\n");
@@ -13655,7 +13843,7 @@
         ""
       ];
       rows.forEach((r, idx) => {
-        lines.push(`${idx + 1}. ${r.player} (${r.team}${r.isLeader ? " - Líder" : ""})`);
+        lines.push(`${idx + 1}. ${r.player}${(typeof window.getDiscordForPlayer === "function" && window.getDiscordForPlayer(r.player)) ? ` (@${window.getDiscordForPlayer(r.player)})` : ""} (${r.team}${r.isLeader ? " - Líder" : ""})`);
         lines.push(`   - Puesto / Categoría:  ${r.placementLabel}${r.statusLabel ? ` (${r.statusLabel})` : ""}`);
         if (r.note) lines.push(`   - Nota:                ${r.note}`);
         lines.push(`   => TOTAL A RECIBIR:    ${formatNum(r.total)} Trufas`);
@@ -13689,12 +13877,13 @@
     function exportRewardsCsv() {
       const t = state.tournament;
       const rows = getRewardsRows();
-      const header = ["Jugador", "Rol", "Equipo", "Puesto_Categoria", "Observacion", "Total_Trufas"];
+      const header = ["Jugador", "Discord", "Rol", "Equipo", "Puesto_Categoria", "Observacion", "Total_Trufas"];
       const csvLines = [header.join(",")];
       rows.forEach(r => {
         const obs = [r.statusLabel, r.note].filter(Boolean).join(" - ");
         csvLines.push([
           `"${r.player.replace(/"/g, '""')}"`,
+          `"${((typeof window.getDiscordForPlayer === "function" ? window.getDiscordForPlayer(r.player) : "") || "").replace(/"/g, '""')}"`,
           r.isLeader ? "Lider" : "Integrante",
           `"${r.team.replace(/"/g, '""')}"`,
           `"${r.placementLabel.replace(/"/g, '""')}"`,
@@ -15055,8 +15244,27 @@
           <select id="regEloSelect" class="w-full rounded-xl border border-amber-200/25 bg-hexbg px-3.5 py-2.5 text-sm font-bold text-hexgoldlight outline-none focus:border-emerald-400"></select>
         </div>
         <div>
-          <label class="block text-xs font-extrabold uppercase text-amber-200/80 mb-1">Usuario de Discord (opcional)</label>
-          <input id="regDiscordInput" type="text" maxlength="32" class="w-full rounded-xl border border-amber-200/25 bg-hexbg px-3.5 py-2.5 text-sm text-white outline-none focus:border-emerald-400" placeholder="Ej: remolacha" />
+          <label class="block text-xs font-extrabold uppercase text-amber-200/80 mb-1">Usuario de Discord * <span class="font-normal normal-case text-amber-200/60">(para entregarte tus Trufas)</span></label>
+          <input id="regDiscordInput" type="text" maxlength="36" required class="w-full rounded-xl border border-amber-200/25 bg-hexbg px-3.5 py-2.5 text-sm font-semibold text-white outline-none focus:border-emerald-400" placeholder="Ej: remolacha" />
+        </div>
+        <div class="rounded-2xl border border-purple-400/35 bg-purple-950/25 p-3.5 space-y-2.5">
+          <label class="flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-purple-200 cursor-pointer">
+            <input id="regIsSubCheck" type="checkbox" class="h-4 w-4 accent-purple-400" />
+            🔄 Vengo de reemplazo / suplente
+          </label>
+          <div id="regSubFields" class="hidden space-y-2 pt-1 border-t border-purple-400/20">
+            <div>
+              <label class="block text-[11px] font-bold text-purple-200/80 mb-1">¿A quién reemplazas? (opcional)</label>
+              <input id="regSubForInput" type="text" maxlength="32" class="w-full rounded-xl border border-purple-400/30 bg-hexbg px-3 py-2 text-xs text-white outline-none focus:border-purple-300" placeholder="Ej: nombre del jugador que sale" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-purple-200/80 mb-1">Tipo de reemplazo</label>
+              <select id="regSubTypeSelect" class="w-full rounded-xl border border-purple-400/30 bg-hexbg px-3 py-2 text-xs font-bold text-purple-100 outline-none">
+                <option value="player_sub">Jugador reemplazo (participa por Trufas)</option>
+                <option value="staff_sub">🛡️ Suplente de Staff (0 Trufas)</option>
+              </select>
+            </div>
+          </div>
         </div>
         <p id="regStatusMsg" class="text-xs font-bold text-emerald-300 min-h-[1rem]"></p>
         <div class="flex justify-end gap-2 pt-1">
@@ -15090,6 +15298,42 @@
     let isApplyingRemote = false;
     let latestRegistrations = [];
     let registrationOpenRemote = true;
+    let subRegistrationOpenRemote = true;
+
+    const ELO_LABEL_TO_ID = {
+      "sin rango": "unranked", "unranked": "unranked",
+      "hierro": "iron", "iron": "iron",
+      "bronce": "bronze", "bronze": "bronze",
+      "plata": "silver", "silver": "silver",
+      "oro": "gold", "gold": "gold",
+      "platino": "platinum", "platinum": "platinum",
+      "esmeralda": "emerald", "emerald": "emerald",
+      "diamante": "diamond", "diamond": "diamond",
+      "maestro": "master", "master": "master",
+      "gran maestro": "grandmaster", "g. maestro": "grandmaster", "grandmaster": "grandmaster",
+      "challenger": "challenger", "retador": "challenger"
+    };
+    const ELO_ID_TO_LABEL = {
+      unranked: "Sin Rango", iron: "Hierro", bronze: "Bronce", silver: "Plata",
+      gold: "Oro", platinum: "Platino", emerald: "Esmeralda", diamond: "Diamante",
+      master: "Maestro", grandmaster: "Gran Maestro", challenger: "Challenger"
+    };
+    function normalizeEloId(rawElo) {
+      const s = String(rawElo || "").trim().toLowerCase();
+      if (!s) return "gold";
+      return ELO_LABEL_TO_ID[s] || rawElo;
+    }
+    function eloLabel(eloId) {
+      const id = normalizeEloId(eloId);
+      return ELO_ID_TO_LABEL[id] || id;
+    }
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function sanitizeFirebaseKeys(val) {
       if (Array.isArray(val)) return val.map(sanitizeFirebaseKeys);
@@ -15103,53 +15347,65 @@
       }
       return val;
     }
+
+    function canPublicSubmit(isSub) {
+      if (isAdminUser) return true;
+      if (isSub) return registrationOpenRemote || subRegistrationOpenRemote;
+      return registrationOpenRemote;
+    }
+
     const cloud = {
       loginAdmin: (email, pass) => signInWithEmailAndPassword(auth, email, pass),
       logoutAdmin: () => signOut(auth),
       publishTournament: (payload) => isAdminUser ? set(ref(db, "tournament"), sanitizeFirebaseKeys(payload)) : Promise.resolve(),
-      submitRegistration: (entry) => (registrationOpenRemote || isAdminUser) ? push(ref(db, "registrations"), sanitizeFirebaseKeys(entry)) : Promise.reject(new Error("REGISTRATIONS_CLOSED")),
+      submitRegistration: (entry) => canPublicSubmit(Boolean(entry?.isSub))
+        ? push(ref(db, "registrations"), sanitizeFirebaseKeys(entry))
+        : Promise.reject(new Error("REGISTRATIONS_CLOSED")),
       removeRegistration: (id) => remove(ref(db, `registrations/${id}`))
     };
     window.TrufasCloud = cloud;
 
-    // Populate Elo dropdown in registration modal from existing quickAddPlayerElo if available
-    const ELO_FALLBACK_LIST = [
-      "Hierro", "Bronce", "Plata", "Oro", "Platino",
-      "Esmeralda", "Diamante", "Maestro", "Gran Maestro", "Retador"
-    ];
-        const ELO_LABEL_TO_ID = {
-      "sin rango": "unranked", "unranked": "unranked",
-      "hierro": "iron", "iron": "iron",
-      "bronce": "bronze", "bronze": "bronze",
-      "plata": "silver", "silver": "silver",
-      "oro": "gold", "gold": "gold",
-      "platino": "platinum", "platinum": "platinum",
-      "esmeralda": "emerald", "emerald": "emerald",
-      "diamante": "diamond", "diamond": "diamond",
-      "maestro": "master", "master": "master",
-      "gran maestro": "grandmaster", "g. maestro": "grandmaster", "grandmaster": "grandmaster",
-      "challenger": "challenger", "retador": "challenger"
-    };
-    function normalizeEloId(rawElo) {
-      const s = String(rawElo || "").trim().toLowerCase();
-      if (!s) return "gold";
-      if (ELO_LABEL_TO_ID[s]) return ELO_LABEL_TO_ID[s];
-      return rawElo;
+    function saveDiscordUser(playerName, discordHandle) {
+      const key = String(playerName || "").trim().toLowerCase();
+      const cleanHandle = String(discordHandle || "").trim().replace(/^@+/, "");
+      if (!key || !cleanHandle) return;
+      try {
+        const discMap = JSON.parse(localStorage.getItem("trufas_discord_users_v1") || "{}");
+        discMap[key] = cleanHandle;
+        localStorage.setItem("trufas_discord_users_v1", JSON.stringify(discMap));
+      } catch {}
+      try {
+        const st = window.TrufasApp?.getState?.();
+        if (st && st.tournament) {
+          if (!st.tournament.discordUsers || typeof st.tournament.discordUsers !== "object") {
+            st.tournament.discordUsers = {};
+          }
+          st.tournament.discordUsers[key] = cleanHandle;
+          window.TrufasApp.saveState();
+        }
+      } catch {}
     }
-    function ensureEloSelectPopulated(selectEl) {
-      if (!selectEl) return;
-      if (selectEl.options.length === 0) {
-        ELO_FALLBACK_LIST.forEach(r => {
-          const opt = document.createElement("option");
-          opt.value = r;
-          opt.textContent = r;
-          selectEl.appendChild(opt);
-        });
-      }
+
+    function getDiscordForPlayer(name) {
+      const key = String(name || "").trim().toLowerCase();
+      if (!key) return "";
+      try {
+        const st = window.TrufasApp?.getState?.();
+        if (st?.tournament?.discordUsers?.[key]) return st.tournament.discordUsers[key];
+      } catch {}
+      try {
+        const discMap = JSON.parse(localStorage.getItem("trufas_discord_users_v1") || "{}");
+        if (discMap[key]) return discMap[key];
+      } catch {}
+      try {
+        const mine = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null");
+        if (mine && String(mine.name || "").trim().toLowerCase() === key && mine.discord) return mine.discord;
+      } catch {}
+      return "";
     }
-    const srcElo = document.getElementById("quickAddPlayerElo");
+    window.getDiscordForPlayer = getDiscordForPlayer;
+
     const dstElo = document.getElementById("regEloSelect");
-    ensureEloSelectPopulated(srcElo);
     if (dstElo) {
       dstElo.innerHTML = `
         <option value="iron">Hierro</option>
@@ -15165,7 +15421,6 @@
       `;
     }
 
-    // Inject header buttons right next to openManagerBtn
     const managerBtn = document.getElementById("openManagerBtn");
     const regBtn = document.createElement("button");
     regBtn.id = "cloudRegisterBtn";
@@ -15173,25 +15428,31 @@
     regBtn.className = "rounded-xl border border-emerald-400/70 bg-emerald-500/20 px-3 py-2 text-xs sm:text-sm font-bold text-emerald-100 hover:bg-emerald-500/35";
     regBtn.textContent = "📝 Inscribirme";
 
-    const adminBtn = document.createElement("button");
-    adminBtn.id = "cloudAdminBtn";
-    adminBtn.type = "button";
-    adminBtn.className = "rounded-xl border border-hexgold/70 bg-hexgold/15 px-3 py-2 text-xs sm:text-sm font-bold text-hexgold hover:bg-hexgold/25";
-    adminBtn.textContent = "🔐 Admin";
-
     const toggleRegOpenBtn = document.createElement("button");
     toggleRegOpenBtn.id = "cloudToggleRegOpenBtn";
     toggleRegOpenBtn.type = "button";
     toggleRegOpenBtn.className = "hidden rounded-xl border border-cyan-400/60 bg-cyan-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-cyan-100 hover:bg-cyan-500/30";
     toggleRegOpenBtn.textContent = "🟢 Insc. Abiertas";
 
+    const toggleSubOpenBtn = document.createElement("button");
+    toggleSubOpenBtn.id = "cloudToggleSubOpenBtn";
+    toggleSubOpenBtn.type = "button";
+    toggleSubOpenBtn.className = "hidden rounded-xl border border-purple-400/60 bg-purple-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-purple-100 hover:bg-purple-500/30";
+    toggleSubOpenBtn.textContent = "🔄 Reemplazos: ON";
+
+    const adminBtn = document.createElement("button");
+    adminBtn.id = "cloudAdminBtn";
+    adminBtn.type = "button";
+    adminBtn.className = "rounded-xl border border-hexgold/70 bg-hexgold/15 px-3 py-2 text-xs sm:text-sm font-bold text-hexgold hover:bg-hexgold/25";
+    adminBtn.textContent = "🔐 Admin";
+
     if (managerBtn && managerBtn.parentElement) {
       managerBtn.parentElement.appendChild(regBtn);
       managerBtn.parentElement.appendChild(toggleRegOpenBtn);
+      managerBtn.parentElement.appendChild(toggleSubOpenBtn);
       managerBtn.parentElement.appendChild(adminBtn);
     }
 
-    // Admin inbox card inside tourTabLive
     const liveTab = document.getElementById("tourTabLive");
     const inboxCard = document.createElement("div");
     inboxCard.id = "cloudRegistrationsCard";
@@ -15205,6 +15466,53 @@
     `;
     if (liveTab) liveTab.prepend(inboxCard);
 
+    function openReplacementFromInbox(item) {
+      const st = window.TrufasApp?.getState?.();
+      const teams = st?.tournament?.teams || [];
+      if (!teams.length) {
+        if (typeof window.showToast === "function") window.showToast("⚠️ Aún no hay equipos creados. Puedes aceptarlo con ✓.");
+        return false;
+      }
+      const targetHint = String(item.subFor || "").trim().toLowerCase();
+      let foundTeam = null;
+      let foundPlayer = null;
+      if (targetHint) {
+        for (const tm of teams) {
+          const pl = (tm.players || []).find(p => String(p.name || "").trim().toLowerCase().includes(targetHint));
+          if (pl) { foundTeam = tm; foundPlayer = pl; break; }
+        }
+      }
+      if (!foundTeam || !foundPlayer) {
+        const choices = [];
+        teams.forEach(tm => (tm.players || []).forEach(p => choices.push({ tm, p, label: `${p.name} (${tm.name})` })));
+        if (!choices.length) return false;
+        const listStr = choices.map((c, i) => `${i + 1}. ${c.label}`).join("\n");
+        const pick = prompt(`¿A qué jugador reemplazará ${item.name} (@${item.discord || ""})?\nEscribe el número:\n\n${listStr}`, "1");
+        if (pick === null) return false;
+        const idx = parseInt(pick, 10) - 1;
+        if (isNaN(idx) || idx < 0 || idx >= choices.length) return false;
+        foundTeam = choices[idx].tm;
+        foundPlayer = choices[idx].p;
+      }
+
+      if (item.discord) saveDiscordUser(item.name, item.discord);
+      if (typeof window.TrufasApp?.openReplacePlayerModal === "function") {
+        window.TrufasApp.openReplacePlayerModal(foundTeam.id, foundPlayer.id);
+        const newNameIn = document.getElementById("replaceNewPlayerInput");
+        const newEloSel = document.getElementById("replaceNewPlayerEloSelect");
+        const staffChk = document.getElementById("replaceIsStaffSubCheck");
+        if (newNameIn) newNameIn.value = item.name || "";
+        if (newEloSel) {
+          const normElo = normalizeEloId(item.elo);
+          const opt = Array.from(newEloSel.options).find(o => o.value.toLowerCase() === normElo.toLowerCase());
+          if (opt) newEloSel.value = opt.value;
+        }
+        if (staffChk) staffChk.checked = item.subType === "staff_sub";
+        return true;
+      }
+      return false;
+    }
+
     function renderRegistrationsInbox() {
       const listEl = document.getElementById("cloudRegistrationsList");
       const badgeEl = document.getElementById("cloudRegCountBadge");
@@ -15214,24 +15522,43 @@
         listEl.innerHTML = `<p class="text-xs text-amber-200/70 col-span-full">No hay inscripciones pendientes por ahora.</p>`;
         return;
       }
-      listEl.innerHTML = latestRegistrations.map(r => `
-        <div class="flex items-center justify-between gap-2 rounded-2xl border border-emerald-400/30 bg-hexbg/85 px-3.5 py-2.5">
+      listEl.innerHTML = latestRegistrations.map(r => {
+        const subTag = r.isSub
+          ? `<span class="mt-1 inline-block rounded-md border border-purple-400/50 bg-purple-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-purple-200">🔄 ${r.subType === "staff_sub" ? "Suplente Staff" : "Reemplazo"}${r.subFor ? ` por ${esc(r.subFor)}` : ""}</span>`
+          : "";
+        return `
+        <div class="flex items-center justify-between gap-2 rounded-2xl border ${r.isSub ? "border-purple-400/45 bg-purple-950/20" : "border-emerald-400/30 bg-hexbg/85"} px-3.5 py-2.5">
           <div class="min-w-0">
-            <p class="truncate text-sm font-extrabold text-white">${String(r.name || "").replace(/</g, "&lt;")}</p>
-            <p class="text-[11px] text-amber-200/80">${String(r.elo || "gold").replace(/</g, "&lt;")}${r.discord ? ` • @${String(r.discord).replace(/</g, "&lt;")}` : ""}</p>
+            <p class="truncate text-sm font-extrabold text-white">${esc(r.name)}</p>
+            <p class="text-[11px] text-amber-200/80">${esc(eloLabel(r.elo))}${r.discord ? ` • <span class="text-indigo-200 font-bold">@${esc(r.discord)}</span>` : ""}</p>
+            ${subTag}
           </div>
           <div class="flex gap-1.5 shrink-0">
-            <button data-reg-accept="${r.id}" type="button" class="rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-2.5 py-1 text-xs font-bold text-emerald-100 hover:bg-emerald-500/35">✓</button>
-            <button data-reg-reject="${r.id}" type="button" class="rounded-lg border border-rose-400/60 bg-rose-500/20 px-2.5 py-1 text-xs font-bold text-rose-100 hover:bg-rose-500/35">✕</button>
+            ${r.isSub ? `<button data-reg-sub="${r.id}" type="button" title="Abrir modal de reemplazo pre-rellenado" class="rounded-lg border border-purple-400/60 bg-purple-500/25 px-2.5 py-1 text-xs font-bold text-purple-100 hover:bg-purple-500/40">🔄</button>` : ""}
+            <button data-reg-accept="${r.id}" type="button" title="Añadir a la lista del torneo" class="rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-2.5 py-1 text-xs font-bold text-emerald-100 hover:bg-emerald-500/35">✓</button>
+            <button data-reg-reject="${r.id}" type="button" title="Descartar" class="rounded-lg border border-rose-400/60 bg-rose-500/20 px-2.5 py-1 text-xs font-bold text-rose-100 hover:bg-rose-500/35">✕</button>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-reg-sub]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-reg-sub");
+          const item = latestRegistrations.find(x => x.id === id);
+          if (!item) return;
+          if (openReplacementFromInbox(item)) {
+            await cloud.removeRegistration(id);
+          }
+        });
+      });
 
       listEl.querySelectorAll("[data-reg-accept]").forEach(btn => {
         btn.addEventListener("click", async () => {
           const id = btn.getAttribute("data-reg-accept");
           const item = latestRegistrations.find(x => x.id === id);
           if (!item) return;
+          if (item.discord) saveDiscordUser(item.name, item.discord);
           const nameInput = document.getElementById("quickAddPlayerName");
           const eloSelect = document.getElementById("quickAddPlayerElo");
           const addBtn = document.getElementById("quickAddPlayerBtn");
@@ -15254,32 +15581,404 @@
       });
     }
 
+    function renderPublicPortal() {
+      const portal = document.getElementById("trufasPublicPortal");
+      const mainEl = document.querySelector("main");
+      if (!portal || !mainEl) return;
+
+      if (isAdminUser) {
+        portal.classList.add("hidden");
+        mainEl.classList.remove("hidden");
+        return;
+      }
+
+      portal.classList.remove("hidden");
+      mainEl.classList.add("hidden");
+
+      const statusPill = document.getElementById("publicRegStatusPill");
+      const openRegBtn = document.getElementById("publicOpenRegBtn");
+      const openSubBtn = document.getElementById("publicOpenSubRegBtn");
+      const closedHint = document.getElementById("publicClosedHint");
+
+      if (statusPill) {
+        if (registrationOpenRemote) {
+          statusPill.className = "rounded-full border border-emerald-400/50 bg-emerald-500/15 px-4 py-1 text-xs sm:text-sm font-extrabold text-emerald-200";
+          statusPill.textContent = "🟢 Inscripciones Abiertas";
+        } else if (subRegistrationOpenRemote) {
+          statusPill.className = "rounded-full border border-purple-400/50 bg-purple-500/20 px-4 py-1 text-xs sm:text-sm font-extrabold text-purple-200";
+          statusPill.textContent = "🔄 Solo Reemplazos Abiertos";
+        } else {
+          statusPill.className = "rounded-full border border-rose-500/50 bg-rose-500/20 px-4 py-1 text-xs sm:text-sm font-extrabold text-rose-200";
+          statusPill.textContent = "🔴 Inscripciones Cerradas";
+        }
+      }
+      if (openRegBtn) openRegBtn.classList.toggle("hidden", !registrationOpenRemote);
+      if (openSubBtn) openSubBtn.classList.toggle("hidden", !(registrationOpenRemote || subRegistrationOpenRemote));
+      if (closedHint) closedHint.classList.toggle("hidden", registrationOpenRemote);
+
+      const modeBadge = document.getElementById("gameModeHeaderBadge")?.textContent || "ARAM RULETA";
+      const welcomeTitle = document.getElementById("publicWelcomeTitle");
+      if (welcomeTitle) welcomeTitle.textContent = `¡Bienvenido al ${modeBadge.trim()}!`;
+
+      let mine = null;
+      try { mine = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
+
+      const welcomeCard = document.getElementById("publicWelcomeCard");
+      const waitingCard = document.getElementById("publicWaitingCard");
+      const dashCard = document.getElementById("publicPlayerDashboard");
+
+      if (!mine || !mine.name) {
+        welcomeCard?.classList.remove("hidden");
+        waitingCard?.classList.add("hidden");
+        dashCard?.classList.add("hidden");
+        return;
+      }
+
+      const st = window.TrufasApp?.getState?.();
+      const t = st?.tournament || {};
+      const teams = Array.isArray(t.teams) ? t.teams : [];
+      const regPlayers = Array.isArray(t.registeredPlayers) ? t.registeredPlayers : [];
+      const myNameLow = String(mine.name).trim().toLowerCase();
+
+      let myTeam = null;
+      let myPlayerObj = null;
+      for (const tm of teams) {
+        const found = (tm.players || []).find(p => String(p?.name || p || "").trim().toLowerCase() === myNameLow);
+        if (found) { myTeam = tm; myPlayerObj = found; break; }
+      }
+
+      if (!myTeam) {
+        welcomeCard?.classList.add("hidden");
+        waitingCard?.classList.remove("hidden");
+        dashCard?.classList.add("hidden");
+
+        const inPool = regPlayers.some(rp => String(rp?.name || "").trim().toLowerCase() === myNameLow);
+        const wBadge = document.getElementById("publicWaitingBadge");
+        const wTitle = document.getElementById("publicWaitingTitle");
+        const wSub = document.getElementById("publicWaitingSubtext");
+
+        if (inPool) {
+          if (wBadge) {
+            wBadge.className = "inline-flex items-center gap-2 rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-200";
+            wBadge.textContent = "✅ INSCRITO • ESPERANDO SORTEO";
+          }
+          if (wTitle) wTitle.textContent = "¡Ya estás dentro del torneo!";
+          if (wSub) wSub.textContent = `El organizador ya te añadió a la lista oficial (${regPlayers.length} inscritos). En cuanto sortee los equipos, verás tu equipo y tus cruces aquí automáticamente.`;
+        } else {
+          if (wBadge) {
+            wBadge.className = "inline-flex items-center gap-2 rounded-full border border-hexgold/45 bg-hexgold/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-hexgoldlight";
+            wBadge.textContent = mine.isSub ? "🔄 REEMPLAZO EN REVISIÓN" : "⏳ EN ESPERA DE INGRESO";
+          }
+          if (wTitle) wTitle.textContent = "Esperando a que el organizador te ingrese al torneo...";
+          if (wSub) wSub.textContent = "No hace falta recargar la página. En cuanto te asignen un equipo, aquí mismo aparecerán tu equipo y tus cruces automáticamente.";
+        }
+
+        const detailsEl = document.getElementById("publicWaitingDetails");
+        if (detailsEl) {
+          detailsEl.innerHTML = `
+            <div class="rounded-xl border border-amber-200/15 bg-hexpanel/80 px-3.5 py-2.5">
+              <span class="block text-[10px] font-extrabold uppercase text-amber-200/65">Apodo en LoL</span>
+              <span class="font-bold text-white">${esc(mine.name)}</span>
+            </div>
+            <div class="rounded-xl border border-indigo-400/25 bg-indigo-950/25 px-3.5 py-2.5">
+              <span class="block text-[10px] font-extrabold uppercase text-indigo-300/80">Discord</span>
+              <span class="font-bold text-indigo-100">@${esc(mine.discord || "")}</span>
+            </div>
+            <div class="rounded-xl border border-hexgold/25 bg-hexpanel/80 px-3.5 py-2.5">
+              <span class="block text-[10px] font-extrabold uppercase text-hexgold/80">Elo declarado</span>
+              <span class="font-bold text-hexgoldlight">${esc(eloLabel(mine.elo))}</span>
+            </div>
+            <div class="rounded-xl border border-purple-400/25 bg-hexpanel/80 px-3.5 py-2.5">
+              <span class="block text-[10px] font-extrabold uppercase text-purple-300/80">Modalidad</span>
+              <span class="font-bold text-purple-100">${mine.isSub ? (mine.subType === "staff_sub" ? "🛡️ Suplente Staff" : `🔄 Reemplazo${mine.subFor ? ` (por ${esc(mine.subFor)})` : ""}`) : "🎮 Titular"}</span>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      welcomeCard?.classList.add("hidden");
+      waitingCard?.classList.add("hidden");
+      dashCard?.classList.remove("hidden");
+
+      const myNameTitle = document.getElementById("publicMyNameTitle");
+      if (myNameTitle) myNameTitle.textContent = myPlayerObj?.name || mine.name;
+
+      const myEloInfo = window.TrufasApp?.getEloInfo?.(myPlayerObj?.elo || mine.elo) || { label: eloLabel(mine.elo), cls: "bg-yellow-500/25 text-yellow-200 border-yellow-400/70" };
+      const myDiscord = getDiscordForPlayer(myPlayerObj?.name || mine.name) || mine.discord || "";
+      const myBadges = document.getElementById("publicMyBadges");
+      if (myBadges) {
+        myBadges.innerHTML = `
+          <span class="rounded-xl border px-2.5 py-1 text-xs font-extrabold ${myEloInfo.cls}">${esc(myEloInfo.label)}</span>
+          ${myDiscord ? `<span class="rounded-xl border border-indigo-400/45 bg-indigo-500/20 px-2.5 py-1 text-xs font-bold text-indigo-100">@${esc(myDiscord)}</span>` : ""}
+          ${myPlayerObj?.isLeader ? `<span class="rounded-xl border border-hexgold/60 bg-hexgold/20 px-2.5 py-1 text-xs font-extrabold text-hexgoldlight">👑 Líder</span>` : ""}
+          ${myPlayerObj?.isStaffSub ? `<span class="rounded-xl border border-purple-400/55 bg-purple-500/20 px-2.5 py-1 text-xs font-extrabold text-purple-200">🛡️ Staff Suplente</span>` : ""}
+        `;
+      }
+
+      const myStatsBox = document.getElementById("publicMyStatsBox");
+      if (myStatsBox) {
+        const lostSlots = Number(myPlayerObj?.lostSlots || 0);
+        myStatsBox.innerHTML = `
+          <p><strong class="text-hexgold">Modo:</strong> ${t.mode === "points" ? "📊 Liga por Puntos" : "🏆 Eliminatoria"} (${t.teamSize || 3}vs${t.teamSize || 3})</p>
+          <p><strong class="text-hexgold">Sanciones personales:</strong> ${lostSlots > 0 ? `<span class="text-rose-300 font-bold">${t.mode === "points" ? `${lostSlots} sanción (-${lostSlots * 20} pts)` : `-${lostSlots} casilla(s) de inventario (${Math.max(1, 6 - lostSlots)}/6)`}</span>` : `<span class="text-emerald-300 font-bold">Limpio (sin sanciones)</span>`}</p>
+        `;
+      }
+
+      const teamTitle = document.getElementById("publicTeamTitle");
+      if (teamTitle) teamTitle.textContent = myTeam.name || "Mi Equipo";
+
+      const statusBadge = document.getElementById("publicTeamStatusBadge");
+      if (statusBadge) {
+        if (t.championTeamId === myTeam.id) {
+          statusBadge.className = "rounded-xl border border-hexgold bg-hexgold/25 px-3 py-1 text-xs font-extrabold text-hexgoldlight";
+          statusBadge.textContent = "👑 ¡CAMPEONES!";
+        } else if (myTeam.status === "eliminated") {
+          statusBadge.className = "rounded-xl border border-rose-500/50 bg-rose-950/60 px-3 py-1 text-xs font-extrabold text-rose-200";
+          statusBadge.textContent = "❌ Eliminado";
+        } else if (myTeam.status === "bye") {
+          statusBadge.className = "rounded-xl border border-amber-400/50 bg-amber-500/20 px-3 py-1 text-xs font-extrabold text-amber-100";
+          statusBadge.textContent = "⏳ En Espera (Bye)";
+        } else {
+          statusBadge.className = "rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold text-emerald-200";
+          statusBadge.textContent = "⚔️ En juego";
+        }
+      }
+
+      const rosterEl = document.getElementById("publicTeamRoster");
+      if (rosterEl) {
+        rosterEl.innerHTML = (myTeam.players || []).map(p => {
+          const pName = typeof p === "string" ? p : (p?.name || "");
+          const isMe = pName.trim().toLowerCase() === myNameLow;
+          const pElo = window.TrufasApp?.getEloInfo?.(p?.elo) || { short: eloLabel(p?.elo), cls: "bg-slate-700/60 text-slate-200 border-slate-500/50" };
+          return `
+            <div class="flex items-center justify-between gap-2 rounded-2xl border ${isMe ? "border-hexgold/80 bg-hexgold/15" : "border-amber-200/15 bg-hexbg/80"} px-3.5 py-2.5">
+              <span class="truncate text-sm font-bold text-white">${p?.isLeader ? "👑 " : ""}${esc(pName)}${isMe ? ` <span class="text-xs text-hexgold">(Tú)</span>` : ""}</span>
+              <span class="shrink-0 rounded-lg border px-2 py-0.5 text-[11px] font-extrabold ${pElo.cls}">${esc(pElo.short || pElo.label)}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const benWrap = document.getElementById("publicTeamBenefitsWrap");
+      const benList = document.getElementById("publicTeamBenefitsList");
+      const benefits = Array.isArray(myTeam.benefits) ? myTeam.benefits : [];
+      if (benWrap && benList) {
+        if (benefits.length) {
+          benWrap.classList.remove("hidden");
+          benList.innerHTML = benefits.map(b => `<span class="rounded-lg border border-emerald-400/45 bg-emerald-500/20 px-2.5 py-1 font-bold text-emerald-100">${esc(typeof b === "string" ? b : (b.text || b.title || ""))}</span>`).join("");
+        } else {
+          benWrap.classList.add("hidden");
+        }
+      }
+
+      const getTeamName = (id, ph) => {
+        if (id) {
+          const found = teams.find(x => x.id === id);
+          if (found) return found.name;
+        }
+        return ph || "Por definir";
+      };
+
+      const nextRoundEl = document.getElementById("publicNextMatchRound");
+      const nextBodyEl = document.getElementById("publicNextMatchBody");
+      let nextMatch = null;
+      let nextLabel = t.roundName || "Próximo cruce";
+
+      if (t.mode === "points") {
+        const lms = Array.isArray(t.leagueMatches) ? t.leagueMatches : [];
+        nextMatch = lms.find(m => !m.played && (m.t1Id === myTeam.id || m.t2Id === myTeam.id));
+        if (nextMatch) nextLabel = `Jornada ${nextMatch.round || nextMatch.jornada || 1}`;
+      } else {
+        const rounds = (Array.isArray(t.bracketRounds) && t.bracketRounds.length)
+          ? t.bracketRounds
+          : (Array.isArray(t.matchups) && t.matchups.length ? [{ name: t.roundName || "Ronda Actual", matchups: t.matchups }] : []);
+        for (let i = rounds.length - 1; i >= 0; i--) {
+          const m = (rounds[i].matchups || []).find(x => !x.winnerId && (x.t1Id === myTeam.id || x.t2Id === myTeam.id));
+          if (m) { nextMatch = m; nextLabel = rounds[i].name || "Ronda"; break; }
+        }
+        if (!nextMatch && t.match && (t.match.team1Id === myTeam.id || t.match.team2Id === myTeam.id)) {
+          nextMatch = { t1Id: t.match.team1Id, t2Id: t.match.team2Id };
+          nextLabel = t.roundName || "Partida Activa";
+        }
+      }
+
+      if (nextRoundEl) nextRoundEl.textContent = nextLabel;
+      if (nextBodyEl) {
+        if (nextMatch) {
+          const n1 = getTeamName(nextMatch.t1Id, nextMatch.t1Placeholder);
+          const n2 = getTeamName(nextMatch.t2Id, nextMatch.t2Placeholder);
+          const is1 = nextMatch.t1Id === myTeam.id;
+          const is2 = nextMatch.t2Id === myTeam.id;
+          nextBodyEl.innerHTML = `
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+              <span class="rounded-2xl border ${is1 ? "border-hexgold bg-sky-500/25 text-white shadow-[0_0_20px_rgba(255,204,0,0.2)]" : "border-sky-400/40 bg-sky-950/50 text-sky-100"} px-4 py-2 font-display text-lg sm:text-xl font-bold">🔵 ${esc(n1)}${is1 ? " ★" : ""}</span>
+              <span class="font-display text-xl font-bold text-hexgold">VS</span>
+              <span class="rounded-2xl border ${is2 ? "border-hexgold bg-rose-500/25 text-white shadow-[0_0_20px_rgba(255,204,0,0.2)]" : "border-rose-400/40 bg-rose-950/50 text-rose-100"} px-4 py-2 font-display text-lg sm:text-xl font-bold">🔴 ${esc(n2)}${is2 ? " ★" : ""}</span>
+            </div>
+          `;
+        } else if (myTeam.status === "bye") {
+          nextBodyEl.innerHTML = `<p class="text-sm font-bold text-amber-200">⏳ Tu equipo descansa en esta ronda (Bye). Espera al siguiente cruce.</p>`;
+        } else {
+          nextBodyEl.innerHTML = `<p class="text-sm text-amber-200/75">Sin enfrentamiento pendiente por ahora. El organizador anunciará el siguiente cruce pronto.</p>`;
+        }
+      }
+
+      const boardTitle = document.getElementById("publicBoardTitle");
+      const boardEl = document.getElementById("publicBracketSummary");
+      if (!boardEl) return;
+
+      if (t.mode === "points") {
+        if (boardTitle) boardTitle.textContent = "📊 TABLA DE POSICIONES Y CALENDARIO";
+        const standings = window.TrufasApp?.computeLeagueStandings?.() || [];
+        const tableHtml = standings.length ? `
+          <div class="overflow-x-auto rounded-2xl border border-amber-200/20 bg-hexbg/85">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="border-b border-amber-200/20 bg-hexpanel/95 text-[11px] font-extrabold uppercase text-amber-200/80">
+                <tr>
+                  <th class="px-3 py-2.5 text-center">#</th>
+                  <th class="px-3 py-2.5">Equipo</th>
+                  <th class="px-2.5 py-2.5 text-center">PJ</th>
+                  <th class="px-2.5 py-2.5 text-center">V-D</th>
+                  <th class="px-3.5 py-2.5 text-right text-hexgold">PTS</th>
+                </tr>
+              </thead>
+              <tbody class="tabular-nums divide-y divide-amber-200/10">
+                ${standings.map((r, i) => {
+                  const isMine = r.teamId === myTeam.id;
+                  return `
+                    <tr class="${isMine ? "bg-hexgold/15 font-extrabold" : ""}">
+                      <td class="px-3 py-2.5 text-center text-amber-200">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
+                      <td class="px-3 py-2.5 text-white">${esc(r.team?.name || "")}${isMine ? ` <span class="ml-1 rounded-md bg-hexgold/25 px-1.5 py-0.5 text-[10px] text-hexgoldlight">TU EQUIPO</span>` : ""}</td>
+                      <td class="px-2.5 py-2.5 text-center text-amber-100/80">${r.played}</td>
+                      <td class="px-2.5 py-2.5 text-center text-amber-100/90">${r.wins}-${r.losses}</td>
+                      <td class="px-3.5 py-2.5 text-right font-extrabold text-hexgold">${r.points}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        ` : "";
+
+        const lms = Array.isArray(t.leagueMatches) ? t.leagueMatches : [];
+        const schedHtml = lms.length ? `
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            ${lms.map(m => {
+              const isMine = m.t1Id === myTeam.id || m.t2Id === myTeam.id;
+              const n1 = getTeamName(m.t1Id);
+              const n2 = getTeamName(m.t2Id);
+              return `
+                <div class="rounded-2xl border ${isMine ? "border-hexgold/70 bg-hexgold/10" : "border-amber-200/15 bg-hexbg/75"} px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                  <div class="font-bold">
+                    <span class="${m.winnerId === m.t1Id ? "text-emerald-300" : "text-sky-200"}">${esc(n1)}</span>
+                    <span class="mx-1.5 text-hexgold/80">vs</span>
+                    <span class="${m.winnerId === m.t2Id ? "text-emerald-300" : "text-rose-200"}">${esc(n2)}</span>
+                  </div>
+                  <span class="shrink-0 rounded-lg px-2 py-0.5 text-[10px] font-extrabold ${m.played ? "bg-emerald-500/20 text-emerald-200" : "bg-amber-500/15 text-amber-200"}">${m.played ? "Jugada" : "Pendiente"}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : `<p class="text-xs text-amber-200/70">El calendario de partidas aún no se ha generado.</p>`;
+
+        boardEl.innerHTML = tableHtml + schedHtml;
+      } else {
+        if (boardTitle) boardTitle.textContent = "🏆 CRUCES DEL TORNEO (ELIMINATORIA)";
+        const rounds = (Array.isArray(t.bracketRounds) && t.bracketRounds.length)
+          ? t.bracketRounds
+          : (Array.isArray(t.matchups) && t.matchups.length ? [{ name: t.roundName || "Ronda Actual", matchups: t.matchups }] : []);
+
+        if (!rounds.length) {
+          boardEl.innerHTML = `<p class="text-xs sm:text-sm text-amber-200/75">El organizador aún está armando los cruces. Equipos registrados: <strong>${teams.length}</strong>.</p>`;
+          return;
+        }
+
+        boardEl.innerHTML = `
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            ${rounds.map(rd => `
+              <div class="rounded-2xl border border-amber-200/15 bg-hexbg/75 p-3.5 space-y-2.5">
+                <div class="rounded-xl border border-hexgold/35 bg-hexpanel px-3 py-1.5 text-center font-display text-xs font-bold uppercase tracking-wider text-hexgoldlight">
+                  ${esc(rd.name || "Ronda")}
+                </div>
+                <div class="space-y-2">
+                  ${(rd.matchups || []).map(m => {
+                    const n1 = getTeamName(m.t1Id, m.t1Placeholder);
+                    const n2 = getTeamName(m.t2Id, m.t2Placeholder);
+                    const isMine = m.t1Id === myTeam.id || m.t2Id === myTeam.id;
+                    const w1 = m.winnerId && m.winnerId === m.t1Id;
+                    const w2 = m.winnerId && m.winnerId === m.t2Id;
+                    return `
+                      <div class="rounded-xl border ${isMine ? "border-hexgold bg-hexgold/12 shadow-[0_0_16px_rgba(255,204,0,0.14)]" : "border-amber-200/15 bg-hexpanel/80"} p-2.5 space-y-1 text-xs font-bold">
+                        <div class="flex items-center justify-between gap-2 ${w1 ? "text-emerald-300" : (m.winnerId ? "text-amber-100/50 line-through" : "text-sky-200")}">
+                          <span class="truncate">🔵 ${esc(n1)}${m.t1Id === myTeam.id ? " ★" : ""}</span>
+                          ${w1 ? "<span>🏆</span>" : ""}
+                        </div>
+                        <div class="h-px bg-amber-200/10"></div>
+                        <div class="flex items-center justify-between gap-2 ${w2 ? "text-emerald-300" : (m.winnerId ? "text-amber-100/50 line-through" : "text-rose-200")}">
+                          <span class="truncate">🔴 ${esc(n2)}${m.t2Id === myTeam.id ? " ★" : ""}</span>
+                          ${w2 ? "<span>🏆</span>" : ""}
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    const adminModal = document.getElementById("trufasAdminModal");
+    const regModal = document.getElementById("trufasRegModal");
+
+    const ADMIN_ONLY_HEADER_IDS = [
+      "headerAdminNavWrap", "spinMatchBtn", "spinAllBtn", "globalUndoBtn",
+      "globalRedoBtn", "copyDiscordBtn", "soundToggleBtn", "openManagerBtn"
+    ];
+
     function applyRoleUI() {
       adminBtn.textContent = isAdminUser ? "🔓 Salir Admin" : "🔐 Admin";
       toggleRegOpenBtn.classList.toggle("hidden", !isAdminUser);
       toggleRegOpenBtn.textContent = registrationOpenRemote ? "🟢 Insc. Abiertas" : "🔴 Insc. Cerradas";
+      toggleSubOpenBtn.classList.toggle("hidden", !isAdminUser);
+      toggleSubOpenBtn.textContent = subRegistrationOpenRemote ? "🔄 Reemplazos: ON" : "🔄 Reemplazos: OFF";
       inboxCard.classList.toggle("hidden", !isAdminUser);
 
-      // Show registration button to public only when registrationOpenRemote is true
-      regBtn.classList.toggle("hidden", !registrationOpenRemote && !isAdminUser);
-        regBtn.disabled = !registrationOpenRemote && !isAdminUser;
-        if (!registrationOpenRemote && !isAdminUser && regModal) {
-          regModal.classList.add("hidden");
-          regModal.classList.remove("flex");
-        }
+      ADMIN_ONLY_HEADER_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", !isAdminUser);
+      });
+
+      const canRegAny = isAdminUser || registrationOpenRemote || subRegistrationOpenRemote;
+      regBtn.classList.toggle("hidden", !canRegAny);
+      regBtn.disabled = !canRegAny;
+      regBtn.textContent = (!registrationOpenRemote && subRegistrationOpenRemote && !isAdminUser)
+        ? "🔄 Reemplazo"
+        : "📝 Inscribirme";
+
+      if (!canRegAny && regModal) {
+        regModal.classList.add("hidden");
+        regModal.classList.remove("flex");
+      }
 
       const allowIds = new Set([
-        "homeLogoBtn","navHomeBtn","navWheelsBtn","navTournamentBtn",
-        "gameModeAramBtn","gameModeGrietaBtn","tabBtnLive","tabBtnTeams",
-        "tabBtnSanctions","tabBtnRewards","cloudRegisterBtn","cloudAdminBtn",
-        "cloudToggleRegOpenBtn","closeAdminModalBtn","cancelAdminModalBtn",
-        "submitAdminLoginBtn","adminEmailInput","adminPassInput",
-        "closeRegModalBtn","cancelRegModalBtn","submitRegBtn",
-        "regNameInput","regEloSelect","regDiscordInput"
+        "homeLogoBtn", "openRulesBtn", "cloudRegisterBtn", "cloudAdminBtn",
+        "cloudToggleRegOpenBtn", "cloudToggleSubOpenBtn"
       ]);
 
       document.querySelectorAll("button, input, select, textarea").forEach(el => {
-        if (el.closest("#trufasAdminModal") || el.closest("#trufasRegModal")) return;
+        if (
+          el.closest("#trufasAdminModal") ||
+          el.closest("#trufasRegModal") ||
+          el.closest("#trufasPublicPortal") ||
+          el.closest("#rulesModal")
+        ) {
+          el.disabled = false;
+          el.style.opacity = "";
+          return;
+        }
         if (allowIds.has(el.id)) {
           el.disabled = false;
           el.style.opacity = "";
@@ -15288,11 +15987,57 @@
         el.disabled = !isAdminUser;
         el.style.opacity = isAdminUser ? "" : "0.65";
       });
+
+      renderPublicPortal();
     }
 
-    // Modals wiring
-    const adminModal = document.getElementById("trufasAdminModal");
-    const regModal = document.getElementById("trufasRegModal");
+    function openRegModal(forceSub = false) {
+      if (!canPublicSubmit(forceSub)) {
+        if (typeof window.showToast === "function") {
+          window.showToast("🔴 Las inscripciones están cerradas en este momento.");
+        } else {
+          alert("Las inscripciones están cerradas.");
+        }
+        return;
+      }
+      const status = document.getElementById("regStatusMsg");
+      if (status) status.textContent = "";
+
+      let mine = null;
+      try { mine = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
+      const nameIn = document.getElementById("regNameInput");
+      const eloSel = document.getElementById("regEloSelect");
+      const discIn = document.getElementById("regDiscordInput");
+      const subChk = document.getElementById("regIsSubCheck");
+      const subBox = document.getElementById("regSubFields");
+      const subForIn = document.getElementById("regSubForInput");
+      const subTypeSel = document.getElementById("regSubTypeSelect");
+
+      if (mine) {
+        if (nameIn && !nameIn.value) nameIn.value = mine.name || "";
+        if (discIn && !discIn.value) discIn.value = mine.discord || "";
+        if (eloSel && mine.elo) eloSel.value = normalizeEloId(mine.elo);
+      }
+
+      const mustBeSub = forceSub || (!registrationOpenRemote && subRegistrationOpenRemote && !isAdminUser);
+      if (subChk && subBox) {
+        subChk.checked = mustBeSub || Boolean(mine?.isSub && forceSub);
+        subBox.classList.toggle("hidden", !subChk.checked);
+      }
+      if (subForIn && !subForIn.value && mine?.subFor) subForIn.value = mine.subFor;
+      if (subTypeSel && mine?.subType) subTypeSel.value = mine.subType;
+
+      regModal.classList.remove("hidden");
+      regModal.classList.add("flex");
+    }
+
+    const regIsSubCheck = document.getElementById("regIsSubCheck");
+    const regSubFields = document.getElementById("regSubFields");
+    if (regIsSubCheck && regSubFields) {
+      regIsSubCheck.addEventListener("change", () => {
+        regSubFields.classList.toggle("hidden", !regIsSubCheck.checked);
+      });
+    }
 
     adminBtn.addEventListener("click", async () => {
       if (isAdminUser) {
@@ -15320,48 +16065,81 @@
       }
     });
 
-    regBtn.addEventListener("click", () => {
-      if (!registrationOpenRemote && !isAdminUser) {
-        if (typeof window.showToast === "function") {
-          window.showToast("🔴 Las inscripciones están cerradas.");
-        } else {
-          alert("Las inscripciones están cerradas.");
-        }
-        return;
-      }
-      document.getElementById("regStatusMsg").textContent = "";
-      regModal.classList.remove("hidden");
-      regModal.classList.add("flex");
-    });
+    regBtn.addEventListener("click", () => openRegModal(false));
+    document.getElementById("publicOpenRegBtn")?.addEventListener("click", () => openRegModal(false));
+    document.getElementById("publicOpenSubRegBtn")?.addEventListener("click", () => openRegModal(true));
+
+    const openRulesFn = () => document.getElementById("openRulesBtn")?.click();
+    document.getElementById("publicOpenRulesBtn")?.addEventListener("click", openRulesFn);
+    document.getElementById("publicWaitingRulesBtn")?.addEventListener("click", openRulesFn);
+    document.getElementById("publicDashRulesBtn")?.addEventListener("click", openRulesFn);
+
+    const resetMine = () => {
+      try { localStorage.removeItem("trufas_my_registration_v1"); } catch {}
+      renderPublicPortal();
+    };
+    document.getElementById("publicResetSessionBtn")?.addEventListener("click", resetMine);
+    document.getElementById("publicLeaveDashboardBtn")?.addEventListener("click", resetMine);
+
     document.getElementById("closeRegModalBtn").addEventListener("click", () => { regModal.classList.add("hidden"); regModal.classList.remove("flex"); });
     document.getElementById("cancelRegModalBtn").addEventListener("click", () => { regModal.classList.add("hidden"); regModal.classList.remove("flex"); });
 
     document.getElementById("submitRegBtn").addEventListener("click", async () => {
       const name = document.getElementById("regNameInput").value.trim();
       const elo = document.getElementById("regEloSelect").value;
-      const discord = document.getElementById("regDiscordInput").value.trim();
+      const discord = document.getElementById("regDiscordInput").value.trim().replace(/^@+/, "");
+      const isSub = !!document.getElementById("regIsSubCheck")?.checked;
+      const subFor = (document.getElementById("regSubForInput")?.value || "").trim();
+      const subType = document.getElementById("regSubTypeSelect")?.value || "player_sub";
       const status = document.getElementById("regStatusMsg");
+
       if (name.length < 2) {
         status.className = "text-xs font-bold text-rose-300";
-        status.textContent = "Escribe al menos 2 caracteres.";
+        status.textContent = "Escribe al menos 2 caracteres en tu apodo.";
         return;
       }
-      status.className = "text-xs font-bold text-amber-200";
-      if (!registrationOpenRemote && !isAdminUser) {
+      if (discord.length < 2) {
         status.className = "text-xs font-bold text-rose-300";
-        status.textContent = "Las inscripciones están cerradas.";
+        status.textContent = "Tu usuario de Discord es obligatorio para el reporte de Trufas.";
         return;
       }
-      status.textContent = "Enviando...";
+      if (!canPublicSubmit(isSub)) {
+        status.className = "text-xs font-bold text-rose-300";
+        status.textContent = isSub
+          ? "El registro de reemplazos está cerrado."
+          : "Las inscripciones generales están cerradas.";
+        return;
+      }
+
+      status.className = "text-xs font-bold text-amber-200";
+      status.textContent = "Enviando inscripción...";
       try {
-        await cloud.submitRegistration({ name, elo: normalizeEloId(elo), discord, createdAt: Date.now() });
+        const regPayload = {
+          name,
+          elo: normalizeEloId(elo),
+          discord,
+          isSub,
+          subFor,
+          subType,
+          createdAt: Date.now()
+        };
+        const pushedRef = await cloud.submitRegistration(regPayload);
+        try {
+          localStorage.setItem("trufas_my_registration_v1", JSON.stringify({ id: pushedRef?.key || "", ...regPayload }));
+        } catch {}
         status.className = "text-xs font-bold text-emerald-300";
-        status.textContent = "¡Listo! Ya te verá el organizador.";
+        status.textContent = "¡Inscripción enviada! Pasando a tu pantalla de espera...";
         document.getElementById("regNameInput").value = "";
         document.getElementById("regDiscordInput").value = "";
+        if (document.getElementById("regSubForInput")) document.getElementById("regSubForInput").value = "";
+        setTimeout(() => {
+          regModal.classList.add("hidden");
+          regModal.classList.remove("flex");
+          renderPublicPortal();
+        }, 450);
       } catch (err) {
         status.className = "text-xs font-bold text-rose-300";
-        status.textContent = "No se pudo enviar (revisa si el registro está abierto).";
+        status.textContent = "No se pudo enviar (verifica si las inscripciones están abiertas).";
       }
     });
 
@@ -15375,56 +16153,72 @@
 
     const origSetItem = localStorage.setItem.bind(localStorage);
 
-    toggleRegOpenBtn.addEventListener("click", async () => {
-      if (!isAdminUser) return;
-      const nextState = !registrationOpenRemote;
+    async function publishFlagsToCloud(nextRegOpen, nextSubOpen, toastMsg) {
       const activeKey = getCurrentStorageKeySafe();
       let current = {};
-      try {
-        current = JSON.parse(localStorage.getItem(activeKey) || "{}");
-      } catch {
-        current = {};
-      }
-      current.registrationOpen = nextState;
+      try { current = JSON.parse(localStorage.getItem(activeKey) || "{}"); } catch {}
+      current.registrationOpen = nextRegOpen;
+      current.subRegistrationOpen = nextSubOpen;
       origSetItem(activeKey, JSON.stringify(current));
       try {
         await cloud.publishTournament(current);
-        registrationOpenRemote = nextState;
-        if (typeof window.showToast === "function") {
-          window.showToast(nextState ? "🟢 Inscripciones abiertas para el público" : "🔴 Inscripciones cerradas para el público");
-        }
+        registrationOpenRemote = nextRegOpen;
+        subRegistrationOpenRemote = nextSubOpen;
+        if (typeof window.showToast === "function") window.showToast(toastMsg);
       } catch (err) {
-        console.error("Error al cambiar estado de inscripciones:", err);
+        console.error("Error al actualizar en Firebase:", err);
         alert("No se pudo actualizar en Firebase. Revisa las reglas de /tournament.");
       }
       applyRoleUI();
+    }
+
+    toggleRegOpenBtn.addEventListener("click", async () => {
+      if (!isAdminUser) return;
+      const nextState = !registrationOpenRemote;
+      await publishFlagsToCloud(
+        nextState,
+        subRegistrationOpenRemote,
+        nextState ? "🟢 Inscripciones abiertas para el público" : "🔴 Inscripciones cerradas para el público"
+      );
     });
 
-    // Hook localStorage.setItem so admin edits automatically publish to Realtime Database
+    toggleSubOpenBtn.addEventListener("click", async () => {
+      if (!isAdminUser) return;
+      const nextSub = !subRegistrationOpenRemote;
+      await publishFlagsToCloud(
+        registrationOpenRemote,
+        nextSub,
+        nextSub ? "🔄 Registro de reemplazos ACTIVADO" : "🔄 Registro de reemplazos DESACTIVADO"
+      );
+    });
+
     localStorage.setItem = function(key, value) {
       origSetItem(key, value);
       if (!isApplyingRemote && isAdminUser && (key === "lol_aram_ruleta_3vs3_v5" || key === "lol_grieta_ruleta_5vs5_v3")) {
         try {
           const obj = JSON.parse(value);
           obj.registrationOpen = registrationOpenRemote;
+          obj.subRegistrationOpen = subRegistrationOpenRemote;
           cloud.publishTournament(obj);
         } catch {}
       }
     };
 
-    // Watch live tournament updates
     onValue(ref(db, "tournament"), snap => {
       const data = snap.val();
       if (!data) return;
       if (typeof data.registrationOpen === "boolean") {
         registrationOpenRemote = data.registrationOpen;
       }
+      if (typeof data.subRegistrationOpen === "boolean") {
+        subRegistrationOpenRemote = data.subRegistrationOpen;
+      }
       if (!isAdminUser) {
         isApplyingRemote = true;
         try {
           origSetItem(getCurrentStorageKeySafe(), JSON.stringify(data));
-          if (typeof loadState === "function") loadState();
-          if (typeof renderAll === "function") renderAll();
+          if (typeof window.TrufasApp?.loadState === "function") window.TrufasApp.loadState();
+          if (typeof window.TrufasApp?.renderAll === "function") window.TrufasApp.renderAll();
         } finally {
           isApplyingRemote = false;
         }
@@ -15448,7 +16242,6 @@
       applyRoleUI();
     });
 
-    // Initial public lock
     applyRoleUI();
   </script>
 
