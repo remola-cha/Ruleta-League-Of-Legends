@@ -10105,7 +10105,17 @@
       if (!cleanName) return false;
       const t = state.tournament;
       if (!Array.isArray(t.registeredPlayers)) t.registeredPlayers = [];
-      t.registeredPlayers.forEach(p => { if (p && (!p.elo || p.elo === "unranked")) p.elo = "gold"; });
+      t.registeredPlayers.forEach(p => {
+        if (!p) return;
+        const map = {
+          "sin rango": "unranked", "hierro": "iron", "bronce": "bronze", "plata": "silver",
+          "oro": "gold", "platino": "platinum", "esmeralda": "emerald", "diamante": "diamond",
+          "maestro": "master", "gran maestro": "grandmaster", "g. maestro": "grandmaster", "challenger": "challenger", "retador": "challenger"
+        };
+        const low = String(p.elo || "").trim().toLowerCase();
+        if (!low || low === "unranked") p.elo = "gold";
+        else if (map[low]) p.elo = map[low];
+      });
 
       const maxP = getMaxTournamentPlayers();
       if (t.registeredPlayers.length >= maxP) {
@@ -15107,6 +15117,25 @@
       "Hierro", "Bronce", "Plata", "Oro", "Platino",
       "Esmeralda", "Diamante", "Maestro", "Gran Maestro", "Retador"
     ];
+        const ELO_LABEL_TO_ID = {
+      "sin rango": "unranked", "unranked": "unranked",
+      "hierro": "iron", "iron": "iron",
+      "bronce": "bronze", "bronze": "bronze",
+      "plata": "silver", "silver": "silver",
+      "oro": "gold", "gold": "gold",
+      "platino": "platinum", "platinum": "platinum",
+      "esmeralda": "emerald", "emerald": "emerald",
+      "diamante": "diamond", "diamond": "diamond",
+      "maestro": "master", "master": "master",
+      "gran maestro": "grandmaster", "g. maestro": "grandmaster", "grandmaster": "grandmaster",
+      "challenger": "challenger", "retador": "challenger"
+    };
+    function normalizeEloId(rawElo) {
+      const s = String(rawElo || "").trim().toLowerCase();
+      if (!s) return "gold";
+      if (ELO_LABEL_TO_ID[s]) return ELO_LABEL_TO_ID[s];
+      return rawElo;
+    }
     function ensureEloSelectPopulated(selectEl) {
       if (!selectEl) return;
       if (selectEl.options.length === 0) {
@@ -15121,10 +15150,19 @@
     const srcElo = document.getElementById("quickAddPlayerElo");
     const dstElo = document.getElementById("regEloSelect");
     ensureEloSelectPopulated(srcElo);
-    if (srcElo && dstElo && srcElo.options.length > 0) {
-      dstElo.innerHTML = srcElo.innerHTML;
-    } else {
-      ensureEloSelectPopulated(dstElo);
+    if (dstElo) {
+      dstElo.innerHTML = `
+        <option value="iron">Hierro</option>
+        <option value="bronze">Bronce</option>
+        <option value="silver">Plata</option>
+        <option value="gold" selected>Oro</option>
+        <option value="platinum">Platino</option>
+        <option value="emerald">Esmeralda</option>
+        <option value="diamond">Diamante</option>
+        <option value="master">Maestro</option>
+        <option value="grandmaster">Gran Maestro</option>
+        <option value="challenger">Challenger</option>
+      `;
     }
 
     // Inject header buttons right next to openManagerBtn
@@ -15180,7 +15218,7 @@
         <div class="flex items-center justify-between gap-2 rounded-2xl border border-emerald-400/30 bg-hexbg/85 px-3.5 py-2.5">
           <div class="min-w-0">
             <p class="truncate text-sm font-extrabold text-white">${String(r.name || "").replace(/</g, "&lt;")}</p>
-            <p class="text-[11px] text-amber-200/80">${String(r.elo || "Sin Elo").replace(/</g, "&lt;")}${r.discord ? ` • @${String(r.discord).replace(/</g, "&lt;")}` : ""}</p>
+            <p class="text-[11px] text-amber-200/80">${String(r.elo || "gold").replace(/</g, "&lt;")}${r.discord ? ` • @${String(r.discord).replace(/</g, "&lt;")}` : ""}</p>
           </div>
           <div class="flex gap-1.5 shrink-0">
             <button data-reg-accept="${r.id}" type="button" class="rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-2.5 py-1 text-xs font-bold text-emerald-100 hover:bg-emerald-500/35">✓</button>
@@ -15199,7 +15237,8 @@
           const addBtn = document.getElementById("quickAddPlayerBtn");
           if (nameInput && eloSelect && addBtn) {
             nameInput.value = item.name;
-            const matchOpt = Array.from(eloSelect.options).find(o => o.value.toLowerCase() === String(item.elo || "").toLowerCase());
+            const normElo = normalizeEloId(item.elo);
+            const matchOpt = Array.from(eloSelect.options).find(o => o.value.toLowerCase() === normElo.toLowerCase());
             if (matchOpt) eloSelect.value = matchOpt.value;
             addBtn.click();
           }
@@ -15315,7 +15354,7 @@
       }
       status.textContent = "Enviando...";
       try {
-        await cloud.submitRegistration({ name, elo, discord, createdAt: Date.now() });
+        await cloud.submitRegistration({ name, elo: normalizeEloId(elo), discord, createdAt: Date.now() });
         status.className = "text-xs font-bold text-emerald-300";
         status.textContent = "¡Listo! Ya te verá el organizador.";
         document.getElementById("regNameInput").value = "";
