@@ -585,7 +585,7 @@
           📜 Reglas
         </button>
         <button id="openChangelogBtn" type="button" title="Ver versión y novedades de la página" class="rounded-xl border border-amber-300/55 bg-amber-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
-          ✨ v2026.17
+          ✨ v2026.18
         </button>
       </div>
     </div>
@@ -664,7 +664,7 @@
         </button>
         <button id="sidebarChangelogQuickBtn" type="button" class="w-full flex items-center justify-between rounded-xl border border-amber-300/45 bg-amber-500/15 px-3.5 py-2.5 text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
           <span>✨ Notas de Versión</span>
-          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.17</span>
+          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.18</span>
         </button>
       </div>
     </div>
@@ -672,7 +672,7 @@
     <!-- Pie del Sidebar -->
     <div class="border-t border-amber-200/15 bg-hexbg/75 px-5 py-3 text-[11px] font-semibold text-amber-200/65 flex items-center justify-between">
       <span>@SOMOSTRUFAS</span>
-      <span>v2026.17</span>
+      <span>v2026.18</span>
     </div>
   </aside>
 
@@ -2138,7 +2138,7 @@
   <!-- ========================================================= -->
   <div id="championCelebrationModal" class="modal-backdrop-in fixed inset-0 z-[80] hidden items-center justify-center bg-black/88 p-4 backdrop-blur-md overflow-y-auto">
     <canvas id="celebrationConfettiCanvas" class="pointer-events-none fixed inset-0 z-0 h-full w-full"></canvas>
-    <div class="modal-pop-in relative z-10 w-full max-w-3xl rounded-[2rem] border-2 border-hexgold bg-gradient-to-b from-[#2f1a0d]/95 via-hexpanel/98 to-[#120a05]/98 p-7 sm:p-10 text-center shadow-[0_0_80px_rgba(255,204,0,0.35)] space-y-6">
+    <div class="modal-pop-in relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[2rem] border-2 border-hexgold bg-gradient-to-b from-[#2f1a0d]/95 via-hexpanel/98 to-[#120a05]/98 p-6 sm:p-9 text-center shadow-[0_0_80px_rgba(255,204,0,0.35)] space-y-6">
       <!-- Botón cerrar arriba -->
       <button id="closeCelebrationTopBtn" class="absolute right-5 top-5 rounded-xl border border-amber-200/25 bg-hexcard/90 px-3.5 py-1.5 text-sm font-bold text-amber-100 hover:border-hexgold">✕</button>
 
@@ -8669,6 +8669,7 @@
           waitingTeamId: "",
           registeredPlayers: [],
           discordUsers: {},
+          discordAvatars: {},
           resetAt: 0,
           balanceByElo: true,
           departedPlayers: [],
@@ -8778,6 +8779,7 @@
             waitingTeamId: parsed.tournament.waitingTeamId || "",
             registeredPlayers: Array.isArray(parsed.tournament.registeredPlayers) ? parsed.tournament.registeredPlayers : [],
             discordUsers: (parsed.tournament.discordUsers && typeof parsed.tournament.discordUsers === "object") ? parsed.tournament.discordUsers : {},
+            discordAvatars: (parsed.tournament.discordAvatars && typeof parsed.tournament.discordAvatars === "object") ? parsed.tournament.discordAvatars : {},
             resetAt: Number(parsed.tournament.resetAt) || 0,
             balanceByElo: typeof parsed.tournament.balanceByElo === "boolean" ? parsed.tournament.balanceByElo : true,
             departedPlayers: Array.isArray(parsed.tournament.departedPlayers) ? parsed.tournament.departedPlayers : [],
@@ -9304,6 +9306,192 @@
       }
     }
 
+    function getPlayerAvatarUrl(playerName) {
+      if (typeof window.getAvatarForPlayer === "function") {
+        const url = window.getAvatarForPlayer(playerName);
+        if (url) return url;
+      }
+      const key = String(playerName || "").trim().toLowerCase();
+      if (!key) return "";
+      try {
+        if (state?.tournament?.discordAvatars?.[key]) return state.tournament.discordAvatars[key];
+      } catch {}
+      try {
+        const map = JSON.parse(localStorage.getItem("trufas_discord_avatars_v1") || "{}");
+        if (map[key]) return map[key];
+      } catch {}
+      return "";
+    }
+
+    function getAvatarFallbackPalette(name) {
+      const palettes = [
+        "from-indigo-500 to-purple-600",
+        "from-sky-500 to-blue-600",
+        "from-emerald-500 to-teal-600",
+        "from-amber-500 to-orange-600",
+        "from-rose-500 to-pink-600",
+        "from-violet-500 to-fuchsia-600"
+      ];
+      let hash = 0;
+      const s = String(name || "T");
+      for (let i = 0; i < s.length; i++) hash = ((hash << 5) - hash) + s.charCodeAt(i);
+      return palettes[Math.abs(hash) % palettes.length];
+    }
+
+    function buildAvatarTileHtml(playerObj, opts = {}) {
+      const pName = typeof playerObj === "string" ? playerObj : (playerObj?.name || "Jugador");
+      const isLeader = Boolean(playerObj?.isLeader);
+      const isStaff = Boolean(playerObj?.isStaffSub);
+      const isMe = Boolean(opts.isMe);
+      const mood = opts.mood || "idle"; // 'idle' | 'win' | 'lose'
+      const side = opts.side || "gold"; // 'blue' | 'red' | 'gold' | 'silver' | 'bronze'
+      const sizeCls = opts.size === "sm" ? "h-10 w-10 text-xs" : (opts.size === "lg" ? "h-16 w-16 text-lg" : "h-14 w-14 text-base");
+      const avatarUrl = getPlayerAvatarUrl(pName);
+      const initials = pName.trim().split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase() || "?";
+      const grad = getAvatarFallbackPalette(pName);
+
+      const ringCls = isMe
+        ? "border-hexgold shadow-[0_0_16px_rgba(255,204,0,0.65)]"
+        : (side === "blue"
+            ? "border-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.4)]"
+            : (side === "red"
+                ? "border-rose-400 shadow-[0_0_12px_rgba(251,113,133,0.4)]"
+                : (side === "silver"
+                    ? "border-slate-300 shadow-[0_0_12px_rgba(203,213,225,0.35)]"
+                    : (side === "bronze"
+                        ? "border-amber-600 shadow-[0_0_12px_rgba(217,119,6,0.35)]"
+                        : "border-hexgold shadow-[0_0_16px_rgba(255,204,0,0.45)]"))));
+
+      const moodAnim = mood === "win" ? "stickman-win" : (mood === "lose" ? "stickman-lose grayscale-[45%]" : "stickman-idle");
+      const crownHtml = isLeader
+        ? `<span title="Líder del equipo" class="stickman-crown absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 text-base sm:text-lg drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">👑</span>`
+        : "";
+      const moodBadgeHtml = mood === "win"
+        ? `<span class="absolute -bottom-1 -right-1 z-20 flex h-5 w-5 items-center justify-center rounded-full border border-hexgold bg-hexbg text-[10px] shadow">🏆</span>`
+        : (mood === "lose"
+            ? `<span class="absolute -bottom-1 -right-1 z-20 flex h-5 w-5 items-center justify-center rounded-full border border-rose-400/70 bg-hexbg text-[10px] shadow">💔</span>`
+            : "");
+
+      const innerMedia = avatarUrl
+        ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(pName)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="h-full w-full rounded-full object-cover" /><div style="display:none" class="h-full w-full items-center justify-center rounded-full bg-gradient-to-br ${grad} font-display font-bold text-white">${escapeHtml(initials)}</div>`
+        : `<div class="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br ${grad} font-display font-bold text-white">${escapeHtml(initials)}</div>`;
+
+      const nameCls = isMe
+        ? "bg-hexgold/25 text-hexgoldlight border border-hexgold/55"
+        : (mood === "win" ? "text-hexgoldlight" : "text-amber-100/90");
+
+      return `
+        <div class="flex flex-col items-center ${opts.size === "sm" ? "w-14" : "w-16 sm:w-20"}">
+          <div class="relative ${moodAnim}" style="${opts.delay ? `animation-delay:${opts.delay}s` : ""}">
+            ${crownHtml}
+            <div class="relative ${sizeCls} overflow-hidden rounded-full border-[3px] ${ringCls} bg-hexbg">
+              ${innerMedia}
+            </div>
+            ${moodBadgeHtml}
+          </div>
+          <span class="mt-1.5 max-w-full truncate rounded-md px-1.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold ${nameCls}" title="${escapeHtml(pName)}">${escapeHtml(pName)}</span>
+          ${isStaff ? `<span class="mt-0.5 rounded bg-purple-500/35 px-1 py-0.5 text-[9px] font-extrabold text-purple-200">🛡️ STAFF</span>` : ""}
+        </div>
+      `;
+    }
+
+    function getPodiumTeamsList(tourObj) {
+      const t = tourObj || state.tournament;
+      const teams = Array.isArray(t?.teams) ? t.teams : [];
+      if (!teams.length) return [];
+
+      let first = teams.find(x => x.id === t.championTeamId) || null;
+      let second = teams.find(x => x.id === t.runnerUpTeamId && x.id !== first?.id) || null;
+      let third = null;
+
+      if (t.mode === "points" && typeof computeLeagueStandings === "function") {
+        const standings = computeLeagueStandings();
+        const ordered = standings.map(r => teams.find(x => x.id === r.teamId)).filter(Boolean);
+        if (!first && ordered[0]) first = ordered[0];
+        if (!second) second = ordered.find(x => x.id !== first?.id) || null;
+        third = ordered.find(x => x.id !== first?.id && x.id !== second?.id) || null;
+      } else {
+        const remaining = teams
+          .filter(x => x.id !== first?.id && x.id !== second?.id)
+          .sort((a, b) => (b.wins || 0) - (a.wins || 0));
+        if (!second && remaining.length >= 2) {
+          second = remaining.shift();
+        }
+        if (remaining.length >= 1) {
+          third = remaining[0];
+        }
+      }
+
+      const podium = [];
+      if (first) podium.push({ rank: 1, medal: "🥇", label: "1.ER LUGAR", side: "gold", team: first });
+      if (second) podium.push({ rank: 2, medal: "🥈", label: "2.º LUGAR", side: "silver", team: second });
+      if (third) podium.push({ rank: 3, medal: "🥉", label: "3.ER LUGAR", side: "bronze", team: third });
+      return podium;
+    }
+
+    function buildTournamentPodiumHtml(tourObj, highlightTeamId = "") {
+      const podium = getPodiumTeamsList(tourObj);
+      if (!podium.length) return "";
+      const byRank = { 1: podium.find(p => p.rank === 1), 2: podium.find(p => p.rank === 2), 3: podium.find(p => p.rank === 3) };
+      // Orden visual clásico de podio: 2.º (izq) — 1.º (centro alto) — 3.º (der)
+      const slots = byRank[3]
+        ? [byRank[2], byRank[1], byRank[3]].filter(Boolean)
+        : [byRank[2], byRank[1]].filter(Boolean);
+
+      return `
+        <div class="rounded-2xl border border-hexgold/35 bg-hexbg/80 p-4 sm:p-5 space-y-3">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-hexgold text-center">🏆 PODIO OFICIAL DEL TORNEO</p>
+          <div class="grid grid-cols-1 ${slots.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"} gap-3 items-end pt-2">
+            ${slots.map(slot => {
+              const isFirst = slot.rank === 1;
+              const isSecond = slot.rank === 2;
+              const isMine = highlightTeamId && slot.team.id === highlightTeamId;
+              const borderCls = isFirst
+                ? "border-hexgold bg-gradient-to-b from-amber-500/25 via-hexpanel to-hexbg shadow-[0_0_28px_rgba(255,204,0,0.25)]"
+                : (isSecond
+                    ? "border-slate-300/60 bg-gradient-to-b from-slate-400/20 via-hexpanel to-hexbg"
+                    : "border-amber-600/60 bg-gradient-to-b from-amber-700/20 via-hexpanel to-hexbg");
+              const pedestalH = isFirst ? "sm:min-h-[195px]" : (isSecond ? "sm:min-h-[168px]" : "sm:min-h-[148px]");
+              const pedestalBar = isFirst
+                ? "bg-gradient-to-r from-amber-500 via-hexgold to-amber-500 text-hexbg"
+                : (isSecond ? "bg-gradient-to-r from-slate-400 via-slate-200 to-slate-400 text-slate-950" : "bg-gradient-to-r from-amber-700 via-amber-500 to-amber-700 text-amber-50");
+              const avatars = (slot.team.players || []).map((p, i) =>
+                buildAvatarTileHtml(p, {
+                  size: "sm",
+                  side: slot.side,
+                  mood: isFirst ? "win" : "idle",
+                  delay: (i * 0.14).toFixed(2)
+                })
+              ).join("");
+              return `
+                <div class="flex flex-col justify-between rounded-2xl border-2 ${borderCls} ${pedestalH} overflow-hidden ${isMine ? "ring-2 ring-emerald-400/80" : ""}">
+                  <div class="p-3.5 space-y-2.5 text-center">
+                    <div class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-hexbg/80 px-2.5 py-0.5 text-[11px] font-extrabold text-white">
+                      <span class="text-base">${slot.medal}</span>
+                      <span>${slot.label}</span>
+                    </div>
+                    <p class="font-display text-base sm:text-lg font-bold ${isFirst ? "text-hexgold" : "text-white"} truncate" title="${escapeHtml(slot.team.name)}">${escapeHtml(slot.team.name)}</p>
+                    <div class="flex flex-wrap items-start justify-center gap-2 pt-2">
+                      ${avatars}
+                    </div>
+                  </div>
+                  <div class="${pedestalBar} py-1.5 text-center font-display text-xs font-extrabold tracking-widest uppercase">
+                    ${slot.medal} PUESTO #${slot.rank}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    window.TrufasAvatars = {
+      getPlayerAvatarUrl,
+      buildAvatarTileHtml,
+      buildTournamentPodiumHtml
+    };
+
     function openChampionCelebration(team) {
       if (!team) return;
       const modal = document.getElementById("championCelebrationModal");
@@ -9320,11 +9508,14 @@
       }
 
       const listEl = document.getElementById("celebrationPlayersList");
-      listEl.innerHTML = team.players.map(p => `
-        <span class="inline-flex items-center gap-1.5 rounded-2xl border-2 ${p.isLeader ? "border-hexgold bg-hexgold/20 text-hexgoldlight" : "border-amber-200/30 bg-hexcard text-amber-50"} px-4 py-2 text-base font-extrabold shadow-md">
-          ${p.isLeader ? "👑 " : ""}${escapeHtml(p.name)}${p.isStaffSub ? ` <span class="rounded bg-purple-500/35 px-1.5 py-0.5 text-xs text-purple-200">🛡️ STAFF</span>` : ""}
-        </span>
-      `).join("");
+      listEl.innerHTML = `
+        <div class="w-full space-y-4">
+          <div class="flex flex-wrap items-start justify-center gap-4 pt-3">
+            ${team.players.map((p, idx) => buildAvatarTileHtml(p, { size: "lg", side: "gold", mood: "win", delay: (idx * 0.14).toFixed(2) })).join("")}
+          </div>
+          ${buildTournamentPodiumHtml(state.tournament, team.id)}
+        </div>
+      `;
 
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -10795,14 +10986,22 @@
       importBulkTextToRoster(true);
 
       const roster = Array.isArray(t.registeredPlayers) ? [...t.registeredPlayers] : [];
-      if (roster.length < 2) {
-        showToast("⚠️ Registra al menos 2 participantes para sortear equipos.");
+      const size = Math.max(1, Math.min(5, Number(t.teamSize) || 3));
+      const minP = size * 2;
+      if (roster.length < minP) {
+        showToast(`🚫 Equipos incompletos bloqueados: en ${size}vs${size} necesitas mínimo ${minP} jugadores (tienes ${roster.length}; faltan ${minP - roster.length}).`);
         return;
       }
 
-      const size = Math.max(1, Math.min(5, Number(t.teamSize) || 3));
+      const remainder = roster.length % size;
+      if (remainder !== 0) {
+        const missing = size - remainder;
+        showToast(`🚫 No se pueden crear equipos incompletos en ${size}vs${size}: tienes ${roster.length} jugadores (faltan ${missing} para completar otro equipo o sobran ${remainder}).`);
+        return;
+      }
+
       const maxP = getMaxTournamentPlayers();
-      const estTeams = Math.ceil(roster.length / size);
+      const estTeams = Math.floor(roster.length / size);
       if (estTeams > MAX_TOURNAMENT_TEAMS || roster.length > maxP) {
         showToast(`🚫 Tope de ${MAX_TOURNAMENT_TEAMS} equipos: en ${size}vs${size} el máximo son ${maxP} jugadores (tienes ${roster.length}). Quita ${roster.length - maxP} antes de sortear.`);
         return;
@@ -11077,8 +11276,12 @@
         }))
         .filter(p => p.name.length > 0);
 
-      if (cleanedPlayers.length === 0) {
-        showToast("⚠️ Escribe al menos un nombre de integrante.");
+      const reqSize = Math.max(1, Math.min(5, Number(t.teamSize) || 3));
+      if (cleanedPlayers.length !== reqSize) {
+        const diffText = cleanedPlayers.length < reqSize
+          ? `faltan ${reqSize - cleanedPlayers.length}`
+          : `sobran ${cleanedPlayers.length - reqSize}`;
+        showToast(`🚫 Moderación estricta (${reqSize}vs${reqSize}): el equipo debe tener exactamente ${reqSize} integrantes (tienes ${cleanedPlayers.length}; ${diffText}).`);
         return;
       }
       if (!cleanedPlayers.some(p => p.isLeader)) cleanedPlayers[0].isLeader = true;
@@ -15953,6 +16156,50 @@
       } catch {}
     }
 
+    function saveDiscordAvatar(playerName, avatarUrl) {
+      const key = String(playerName || "").trim().toLowerCase();
+      const cleanUrl = String(avatarUrl || "").trim();
+      if (!key || !cleanUrl) return;
+      try {
+        const avMap = JSON.parse(localStorage.getItem("trufas_discord_avatars_v1") || "{}");
+        avMap[key] = cleanUrl;
+        localStorage.setItem("trufas_discord_avatars_v1", JSON.stringify(avMap));
+      } catch {}
+      try {
+        const st = window.TrufasApp?.getState?.();
+        if (st && st.tournament) {
+          if (!st.tournament.discordAvatars || typeof st.tournament.discordAvatars !== "object") {
+            st.tournament.discordAvatars = {};
+          }
+          st.tournament.discordAvatars[key] = cleanUrl;
+          window.TrufasApp.saveState();
+        }
+      } catch {}
+    }
+
+    function getAvatarForPlayer(name) {
+      const key = String(name || "").trim().toLowerCase();
+      if (!key) return "";
+      try {
+        const st = window.TrufasApp?.getState?.();
+        if (st?.tournament?.discordAvatars?.[key]) return st.tournament.discordAvatars[key];
+      } catch {}
+      try {
+        const avMap = JSON.parse(localStorage.getItem("trufas_discord_avatars_v1") || "{}");
+        if (avMap[key]) return avMap[key];
+      } catch {}
+      try {
+        const mine = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null");
+        if (mine && String(mine.name || "").trim().toLowerCase() === key && mine.avatarUrl) return mine.avatarUrl;
+      } catch {}
+      try {
+        const reg = latestRegistrations.find(r => String(r.name || "").trim().toLowerCase() === key && r.avatarUrl);
+        if (reg) return reg.avatarUrl;
+      } catch {}
+      return "";
+    }
+    window.getAvatarForPlayer = getAvatarForPlayer;
+
     function getDiscordForPlayer(name) {
       const key = String(name || "").trim().toLowerCase();
       if (!key) return "";
@@ -16069,6 +16316,7 @@
       }
 
       if (item.discord) saveDiscordUser(item.name, item.discord);
+          if (item.avatarUrl) saveDiscordAvatar(item.name, item.avatarUrl);
       if (typeof window.TrufasApp?.openReplacePlayerModal === "function") {
         window.TrufasApp.openReplacePlayerModal(foundTeam.id, foundPlayer.id);
         const newNameIn = document.getElementById("replaceNewPlayerInput");
@@ -16101,10 +16349,13 @@
           : "";
         return `
         <div class="flex items-center justify-between gap-2 rounded-2xl border ${r.isSub ? "border-purple-400/45 bg-purple-950/20" : "border-emerald-400/30 bg-hexbg/85"} px-3.5 py-2.5">
-          <div class="min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${r.avatarUrl ? `<img src="${esc(r.avatarUrl)}" alt="" class="h-9 w-9 shrink-0 rounded-full border border-emerald-400/60 object-cover bg-hexbg" />` : ""}
+            <div class="min-w-0">
             <p class="truncate text-sm font-extrabold text-white">${esc(r.name)}</p>
             <p class="text-[11px] text-amber-200/80">${esc(eloLabel(r.elo))}${r.discord ? ` • <span class="text-indigo-200 font-bold">@${esc(r.discord)}</span>${r.discordVerified ? ` <span title="Cuenta verificada con Discord" class="text-emerald-300 font-extrabold">✓</span>` : ""}` : ""}</p>
             ${subTag}
+            </div>
           </div>
           <div class="flex gap-1.5 shrink-0">
             ${r.isSub ? `<button data-reg-sub="${r.id}" type="button" title="Abrir modal de reemplazo pre-rellenado" class="rounded-lg border border-purple-400/60 bg-purple-500/25 px-2.5 py-1 text-xs font-bold text-purple-100 hover:bg-purple-500/40">🔄</button>` : ""}
@@ -16132,6 +16383,7 @@
           const item = latestRegistrations.find(x => x.id === id);
           if (!item) return;
           if (item.discord) saveDiscordUser(item.name, item.discord);
+          if (item.avatarUrl) saveDiscordAvatar(item.name, item.avatarUrl);
           const nameInput = document.getElementById("quickAddPlayerName");
           const eloSelect = document.getElementById("quickAddPlayerElo");
           const addBtn = document.getElementById("quickAddPlayerBtn");
@@ -16554,23 +16806,19 @@
 
       function renderStickmenSquad(teamObj, side, mood) {
         const players = Array.isArray(teamObj?.players) ? teamObj.players : [];
-        const colorHex = side === "blue" ? "#38bdf8" : "#fb7185";
         if (!players.length) {
           return `<span class="text-xs text-amber-200/60 italic">Por definir</span>`;
         }
         return `
-          <div class="flex flex-wrap items-end justify-center gap-2 sm:gap-3 pt-1">
+          <div class="flex flex-wrap items-start justify-center gap-3 sm:gap-4 pt-3">
             ${players.map((p, idx) => {
               const pName = typeof p === "string" ? p : (p?.name || "");
               const isMe = pName.trim().toLowerCase() === myNameLow;
-              const isLdr = Boolean(p?.isLeader);
-              const delay = (idx * 0.16).toFixed(2);
-              return `
-                <div class="flex flex-col items-center w-16 sm:w-20" style="animation-delay:${delay}s">
-                  ${buildStickmanSvg(side, mood, isLdr, isMe ? "#ffcc00" : colorHex)}
-                  <span class="mt-0.5 max-w-full truncate rounded-md px-1.5 py-0.5 text-[10px] sm:text-[11px] font-bold ${isMe ? "bg-hexgold/25 text-hexgoldlight border border-hexgold/50" : "text-amber-100/85"}">${esc(pName)}</span>
-                </div>
-              `;
+              const delay = (idx * 0.14).toFixed(2);
+              if (window.TrufasAvatars?.buildAvatarTileHtml) {
+                return window.TrufasAvatars.buildAvatarTileHtml(p, { side, mood, isMe, delay });
+              }
+              return `<span class="text-xs font-bold text-white">${esc(pName)}</span>`;
             }).join("")}
           </div>
         `;
@@ -16921,7 +17169,7 @@
       if (!modal || !card) return;
 
       if (isWinner) {
-        card.className = "modal-pop-in relative w-full max-w-2xl rounded-[2rem] border-2 border-hexgold bg-gradient-to-b from-[#2f1a0d]/95 via-hexpanel/98 to-[#120a05]/98 p-7 sm:p-9 text-center shadow-[0_0_70px_rgba(255,204,0,0.35)] space-y-5";
+        card.className = "modal-pop-in relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-[2rem] border-2 border-hexgold bg-gradient-to-b from-[#2f1a0d]/95 via-hexpanel/98 to-[#120a05]/98 p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(255,204,0,0.35)] space-y-5";
         if (iconWrap) {
           iconWrap.className = "animate-trophy-float flex h-24 w-24 items-center justify-center rounded-3xl border-2 border-hexgold/70 bg-hexgold/20 text-6xl shadow-[0_0_35px_rgba(255,204,0,0.45)]";
           iconWrap.textContent = "🏆";
@@ -16935,7 +17183,7 @@
         if (msg) msg.textContent = "¡Increíble torneo! Dominasteis las partidas y os lleváis el primer lugar. Tus Trufas quedarán registradas con tu usuario de Discord.";
         if (boxLabel) boxLabel.textContent = "Integrantes Campeones";
       } else {
-        card.className = "modal-pop-in relative w-full max-w-2xl rounded-[2rem] border-2 border-hexcyan/70 bg-gradient-to-b from-[#251314]/95 via-hexpanel/98 to-[#120a05]/98 p-7 sm:p-9 text-center shadow-[0_0_60px_rgba(251,146,60,0.25)] space-y-5";
+        card.className = "modal-pop-in relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-[2rem] border-2 border-hexcyan/70 bg-gradient-to-b from-[#251314]/95 via-hexpanel/98 to-[#120a05]/98 p-6 sm:p-8 text-center shadow-[0_0_60px_rgba(251,146,60,0.25)] space-y-5";
         if (iconWrap) {
           iconWrap.className = "animate-trophy-float flex h-24 w-24 items-center justify-center rounded-3xl border-2 border-hexcyan/70 bg-hexcyan/15 text-6xl shadow-[0_0_30px_rgba(251,146,60,0.3)]";
           iconWrap.textContent = isRunnerUp ? "🥈" : "💪";
@@ -16958,11 +17206,31 @@
         msg.innerHTML = `${esc(msg.textContent)}<br/><span class="mt-2 inline-block rounded-xl border border-hexgold/55 bg-hexgold/15 px-4 py-1.5 text-sm sm:text-base font-extrabold text-hexgoldlight">🪙 Premio ganado: ${esc(trufasText)}</span>`;
       }
       const listTeam = isWinner ? champTeam : myTeam;
+      const myMood = isWinner ? "win" : "lose";
+      const mySide = isWinner ? "gold" : (isRunnerUp ? "silver" : "red");
+      const stForPodium = window.TrufasApp?.getState?.();
       if (playersList) {
-        playersList.innerHTML = (listTeam.players || []).map(p => {
+        const avatarsHtml = (listTeam.players || []).map((p, idx) => {
+          if (window.TrufasAvatars?.buildAvatarTileHtml) {
+            return window.TrufasAvatars.buildAvatarTileHtml(p, {
+              size: "md",
+              side: mySide,
+              mood: myMood,
+              delay: (idx * 0.14).toFixed(2)
+            });
+          }
           const pName = typeof p === "string" ? p : (p?.name || "");
           return `<span class="rounded-xl border border-hexgold/40 bg-hexpanel px-3 py-1.5 text-xs sm:text-sm font-bold text-white">${p?.isLeader ? "👑 " : ""}${esc(pName)}</span>`;
         }).join("");
+        const podiumHtml = (window.TrufasAvatars?.buildTournamentPodiumHtml && stForPodium?.tournament)
+          ? window.TrufasAvatars.buildTournamentPodiumHtml(stForPodium.tournament, myTeam.id)
+          : "";
+        playersList.innerHTML = `
+          <div class="w-full space-y-4">
+            <div class="flex flex-wrap items-start justify-center gap-3.5 pt-3">${avatarsHtml}</div>
+            ${podiumHtml}
+          </div>
+        `;
       }
 
       modal.classList.remove("hidden");
@@ -17053,6 +17321,7 @@
           elo: normalizeEloId(elo),
           discord,
           discordId,
+          avatarUrl: verifiedDiscord?.avatarUrl || "",
           discordVerified: true,
           isSub,
           subFor,
@@ -17207,7 +17476,7 @@
   <!-- MODAL FINAL PARA JUGADORES (VICTORIA O DERROTA MOTIVADORA)-->
   <!-- ========================================================= -->
   <div id="publicEndResultModal" class="modal-backdrop-in fixed inset-0 z-[96] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md overflow-y-auto">
-    <div id="publicEndResultCard" class="modal-pop-in relative w-full max-w-2xl rounded-[2rem] border-2 border-hexgold bg-gradient-to-b from-[#2f1a0d]/95 via-hexpanel/98 to-[#120a05]/98 p-7 sm:p-9 text-center shadow-[0_0_70px_rgba(255,204,0,0.3)] space-y-5">
+    <div id="publicEndResultCard" class="modal-pop-in relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-[2rem] border-2 border-hexgold bg-gradient-to-b from-[#2f1a0d]/95 via-hexpanel/98 to-[#120a05]/98 p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(255,204,0,0.3)] space-y-5">
       <button id="closePublicEndModalBtn" type="button" class="absolute right-5 top-5 rounded-xl border border-amber-200/25 bg-hexcard px-3.5 py-1.5 text-sm font-bold text-amber-100 hover:border-hexgold">✕</button>
 
       <div class="flex flex-col items-center gap-3">
@@ -17259,7 +17528,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h3 class="font-display text-xl sm:text-2xl font-bold text-hexgold trufa-title-glow">NOTAS DE VERSIÓN</h3>
-              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.17 • Actual</span>
+              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.18 • Actual</span>
             </div>
             <p class="text-xs sm:text-sm text-amber-200/75">Año 2026 • Todas las mejoras, cambios y arreglos de la plataforma Somos Trufas.</p>
           </div>
@@ -17270,12 +17539,36 @@
       <!-- Cuerpo con historial de versiones -->
       <div class="flex-1 overflow-y-auto p-6 space-y-5">
 
-        <!-- VERSIÓN ACTUAL: v2026.17 -->
+        <!-- VERSIÓN ACTUAL: v2026.18 -->
         <article class="rounded-2xl border-2 border-hexgold/50 bg-hexbg/80 p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
             <div class="flex items-center gap-2.5">
-              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.17</span>
+              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.18</span>
               <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2.5 py-0.5 text-[11px] font-extrabold text-hexgoldlight">NUEVA</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🛡️ Moderación</span>
+              <span><strong>Bloqueo estricto de equipos incompletos:</strong> tanto al sortear como al crear equipos manuales, el sistema impide formar equipos si falta algún integrante para el formato activo (3vs3, 5vs5, etc.) e indica exactamente cuántos faltan o sobran.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span><strong>Fotos de perfil reales en VS, Victoria y Derrota:</strong> se reemplazaron los muñequitos por las fotos de perfil de Discord de cada integrante (con avatar de iniciales si entran manual), mostrando la <strong>👑 corona del Líder</strong> y animaciones de victoria o derrota.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/50 bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">🏆 Nuevo</span>
+              <span><strong>Podio oficial de equipos con medallas:</strong> al finalizar el torneo (tanto en la pantalla del organizador como en la de cada jugador) se muestra un podio visual de <strong>🥇 1.er Lugar</strong>, <strong>🥈 2.º Lugar</strong> y <strong>🥉 3.er Lugar</strong> con las fotos y coronas de cada equipo.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.17 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.17</span>
             </div>
             <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
           </div>
@@ -17446,7 +17739,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.17";
+      const APP_VERSION = "2026.18";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
