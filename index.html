@@ -585,7 +585,7 @@
           📜 Reglas
         </button>
         <button id="openChangelogBtn" type="button" title="Ver versión y novedades de la página" class="rounded-xl border border-amber-300/55 bg-amber-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
-          ✨ v2026.16
+          ✨ v2026.17
         </button>
       </div>
     </div>
@@ -664,7 +664,7 @@
         </button>
         <button id="sidebarChangelogQuickBtn" type="button" class="w-full flex items-center justify-between rounded-xl border border-amber-300/45 bg-amber-500/15 px-3.5 py-2.5 text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
           <span>✨ Notas de Versión</span>
-          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.16</span>
+          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.17</span>
         </button>
       </div>
     </div>
@@ -672,7 +672,7 @@
     <!-- Pie del Sidebar -->
     <div class="border-t border-amber-200/15 bg-hexbg/75 px-5 py-3 text-[11px] font-semibold text-amber-200/65 flex items-center justify-between">
       <span>@SOMOSTRUFAS</span>
-      <span>v2026.16</span>
+      <span>v2026.17</span>
     </div>
   </aside>
 
@@ -10485,8 +10485,8 @@
       let funIdx = 0;
       let eggIdx = 0;
       for (let i = 0; i < count; i++) {
-        // Easter egg mítico del server (~25% de probabilidad por equipo)
-        if (eggIdx < availableEggs.length && Math.random() < 0.25) {
+        // Easter egg mítico del server: probabilidad muy baja (4% por equipo y máximo 1 por sorteo)
+        if (eggIdx === 0 && availableEggs.length > 0 && Math.random() < 0.04) {
           result.push(availableEggs[eggIdx++]);
         } else if (funIdx < availableFun.length) {
           result.push(availableFun[funIdx++]);
@@ -17259,7 +17259,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h3 class="font-display text-xl sm:text-2xl font-bold text-hexgold trufa-title-glow">NOTAS DE VERSIÓN</h3>
-              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.16 • Actual</span>
+              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.17 • Actual</span>
             </div>
             <p class="text-xs sm:text-sm text-amber-200/75">Año 2026 • Todas las mejoras, cambios y arreglos de la plataforma Somos Trufas.</p>
           </div>
@@ -17270,12 +17270,28 @@
       <!-- Cuerpo con historial de versiones -->
       <div class="flex-1 overflow-y-auto p-6 space-y-5">
 
-        <!-- VERSIÓN ACTUAL: v2026.16 -->
+        <!-- VERSIÓN ACTUAL: v2026.17 -->
         <article class="rounded-2xl border-2 border-hexgold/50 bg-hexbg/80 p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
             <div class="flex items-center gap-2.5">
-              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.16</span>
+              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.17</span>
               <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2.5 py-0.5 text-[11px] font-extrabold text-hexgoldlight">NUEVA</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-amber-400/50 bg-amber-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-200">⚡ Ajustado</span>
+              <span><strong>Rareza real de los Easter Eggs:</strong> se bajó la probabilidad de los nombres míticos del server del 25% al <strong>4% por equipo</strong> y con un tope estricto de <strong>máximo 1 Easter Egg por sorteo</strong> para que sean una verdadera sorpresa.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.16 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.16</span>
             </div>
             <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
           </div>
@@ -17430,7 +17446,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.16";
+      const APP_VERSION = "2026.17";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
