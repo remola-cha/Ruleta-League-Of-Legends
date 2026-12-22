@@ -474,19 +474,20 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
   
-    /* Menú Lateral (Sidebar Drawer) */
+    /* Menú Lateral (Sidebar Drawer) - Nítido sin capa GPU borrosa */
     #trufasSidebarBackdrop {
-      transition: opacity 0.28s var(--ease-smooth);
+      transition: opacity 0.24s var(--ease-smooth);
     }
     #trufasSidebar {
-      transition: transform 0.32s var(--ease-spring);
-      will-change: transform;
+      transition: left 0.28s var(--ease-spring), visibility 0.28s linear;
     }
     #trufasSidebar.sidebar-closed {
-      transform: translateX(-105%);
+      left: -340px;
+      visibility: hidden;
     }
     #trufasSidebar.sidebar-open {
-      transform: translateX(0);
+      left: 0;
+      visibility: visible;
     }
 
   </style>
@@ -584,7 +585,7 @@
           📜 Reglas
         </button>
         <button id="openChangelogBtn" type="button" title="Ver versión y novedades de la página" class="rounded-xl border border-amber-300/55 bg-amber-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
-          ✨ v2026.14
+          ✨ v2026.15
         </button>
       </div>
     </div>
@@ -593,8 +594,8 @@
   <!-- ========================================================= -->
   <!-- MENÚ LATERAL DESLIZANTE (SIDEBAR DRAWER ☰)                -->
   <!-- ========================================================= -->
-  <div id="trufasSidebarBackdrop" class="fixed inset-0 z-[70] hidden bg-black/45 opacity-0"></div>
-  <aside id="trufasSidebar" aria-label="Menú lateral" class="sidebar-closed fixed inset-y-0 left-0 z-[75] flex w-[310px] max-w-[88vw] flex-col border-r border-hexgold/30 bg-gradient-to-b from-[#23130a] via-hexpanel to-[#100804] shadow-[16px_0_50px_rgba(0,0,0,0.8)]">
+  <div id="trufasSidebarBackdrop" class="fixed inset-0 z-[70] hidden bg-black/15 opacity-0"></div>
+  <aside id="trufasSidebar" aria-label="Menú lateral" class="sidebar-closed fixed inset-y-0 z-[75] flex w-[310px] max-w-[88vw] flex-col border-r border-hexgold/35 bg-[#1a0f08] shadow-[14px_0_40px_rgba(0,0,0,0.75)]">
     <!-- Cabecera del Sidebar -->
     <div class="flex items-center justify-between gap-2 border-b border-hexgold/20 bg-hexbg/70 px-5 py-4">
       <div class="flex items-center gap-2.5">
@@ -663,7 +664,7 @@
         </button>
         <button id="sidebarChangelogQuickBtn" type="button" class="w-full flex items-center justify-between rounded-xl border border-amber-300/45 bg-amber-500/15 px-3.5 py-2.5 text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
           <span>✨ Notas de Versión</span>
-          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.14</span>
+          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.15</span>
         </button>
       </div>
     </div>
@@ -671,7 +672,7 @@
     <!-- Pie del Sidebar -->
     <div class="border-t border-amber-200/15 bg-hexbg/75 px-5 py-3 text-[11px] font-semibold text-amber-200/65 flex items-center justify-between">
       <span>@SOMOSTRUFAS</span>
-      <span>v2026.14</span>
+      <span>v2026.15</span>
     </div>
   </aside>
 
@@ -17222,7 +17223,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h3 class="font-display text-xl sm:text-2xl font-bold text-hexgold trufa-title-glow">NOTAS DE VERSIÓN</h3>
-              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.14 • Actual</span>
+              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.15 • Actual</span>
             </div>
             <p class="text-xs sm:text-sm text-amber-200/75">Año 2026 • Todas las mejoras, cambios y arreglos de la plataforma Somos Trufas.</p>
           </div>
@@ -17233,12 +17234,36 @@
       <!-- Cuerpo con historial de versiones -->
       <div class="flex-1 overflow-y-auto p-6 space-y-5">
 
-        <!-- VERSIÓN ACTUAL: v2026.14 -->
+        <!-- VERSIÓN ACTUAL: v2026.15 -->
         <article class="rounded-2xl border-2 border-hexgold/50 bg-hexbg/80 p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
             <div class="flex items-center gap-2.5">
-              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.14</span>
+              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.15</span>
               <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2.5 py-0.5 text-[11px] font-extrabold text-hexgoldlight">NUEVA</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span><strong>Verificación oficial con Discord (OAuth2):</strong> los jugadores conectan su cuenta real de Discord al inscribirse, mostrando su avatar, su <code>@usuario</code> real y el sello verde <strong>✓ Verificado</strong> en el formulario y en la bandeja del organizador.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span><strong>Navegación con historial (Atrás / Adelante):</strong> nuevos botones <strong>← Atrás</strong> y <strong>→</strong> en la barra superior (también con <code>Alt + ←</code> / <code>Alt + →</code>), botón <strong>← Volver</strong> en Ruletas y Torneo, y accesos directos de navegación dentro del menú lateral.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🔧 Arreglado</span>
+              <span><strong>Menú lateral 100% nítido:</strong> se eliminó la aceleración por transformación que difuminaba el texto del panel lateral y se aclaró el fondo para mantener toda la pantalla nítida al abrirlo.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.14 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.14</span>
             </div>
             <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
           </div>
@@ -17353,7 +17378,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.14";
+      const APP_VERSION = "2026.15";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
