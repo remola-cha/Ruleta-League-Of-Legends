@@ -845,6 +845,9 @@
         <button id="publicResetSessionBtn" type="button" class="rounded-xl border border-amber-200/25 bg-hexcard px-4 py-2.5 text-xs sm:text-sm font-bold text-amber-100 hover:border-hexgold">
           ✏️ Corregir mis datos
         </button>
+        <button id="publicCancelPendingBtn" type="button" class="rounded-xl border border-rose-500/45 bg-rose-950/50 px-4 py-2.5 text-xs sm:text-sm font-bold text-rose-200 hover:bg-rose-900/70">
+          ✕ Cancelar solicitud
+        </button>
         <button id="publicWaitingAbandonBtn" type="button" class="hidden rounded-xl border border-rose-500/55 bg-rose-950/60 px-4 py-2.5 text-xs sm:text-sm font-bold text-rose-200 hover:bg-rose-900/75">
           🚪 Abandonar Torneo
         </button>
@@ -17316,6 +17319,8 @@
       const teamWasDisqualified = Boolean(myTeam && myTeam.disqualified);
       const isTourConcluded = Boolean(t.championTeamId || (t.mode === "points" && t.leagueFinalized));
 
+      syncMyPendingRegWatcher(mine, inPool, myTeam);
+
       // Comprobar si su solicitud fue rechazada por el organizador
       const rejList = Array.isArray(t.rejectedRegistrations) ? t.rejectedRegistrations : [];
       const myDiscLow = mine?.discord ? String(mine.discord).trim().replace(/^@+/, "").toLowerCase() : "";
@@ -17418,6 +17423,8 @@
         const lockedHint = document.getElementById("publicWaitingLockedHint");
         const waitAbandonBtn = document.getElementById("publicWaitingAbandonBtn");
         if (resetBtn) resetBtn.classList.toggle("hidden", inPool);
+        const cancelPendBtn = document.getElementById("publicCancelPendingBtn");
+        if (cancelPendBtn) cancelPendBtn.classList.toggle("hidden", inPool);
         if (lockedHint) lockedHint.classList.toggle("hidden", !inPool);
         if (waitAbandonBtn) waitAbandonBtn.classList.toggle("hidden", !inPool);
         const wBadge = document.getElementById("publicWaitingBadge");
@@ -18260,6 +18267,19 @@
       try { mineNow = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
       openRegModal(Boolean(mineNow?.isSub), true);
     });
+    document.getElementById("publicCancelPendingBtn")?.addEventListener("click", async () => {
+      let mineNow = null;
+      try { mineNow = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
+      if (mineNow?.id) {
+        try { await cloud.removeRegistration(mineNow.id); } catch {}
+      }
+      try { localStorage.removeItem("trufas_my_registration_v1"); } catch {}
+      publicBrowsingHome = false;
+      applyRoleUI();
+      if (typeof window.showToast === "function") {
+        window.showToast("Solicitud cancelada. Has vuelto al inicio.");
+      }
+    });
 
     const goHomeSafe = () => {
       publicBrowsingHome = true;
@@ -18619,6 +18639,38 @@
     });
 
     let unsubRegs = null;
+    let unsubMyPendingReg = null;
+    let watchedPendingRegId = "";
+    function syncMyPendingRegWatcher(mine, inPool, myTeam) {
+      const targetId = (!isAdminUser && mine && mine.id && !inPool && !myTeam) ? String(mine.id).trim() : "";
+      if (targetId === watchedPendingRegId) return;
+      if (unsubMyPendingReg) {
+        try { unsubMyPendingReg(); } catch {}
+        unsubMyPendingReg = null;
+      }
+      watchedPendingRegId = targetId;
+      if (!targetId) return;
+      unsubMyPendingReg = onValue(ref(db, `registrations/${targetId}`), snap => {
+        if (snap.exists()) return;
+        const stNow = window.TrufasApp?.getState?.();
+        const tNow = stNow?.tournament || {};
+        let curMine = null;
+        try { curMine = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
+        if (!curMine || String(curMine.id || "") !== targetId) return;
+        const nLow = String(curMine.name || "").trim().toLowerCase();
+        const inPoolNow = (tNow.registeredPlayers || []).some(p => String(p?.name || "").trim().toLowerCase() === nLow);
+        const inTeamNow = (tNow.teams || []).some(tm => (tm.players || []).some(p => String(p || "").trim().toLowerCase() === nLow));
+        if (inPoolNow || inTeamNow) return;
+        try { localStorage.removeItem("trufas_my_registration_v1"); } catch {}
+        publicBrowsingHome = false;
+        const rejModal = document.getElementById("publicRejectedModal");
+        if (rejModal) {
+          rejModal.classList.remove("hidden");
+          rejModal.classList.add("flex");
+        }
+        applyRoleUI();
+      }, () => {});
+    }
     onAuthStateChanged(auth, user => {
       isAdminUser = !!user;
       if (unsubRegs) { unsubRegs(); unsubRegs = null; }
