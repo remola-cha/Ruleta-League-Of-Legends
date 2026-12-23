@@ -616,7 +616,7 @@
           📜 Reglas
         </button>
         <button id="openChangelogBtn" type="button" title="Ver versión y novedades de la página" class="hidden sm:inline-flex items-center rounded-xl border border-amber-300/55 bg-amber-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
-          ✨ v2026.S52
+          ✨ v2026.S52.30
         </button>
       </div>
     </div>
@@ -669,6 +669,10 @@
           <span>⚙️ Gestor de Ruletas</span>
           <span class="text-xs opacity-70">→</span>
         </button>
+        <button id="sidebarResetTourBtn" type="button" class="w-full flex items-center justify-between rounded-xl border border-rose-500/60 bg-rose-950/65 px-3.5 py-2.5 text-sm font-bold text-rose-100 hover:bg-rose-900/80">
+          <span>🗑️ Nuevo Torneo (Vaciar)</span>
+          <span class="text-xs opacity-75">↺</span>
+        </button>
         <div class="grid grid-cols-2 gap-2">
           <button id="globalUndoBtn" disabled title="No hay acciones para deshacer (Ctrl+Z)" class="rounded-xl border border-amber-300/40 bg-amber-500/12 px-3 py-2 text-xs font-bold text-amber-100 hover:bg-amber-500/28 disabled:opacity-35 disabled:cursor-not-allowed">
             ↩️ Deshacer
@@ -699,7 +703,7 @@
         </button>
         <button id="sidebarChangelogQuickBtn" type="button" class="w-full flex items-center justify-between rounded-xl border border-amber-300/45 bg-amber-500/15 px-3.5 py-2.5 text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
           <span>✨ Notas de Versión</span>
-          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.S52</span>
+          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.S52.30</span>
         </button>
       </div>
     </div>
@@ -707,7 +711,7 @@
     <!-- Pie del Sidebar -->
     <div class="border-t border-amber-200/15 bg-hexbg/75 px-5 py-3 text-[11px] font-semibold text-amber-200/65 flex items-center justify-between">
       <span>@SOMOSTRUFAS</span>
-      <span>v2026.S52</span>
+      <span>v2026.S52.30</span>
     </div>
   </aside>
 
@@ -870,6 +874,36 @@
           <button id="publicFinishedExitBtn" type="button" class="rounded-xl border border-rose-400/55 bg-rose-500/20 px-4 py-2 text-xs sm:text-sm font-bold text-rose-100 hover:bg-rose-500/35">🚪 Salir del Torneo</button>
         </div>
       </div>
+      <!-- Ruletas Activas de tu Partida (Condición, Misión y Beneficio) -->
+      <div id="publicActiveWheelsCard" class="hex-border-emerald rounded-3xl bg-hexpanel/95 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-400/20 pb-3">
+          <div>
+            <h4 class="font-display text-lg sm:text-xl font-bold text-emerald-300">🎡 RULETAS DE TU PARTIDA (EN VIVO)</h4>
+            <p class="text-xs text-amber-200/70">Condición, Misión y Beneficio activos asignados a tu equipo.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="publicWheelsLivePill" class="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-extrabold text-emerald-200">En vivo</span>
+            <button id="publicRefreshWheelsBtn" type="button" class="rounded-xl border border-hexgold/45 bg-hexgold/15 px-3 py-1 text-[11px] font-extrabold text-hexgoldlight hover:bg-hexgold/30">🔄 Refrescar</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div class="rounded-2xl border border-hexgold/35 bg-hexbg/85 p-4 space-y-1.5">
+            <span class="inline-block rounded-lg bg-hexgold/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-hexgold">1. Condición (Pre-Pick)</span>
+            <p id="publicWheel1Text" class="text-sm sm:text-base font-bold text-amber-50 leading-relaxed">Sin girar aún...</p>
+            <div id="publicWheel1Champs" class="pt-1 text-[11px] text-amber-200/80"></div>
+          </div>
+          <div class="rounded-2xl border border-hexcyan/35 bg-hexbg/85 p-4 space-y-1.5">
+            <span class="inline-block rounded-lg bg-hexcyan/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-hexcyan">2. Misión (En Partida)</span>
+            <p id="publicWheel2Text" class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-relaxed">Sin girar aún...</p>
+          </div>
+          <div class="rounded-2xl border border-emerald-400/35 bg-hexbg/85 p-4 space-y-1.5">
+            <span class="inline-block rounded-lg bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-emerald-300">3. Beneficio</span>
+            <p id="publicWheel3Text" class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-relaxed">Ninguno aún...</p>
+          </div>
+        </div>
+      </div>
+
+
       <!-- Cabecera personal + Mi Equipo -->
       <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <!-- Mi Ficha -->
@@ -912,31 +946,6 @@
           <span id="publicNextMatchRound" class="rounded-xl border border-hexgold/40 bg-hexgold/15 px-3 py-0.5 text-xs font-extrabold text-hexgoldlight">Ronda</span>
         </div>
         <div id="publicNextMatchBody" class="text-center py-2"></div>
-      </div>
-
-      <!-- Ruletas Activas de tu Partida (Condición, Misión y Beneficio) -->
-      <div id="publicActiveWheelsCard" class="hex-border-emerald rounded-3xl bg-hexpanel/95 p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-400/20 pb-3">
-          <div>
-            <h4 class="font-display text-lg sm:text-xl font-bold text-emerald-300">🎡 RULETAS DE TU PARTIDA (EN VIVO)</h4>
-            <p class="text-xs text-amber-200/70">Condición, Misión y Beneficio activos asignados a tu equipo.</p>
-          </div>
-          <span id="publicWheelsLivePill" class="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-extrabold text-emerald-200">En vivo</span>
-        </div>
-        <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-          <div class="rounded-2xl border border-hexgold/35 bg-hexbg/85 p-4 space-y-1.5">
-            <span class="inline-block rounded-lg bg-hexgold/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-hexgold">1. Condición (Pre-Pick)</span>
-            <p id="publicWheel1Text" class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-relaxed">Sin girar aún...</p>
-          </div>
-          <div class="rounded-2xl border border-hexcyan/35 bg-hexbg/85 p-4 space-y-1.5">
-            <span class="inline-block rounded-lg bg-hexcyan/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-hexcyan">2. Misión (En Partida)</span>
-            <p id="publicWheel2Text" class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-relaxed">Sin girar aún...</p>
-          </div>
-          <div class="rounded-2xl border border-emerald-400/35 bg-hexbg/85 p-4 space-y-1.5">
-            <span class="inline-block rounded-lg bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-emerald-300">3. Beneficio</span>
-            <p id="publicWheel3Text" class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-relaxed">Ninguno aún...</p>
-          </div>
-        </div>
       </div>
 
       <!-- Tabla / Bracket del Torneo -->
@@ -1050,12 +1059,12 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/50 bg-emerald-500/15 text-3xl shadow-inner transition duration-300 group-hover:scale-110 group-hover:bg-emerald-500/25">🌲</span>
-              <span class="rounded-full border border-emerald-400/45 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-300">5VS5 SABOTAJE • MIN 10/20/30</span>
+              <span class="rounded-full border border-emerald-400/45 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-300">5VS5 SABOTAJE • MIN 5/15/25</span>
             </div>
             <div>
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-emerald-300">GRIETA RULETA</h3>
               <p class="mt-1.5 text-sm text-amber-100/80 leading-relaxed">
-                Grieta del Invocador 5vs5 con <strong>Draft de Sabotaje</strong> (el rival elige tus 5 campeones y rescatas 1) y <strong>Reloj de Misiones</strong> en los minutos 10, 20 y 30.
+                Grieta del Invocador 5vs5 con <strong>Draft de Sabotaje</strong> (el rival elige tus 5 campeones y rescatas 1) y <strong>Reloj de Misiones</strong> en los minutos 5, 15 y 25.
               </p>
             </div>
           </div>
@@ -1132,7 +1141,7 @@
             <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/50 bg-emerald-500/20 text-xl">🌲</span>
             <div>
               <p class="font-display text-sm sm:text-base font-bold text-emerald-300 tracking-wide">MODO GRIETA RULETA (5VS5) — DRAFT DE SABOTAJE</p>
-              <p class="text-xs sm:text-sm text-amber-50/90">El <strong>equipo rival elige tus 5 campeones</strong> según la Ruleta 1 → tu equipo <strong>quita 1</strong> y elige su reemplazo. La <strong>Ruleta 2 (Misiones)</strong> se gira en los <strong>minutos 10, 20 y 30</strong>.</p>
+              <p class="text-xs sm:text-sm text-amber-50/90">El <strong>equipo rival elige tus 5 campeones</strong> según la Ruleta 1 → tu equipo <strong>quita 1</strong> y elige su reemplazo. La <strong>Ruleta 2 (Misiones)</strong> se gira en los <strong>minutos 5, 15 y 25</strong>.</p>
             </div>
           </div>
           <span class="rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-3 py-1.5 text-xs font-extrabold text-emerald-200 shrink-0">🎭 4 Saboteados + 1 Rescate Propio</span>
@@ -1152,10 +1161,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <span id="grietaNextMilestoneText" class="text-xs font-bold text-amber-200/80">Próximo giro: Min 10:00</span>
-            <button id="grietaMile10Btn" data-mile="10" type="button" title="Girar Misión del Minuto 10 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 10</button>
-            <button id="grietaMile20Btn" data-mile="20" type="button" title="Girar Misión del Minuto 20 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 20</button>
-            <button id="grietaMile30Btn" data-mile="30" type="button" title="Girar Misión del Minuto 30 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 30</button>
+            <span id="grietaNextMilestoneText" class="text-xs font-bold text-amber-200/80">Próximo giro: Min 5:00</span>
+            <button id="grietaMile10Btn" data-mile="5" type="button" title="Girar Misión del Minuto 5 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 5</button>
+            <button id="grietaMile20Btn" data-mile="15" type="button" title="Girar Misión del Minuto 15 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 15</button>
+            <button id="grietaMile30Btn" data-mile="25" type="button" title="Girar Misión del Minuto 25 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 25</button>
             <label class="flex items-center gap-1.5 rounded-lg border border-hexgold/30 bg-hexpanel px-2.5 py-1 text-xs font-bold text-hexgoldlight cursor-pointer">
               <input id="grietaAutoSpinCheck" type="checkbox" checked class="h-3.5 w-3.5 accent-hexgold" />
               Auto-girar
@@ -1486,6 +1495,10 @@
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="quickAddPlayerName" type="text" class="flex-1 rounded-xl border border-amber-200/25 bg-hexbg px-4 py-2.5 text-sm sm:text-base font-semibold text-white outline-none focus:border-hexgold" placeholder="Nombre del jugador..." />
                 <select id="quickAddPlayerElo" class="rounded-xl border border-amber-200/25 bg-hexbg px-3.5 py-2.5 text-sm font-bold text-hexgoldlight outline-none focus:border-hexgold sm:w-44"></select>
+                <label title="Cuenta en el balanceo de ELO, pero al terminar recibe 0 Trufas" class="flex items-center gap-1.5 rounded-xl border border-purple-400/45 bg-purple-950/35 px-3 py-2 text-xs font-extrabold text-purple-200 cursor-pointer shrink-0">
+                  <input id="quickAddPlayerStaff" type="checkbox" class="h-4 w-4 accent-purple-400" />
+                  🛡️ Staff (0 Trufas)
+                </label>
                 <button id="quickAddPlayerBtn" class="rounded-xl border-2 border-hexgold/60 bg-hexgold/20 px-4 py-2.5 text-sm font-extrabold text-hexgoldlight hover:bg-hexgold/35 shrink-0">+ Añadir</button>
                 <button id="addRandomTestPlayerBtn" type="button" title="Añade un jugador de prueba con nombre y Elo aleatorios" class="rounded-xl border border-amber-300/50 bg-amber-500/15 px-3.5 py-2.5 text-sm font-bold text-amber-100 hover:bg-amber-500/30 shrink-0">🧪 +1 Prueba</button>
                 <button id="addRandomTestBatchBtn" type="button" title="Añade 6 jugadores de prueba con nombres y Elos aleatorios" class="rounded-xl border border-hexcyan/50 bg-hexcyan/15 px-3.5 py-2.5 text-sm font-bold text-orange-100 hover:bg-hexcyan/30 shrink-0">🧪 +6 Prueba</button>
@@ -1621,13 +1634,12 @@
                   <div id="leagueProgressBar" class="h-full rounded-full bg-gradient-to-r from-hexgold via-amber-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
                 </div>
 
-                <!-- Leyenda compacta del sistema de puntaje (Base 100) -->
+                <!-- Leyenda compacta del sistema de puntaje (Sin Estructuras ni Shutdowns) -->
                 <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-hexgold/25 bg-hexbg/80 px-3.5 py-2.5 text-[11px] sm:text-xs font-bold text-amber-100/90">
-                  <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2 py-0.5 text-hexgold">🏆 Victoria +100</span>
-                  <span id="leagueStructLegend" class="rounded-lg bg-sky-500/15 border border-sky-400/35 px-2 py-0.5 text-sky-200">🏛️ Estructura +15 (máx 5)</span>
-                  <span class="rounded-lg bg-emerald-500/15 border border-emerald-400/35 px-2 py-0.5 text-emerald-200">⚔️ KDA ×10 (tope +50)</span>
-                  <span class="rounded-lg bg-orange-500/20 border border-orange-400/45 px-2 py-0.5 text-orange-200">🔥 Shutdown +20 c/u</span>
-                  <span class="rounded-lg bg-rose-500/20 border border-rose-400/40 px-2 py-0.5 text-rose-200">⚖️ Sanción -20</span>
+                  <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2 py-0.5 text-hexgold">🏆 Victoria +150</span>
+                  <span class="rounded-lg bg-sky-500/15 border border-sky-400/35 px-2 py-0.5 text-sky-200">💪 Derrota +60</span>
+                  <span class="rounded-lg bg-emerald-500/15 border border-emerald-400/35 px-2 py-0.5 text-emerald-200">⚔️ KDA ×20 (tope +100)</span>
+                  <span class="rounded-lg bg-rose-500/20 border border-rose-400/40 px-2 py-0.5 text-rose-200">⚖️ Sanción -50</span>
                 </div>
 
                 <!-- Tabla de Clasificación -->
@@ -1639,16 +1651,16 @@
                         <th class="px-3 py-3">Equipo</th>
                         <th class="px-2.5 py-3 text-center">PJ</th>
                         <th class="px-2.5 py-3 text-center">V-D</th>
-                        <th class="px-2.5 py-3 text-center" title="Estructuras destruidas (4 torretas + 1 inhibidor)">🏛️</th>
+                        <th class="hidden px-2.5 py-3 text-center">🏛️</th>
                         <th class="px-2.5 py-3 text-center" title="KDA Promedio">KDA</th>
-                        <th class="px-2.5 py-3 text-center" title="Shutdowns cobrados (+20 pts c/u)">🔥</th>
+                        <th class="hidden px-2.5 py-3 text-center">🔥</th>
                         <th class="px-3.5 py-3 text-right text-hexgold">PUNTOS</th>
                       </tr>
                     </thead>
                     <tbody id="leagueStandingsBody" class="tabular-nums divide-y divide-amber-200/10"></tbody>
                   </table>
                 </div>
-                <p class="text-[11px] text-amber-200/65">Desempate automático: 1.º Duelo directo → 2.º Más victorias → 3.º Mejor KDA promedio → 4.º Más estructuras.</p>
+                <p class="text-[11px] text-amber-200/65">Desempate automático: 1.º Duelo directo → 2.º Más victorias → 3.º Mejor KDA promedio.</p>
               </div>
 
               <!-- Tarjeta Secundaria: Calendario de Cruces Todos contra Todos -->
@@ -1683,14 +1695,13 @@
                 <div id="matchTeam1Preview" class="space-y-1.5 text-xs text-amber-50/90"></div>
                 <!-- Inputs rápidos de puntos con calculadora KDA (solo modo Liga por Puntos) -->
                 <div id="leagueStatsT1" class="hidden pt-2 border-t border-sky-400/25 space-y-2">
-                  <div class="grid grid-cols-2 gap-1.5">
-                    <div>
-                      <label id="lT1StructLabel" class="block text-[10px] font-extrabold text-sky-200/90 mb-0.5">🏛️ Estructuras (0–5)</label>
-                      <input id="lT1Structures" type="number" min="0" max="5" value="0" class="w-full rounded-lg border border-sky-400/40 bg-hexbg px-2 py-1 text-center text-xs font-extrabold text-white outline-none focus:border-hexgold" />
+                  <div class="grid grid-cols-1 gap-1.5">
+                    <div class="hidden">
+                      <label id="lT1StructLabel">Estructuras</label>
+                      <input id="lT1Structures" type="hidden" value="0" />
                     </div>
-                    <div>
-                      <label class="block text-[10px] font-extrabold text-orange-300/95 mb-0.5">🔥 Shutdown</label>
-                      <input id="lT1Shutdowns" type="number" min="0" max="20" value="0" class="w-full rounded-lg border border-orange-400/45 bg-hexbg px-2 py-1 text-center text-xs font-extrabold text-orange-100 outline-none focus:border-hexgold" />
+                    <div class="hidden">
+                      <input id="lT1Shutdowns" type="hidden" value="0" />
                     </div>
                   </div>
                   <div class="grid grid-cols-4 gap-1.5 items-end">
@@ -1731,14 +1742,13 @@
                 <div id="matchTeam2Preview" class="space-y-1.5 text-xs text-amber-50/90"></div>
                 <!-- Inputs rápidos de puntos con calculadora KDA (solo modo Liga por Puntos) -->
                 <div id="leagueStatsT2" class="hidden pt-2 border-t border-rose-400/25 space-y-2">
-                  <div class="grid grid-cols-2 gap-1.5">
-                    <div>
-                      <label id="lT2StructLabel" class="block text-[10px] font-extrabold text-rose-200/90 mb-0.5">🏛️ Estructuras (0–5)</label>
-                      <input id="lT2Structures" type="number" min="0" max="5" value="0" class="w-full rounded-lg border border-rose-400/40 bg-hexbg px-2 py-1 text-center text-xs font-extrabold text-white outline-none focus:border-hexgold" />
+                  <div class="grid grid-cols-1 gap-1.5">
+                    <div class="hidden">
+                      <label id="lT2StructLabel">Estructuras</label>
+                      <input id="lT2Structures" type="hidden" value="0" />
                     </div>
-                    <div>
-                      <label class="block text-[10px] font-extrabold text-orange-300/95 mb-0.5">🔥 Shutdown</label>
-                      <input id="lT2Shutdowns" type="number" min="0" max="20" value="0" class="w-full rounded-lg border border-orange-400/45 bg-hexbg px-2 py-1 text-center text-xs font-extrabold text-orange-100 outline-none focus:border-hexgold" />
+                    <div class="hidden">
+                      <input id="lT2Shutdowns" type="hidden" value="0" />
                     </div>
                   </div>
                   <div class="grid grid-cols-4 gap-1.5 items-end">
@@ -2449,12 +2459,21 @@
       "Regla: Sin Flash ni Bola de Nieve — Prohibido llevar Destello y Marca (hechizos libres entre el resto)",
       "Temática: Abejas / Café Dulce / Comida — Los 3 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
       "Temática: Astronautas / Pulsefire — Los 3 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
-      "Temática: Deportes / Mundiales — Los 3 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
+      "Temática: Deportes — Los 3 jugadores deben elegir un campeón con skin deportiva o de Lucha Libre (no hace falta tener la skin equipada; 28 campeones elegibles).",
+      "Temática: Mundiales / Worlds — Los 3 jugadores deben elegir un campeón con skin de equipo campeón de Worlds (2011–2025) o línea Mundial/Campeonato (75 campeones elegibles).",
       "Temática: Escuadrón Ánima / Anima Squad — Los 3 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
       "Temática: Reinos en Guerra / Warring Kingdoms — Los 3 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
       "Temática: Soul Fighter / Luchador de Almas — Los 3 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
       "Tienda: Guardián Obligatorio — Todos empiezan con un objeto de Guardián de ARAM (Cuerno, Orbe, Martillo o Espada) y no pueden venderlo hasta el min 10",
-      "Tienda: Botas de Primero — Todos deben terminar sus botas mejoradas (Nivel 2) antes de comprar su primer objeto legendario"
+      "Tienda: Botas de Primero — Todos deben terminar sus botas mejoradas (Nivel 2) antes de comprar su primer objeto legendario",
+      "Duelo: Policías vs. Negros — Bando Azul (Policías/Oficiales) vs. Bando Rojo (Campeones Negros). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Calvos vs. Puro Pelazo — Bando Azul (Calvos) vs. Bando Rojo (Puro Pelazo). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Descalzos (Sin Zapatos) vs. Armadura Completa — Bando Azul (Descalzos) vs. Bando Rojo (Armadura Completa). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Hombres Sin Camisa vs. Tapados hasta el Cuello — Bando Azul (Sin Camisa) vs. Bando Rojo (Tapados hasta el Cuello). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Tercera Edad (Ancianos) vs. Guardería (Niños y Chiquitos) — Bando Azul (Tercera Edad) vs. Bando Rojo (Guardería). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Furros / Animales vs. Cazadores y Carniceros — Bando Azul (Furros / Animales) vs. Bando Rojo (Cazadores y Carniceros). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Tóxicos / Veneno vs. Hospital (Curadores y Doctores) — Bando Azul (Tóxicos / Veneno) vs. Bando Rojo (Hospital). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Monstruos / Bichos Feos vs. Modelos de Pasarela / Divas — Bando Azul (Monstruos / Bichos Feos) vs. Bando Rojo (Modelos / Divas). Se asigna automáticamente un bando a cada equipo."
     ];
 
     const DEFAULT_WHEEL_2 = [
@@ -2491,29 +2510,16 @@
     ];
 
     const DEFAULT_WHEEL_3 = [
-      "Beneficio: Comodín Individual — 1 jugador de vuestro equipo puede comprar 1 objeto legendario ignorando cualquier restricción de build de la Ruleta 1",
-      "Beneficio: Componente Libre — 1 jugador de vuestro equipo puede comprar 1 componente épico libre aunque no encaje con la condición de la Ruleta 1",
-      "Beneficio: Botas Libres — Todo el equipo puede comprar las botas que quiera (incluso si la Ruleta 1 las prohibía o exigía las mismas)",
-      "Beneficio: Impuesto de Oro — Elegís a 1 rival para que en su próxima muerte no pueda comprar ningún objeto al reaparecer",
-      "Beneficio: Retraso en Base — Elegís a 1 rival para que en su próxima muerte deba esperar 10 segundos extra en base antes de salir",
-      "Beneficio: Reliquia Garantizada — El rival debe dejaros coger las próximas 2 reliquias de vida del puente sin pelearlas ni pokearos",
-      "Beneficio: Limpieza de Oleada — El equipo rival debe retroceder detrás de su torre y dejaros limpiar 1 oleada completa de súbditos sin atacaros",
-      "Beneficio: Torre Segura (60s) — Durante 60 segundos exactos el equipo rival tiene prohibido atacar vuestra torre actual aunque tenga súbditos",
-      "Beneficio: Freno de Asedio — Si el rival os hace un Exterminio (Ace), no pueden atacar vuestras torres ni inhibidor hasta que reaparezca 1 aliado",
-      "Beneficio: Emboscada Libre — El equipo rival tiene prohibido entrar en los arbustos centrales durante los próximos 2 minutos",
-      "Beneficio: Golpe Coordinado — Antes de la siguiente pelea grupal, vuestro equipo puede pedir 5 segundos de tregua para posicionarse y organizarse",
-      "Beneficio: Ventaja de Posición — Podéis obligar a 1 rival a quedarse bajo su propia torre durante 5 segundos exactos al inicio de la siguiente pelea",
-      "Beneficio: Salida Segura — Si caen 2 aliados en una pelea, el tercer compañero puede retirarse a su torre sin que el rival pueda perseguirlo ni matarlo",
-      "Beneficio: Sin Definitiva Rival — Elegís a 1 rival que tendrá prohibido usar su habilidad definitiva (R) durante los próximos 60 segundos",
-      "Beneficio: Portal Bloqueado — Durante los próximos 2 minutos el equipo rival tiene prohibido usar el portal Hextech de su base (deben ir caminando)",
-      "Beneficio: Escudo Anti-Castigo — Si alguien de vuestro equipo incumple una regla una vez, se le perdona la sanción (no pierde casilla en Eliminatoria ni -20 pts en Liga)",
-      "Beneficio: Perdón Doble — Vuestro equipo cuenta con 2 Escudos Anti-Castigo antes de recibir sanciones de casilla o descuento de puntos",
-      "Beneficio: Limpieza de Sanción — Elimina 1 sanción acumulada de vuestro equipo (recupera 1 casilla en Eliminatoria o devuelve +20 pts en Liga; si no tenéis sanciones, ganáis 1 Escudo Anti-Castigo)",
-      "Beneficio: Desempate Favorito — Si la partida termina en empate de estructuras y kills (o surge cualquier duda en una jugada), el punto cae automáticamente para vuestro equipo",
-      "Beneficio: Robo de Beneficio — Si el rival tiene un beneficio guardado sin usar, se lo robáis (si no tiene ninguno, 1 jugador compra 1 componente épico libre)",
-      "Beneficio: Veto de Campeón — Vetáis 1 campeón al equipo rival para la siguiente partida (si es la última partida, 1 jugador compra 1 componente épico libre)",
-      "Beneficio: Re-roll de Pre-Pick — Podéis pedir 1 giro nuevo de la Ruleta 1 en vuestra próxima partida si no os gusta la condición (si es la última partida, ganáis 1 Escudo Anti-Castigo)",
-      "Beneficio: Campeón Comodín — En vuestra próxima partida, 1 jugador puede saltarse la condición de la Ruleta 1 y elegir campeón libre (si es la última partida, 1 jugador compra 1 objeto legendario libre)"
+      "Beneficio: Paseo por el Río — El equipo enemigo debe quedarse AFK en el río durante los primeros 45s tras salir minions (o hasta el min 2:00).",
+      "Beneficio: Prohibido Calzado — El equipo rival tiene prohibido comprar botas (básicas o mejoradas) hasta el minuto 12:00.",
+      "Beneficio: Sin Flash — 2 rivales (elegidos por tu equipo) deben jugar toda la partida sin Destello (Flash).",
+      "Beneficio: Impuesto de Sangre — 1 rival elegido por su equipo debe regalar la Primera Sangre en el río antes de que salgan los minions.",
+      "Beneficio: Sabotaje de Draft — Tu equipo impone 1 campeón obligatorio al rival dentro de su temática o condición actual.",
+      "Beneficio: Sin Jungla al Inicio — El jungla rival juega sin leash y no puede empezar su primer campamento hasta el min 1:45 (en ARAM: 1 rival espera 15s en fuente al inicio).",
+      "Beneficio: Embargo de Objetos — El equipo rival tiene prohibido completar objetos legendarios enteros hasta el minuto 10:00 (solo componentes).",
+      "Beneficio: Cambio de Líneas Forzado — Al minuto 1:00 eliges a 2 rivales que deben intercambiar sus roles/líneas obligatoriamente (en ARAM: intercambian hechizos o builds).",
+      "Beneficio: Escudo Anti-Ban — El equipo rival pierde todos sus bloqueos en la fase de selección (5 bans en blanco).",
+      "Beneficio: Dragón Regalado — El primer Dragón Elemental de la partida es gratis para tu equipo sin que el rival pueda contestarlo (en ARAM: primeras 3 reliquias de vida gratis sin pelear)."
     ];
 
     const DEFAULT_CHAMPS_DB = {
@@ -3312,24 +3318,6 @@
         "Twisted Fate",
         "Veigar",
         "Xerath"
-      ],
-      "Temática: Deportes / Mundiales — Los 3 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).": [
-        "Akali",
-        "Alistar",
-        "Amumu",
-        "Blitzcrank",
-        "Darius",
-        "Ekko",
-        "Ezreal",
-        "Gragas",
-        "Ivern",
-        "Jax",
-        "Katarina",
-        "Lee Sin",
-        "Lucian",
-        "Maokai",
-        "Rammus",
-        "Twisted Fate"
       ],
       "Temática: Escuadrón Ánima / Anima Squad — Los 3 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).": [
         "Aatrox",
@@ -4145,6 +4133,7 @@
         "Volibear"
       ],
       "Campeones: Inicial con la letra Z — Los 3 campeones del equipo deben empezar exactamente por la letra \"Z\".": [
+        "Zaahen",
         "Zac",
         "Zed",
         "Zeri",
@@ -4993,7 +4982,6 @@
         "Tristana",
         "Veigar",
         "Vex",
-        "Yuumi",
         "Ziggs"
       ],
       "Rol: Solo Asesinos — Los 3 campeones del equipo deben pertenecer a la clase de Asesinos (Zed, Akali, Talon, Katarina, Kha'Zix, Evelynn, etc.).": [
@@ -5382,6 +5370,8 @@
         "Vex",
         "Viego",
         "Yone",
+        "Yunara",
+        "Zaahen",
         "Zeri"
       ],
       "Campeones: Trío Elemental — 1 de Fuego/Calor, 1 de Hielo/Agua y 1 de Rayo/Viento/Tierra": [
@@ -5410,6 +5400,145 @@
         "Volibear",
         "Yasuo",
         "Zeri"
+      ],
+      "Temática: Deportes — Los 3 jugadores deben elegir un campeón con skin deportiva o de Lucha Libre (no hace falta tener la skin equipada; 28 campeones elegibles).": [
+        "Akali",
+        "Alistar",
+        "Amumu",
+        "Anivia",
+        "Blitzcrank",
+        "Braum",
+        "Corki",
+        "Darius",
+        "Dr. Mundo",
+        "Ekko",
+        "Ezreal",
+        "Fiddlesticks",
+        "Gnar",
+        "Gragas",
+        "Ivern",
+        "Jax",
+        "Jayce",
+        "Kassadin",
+        "Katarina",
+        "Lee Sin",
+        "Lucian",
+        "Maokai",
+        "Rammus",
+        "Trundle",
+        "Twitch",
+        "Twisted Fate",
+        "Veigar",
+        "Volibear"
+      ],
+      "Temática: Mundiales / Worlds — Los 3 jugadores deben elegir un campeón con skin de equipo campeón de Worlds (2011–2025) o línea Mundial/Campeonato (75 campeones elegibles).": [
+        "Aatrox",
+        "Akali",
+        "Alistar",
+        "Ambessa",
+        "Aphelios",
+        "Ashe",
+        "Azir",
+        "Bard",
+        "Caitlyn",
+        "Camille",
+        "Corki",
+        "Dr. Mundo",
+        "Ekko",
+        "Elise",
+        "Ezreal",
+        "Fiora",
+        "Galio",
+        "Gangplank",
+        "Gnar",
+        "Gragas",
+        "Graves",
+        "Irelia",
+        "Janna",
+        "Jarvan IV",
+        "Jax",
+        "Jayce",
+        "Jhin",
+        "Jinx",
+        "Kai'Sa",
+        "Kalista",
+        "Karthus",
+        "Kennen",
+        "Kha'Zix",
+        "Kindred",
+        "LeBlanc",
+        "Lee Sin",
+        "Leona",
+        "Malphite",
+        "Maokai",
+        "Miss Fortune",
+        "Nami",
+        "Nidalee",
+        "Nunu y Willump",
+        "Olaf",
+        "Orianna",
+        "Pyke",
+        "Rakan",
+        "Renekton",
+        "Rengar",
+        "Riven",
+        "Ryze",
+        "Seraphine",
+        "Shen",
+        "Shyvana",
+        "Singed",
+        "Sylas",
+        "Syndra",
+        "Taliyah",
+        "Talon",
+        "Thresh",
+        "Twisted Fate",
+        "Twitch",
+        "Varus",
+        "Vayne",
+        "Vi",
+        "Viego",
+        "Xayah",
+        "Xin Zhao",
+        "Yone",
+        "Yunara",
+        "Yuumi",
+        "Zac",
+        "Zed",
+        "Zoe",
+        "Zyra"
+      ],
+      "Duelo: Policías vs. Negros — Bando Azul (Policías/Oficiales) vs. Bando Rojo (Campeones Negros). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Policías / Oficiales: Caitlyn, Vi, Volibear, Trundle, Twitch, Singed, Nasus, Kayle, Graves, Blitzcrank",
+        "🔴 Campeones Negros: Lucian, Senna, Ekko, K'Sante, Ambessa, Mel, Pyke, Karma, Rell, Nidalee, Taliyah"
+      ],
+      "Duelo: Calvos vs. Puro Pelazo — Bando Azul (Calvos) vs. Bando Rojo (Puro Pelazo). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Calvos: Lee Sin, Braum, Pyke, Singed, Ryze, Brand, Gragas, Sion, Urgot, Dr. Mundo, Alistar, Blitzcrank",
+        "🔴 Puro Pelazo: Yasuo, Yone, Sett, Ahri, Sona, Seraphine, Rakan, Lux, Evelynn, Irelia, Kayn, Gwen, Taric, Ezreal"
+      ],
+      "Duelo: Descalzos (Sin Zapatos) vs. Armadura Completa — Bando Azul (Descalzos) vs. Bando Rojo (Armadura Completa). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Descalzos (Sin Zapatos): Briar, Cassiopeia, Janna, Nami, Lillia, Yuumi, Aurelion Sol, Anivia, Cho'Gath, Kha'Zix, Rek'Sai, Warwick, Volibear, Fizz, Teemo",
+        "🔴 Armadura Completa: Garen, Darius, Mordekaiser, Leona, Nautilus, Ornn, Jarvan IV, Poppy, Sejuani, Rell, Pantheon, Shen, Kayle, Aatrox"
+      ],
+      "Duelo: Hombres Sin Camisa vs. Tapados hasta el Cuello — Bando Azul (Sin Camisa) vs. Bando Rojo (Tapados hasta el Cuello). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Hombres Sin Camisa: Sett, Lee Sin, Braum, Sylas, Viego, Tryndamere, Yasuo, Yone, Gragas, Varus, Kayn, Rakan, Akshan, Pantheon, Dr. Mundo",
+        "🔴 Tapados hasta el Cuello: Leona, Nautilus, Mordekaiser, Zed, Shen, Jax, Kassadin, Malzahar, Viktor, Lissandra, Kayle, Poppy, Ornn, Singed"
+      ],
+      "Duelo: Tercera Edad (Ancianos) vs. Guardería (Niños y Chiquitos) — Bando Azul (Tercera Edad) vs. Bando Rojo (Guardería). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Tercera Edad (Ancianos): Zilean, Swain, Camille, Renata Glasc, Ornn, Master Yi, Ryze, Heimerdinger, Singed, Vladimir, Lissandra, Nasus, Zaahen",
+        "🔴 Guardería (Niños y Chiquitos): Annie, Milio, Nunu y Willump, Zoe, Amumu, Teemo, Tristana, Lulu, Veigar, Gnar, Poppy, Kennen, Fizz, Smolder, Yuumi"
+      ],
+      "Duelo: Furros / Animales vs. Cazadores y Carniceros — Bando Azul (Furros / Animales) vs. Bando Rojo (Cazadores y Carniceros). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Furros / Animales: Ahri, Rengar, Warwick, Volibear, Kindred, Nasus, Renekton, Sett, Xayah, Rakan, Wukong, Twitch, Gnar, Lillia, Aurora, Alistar, Nidalee",
+        "🔴 Cazadores y Carniceros: Vayne, Kha'Zix, Nidalee, Quinn, Graves, Caitlyn, Darius, Draven, Urgot, Pyke, Olaf, Tryndamere, Sion, Gangplank"
+      ],
+      "Duelo: Tóxicos / Veneno vs. Hospital (Curadores y Doctores) — Bando Azul (Tóxicos / Veneno) vs. Bando Rojo (Hospital). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Tóxicos / Veneno: Teemo, Singed, Twitch, Cassiopeia, Renata Glasc, Urgot, Dr. Mundo, Warwick, Zac, Briar, Shaco, Evelynn",
+        "🔴 Hospital (Curadores y Doctores): Soraka, Sona, Nami, Yuumi, Milio, Janna, Lulu, Karma, Seraphine, Shen, Taric, Dr. Mundo, Kennen, Akali"
+      ],
+      "Duelo: Monstruos / Bichos Feos vs. Modelos de Pasarela / Divas — Bando Azul (Monstruos / Bichos Feos) vs. Bando Rojo (Modelos / Divas). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Monstruos / Bichos Feos: Cho'Gath, Kog'Maw, Kha'Zix, Vel'Koz, Rek'Sai, Bel'Veth, Skarner, Fiddlesticks, Urgot, Tahm Kench, Trundle, Nocturne, Shaco",
+        "🔴 Modelos de Pasarela / Divas: Ahri, Evelynn, Seraphine, Lux, Miss Fortune, Kai'Sa, Caitlyn, Qiyana, Katarina, Samira, Mel, Rakan, Sett, Ezreal, Taric"
       ]
     };
 
@@ -5563,7 +5692,8 @@
       "Regla: Composición Monocolor — Los 5 campeones (o sus skins) deben compartir el mismo color dominante",
       "Temática: Abejas / Café Dulce / Comida — Los 5 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
       "Temática: Astronautas / Pulsefire — Los 5 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
-      "Temática: Deportes / Mundiales — Los 5 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
+      "Temática: Deportes — Los 5 jugadores deben elegir un campeón con skin deportiva o de Lucha Libre (no hace falta tener la skin equipada; 28 campeones elegibles).",
+      "Temática: Mundiales / Worlds — Los 5 jugadores deben elegir un campeón con skin de equipo campeón de Worlds (2011–2025) o línea Mundial/Campeonato (75 campeones elegibles).",
       "Temática: Escuadrón Ánima / Anima Squad — Los 5 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
       "Temática: Reinos en Guerra / Warring Kingdoms — Los 5 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
       "Temática: Soul Fighter / Luchador de Almas — Los 5 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).",
@@ -5603,7 +5733,15 @@
       "Tienda: Objetos de 3000+ Oro — Solo podéis completar objetos legendarios que cuesten 3000 de oro o más (botas y objeto inicial sí valen).",
       "Comodín: Intercambio de Roles — Tras el Draft de Sabotaje, debéis asignar los 5 campeones a roles totalmente distintos a su línea habitual (Off-Meta).",
       "Comodín: Sin Tirador (Bot Doble Caos) — Prohibido llevar tiradores (ADC) en Bot; debéis jugar doble luchador, doble mago o doble tanque en la línea inferior.",
-      "Comodín: Capitán Elige Líneas — El Líder rival decide qué jugador de vuestro equipo va a Top, Jungla, Mid, ADC y Support."
+      "Comodín: Capitán Elige Líneas — El Líder rival decide qué jugador de vuestro equipo va a Top, Jungla, Mid, ADC y Support.",
+      "Duelo: Policías vs. Negros — Bando Azul (Policías/Oficiales) vs. Bando Rojo (Campeones Negros). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Calvos vs. Puro Pelazo — Bando Azul (Calvos) vs. Bando Rojo (Puro Pelazo). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Descalzos (Sin Zapatos) vs. Armadura Completa — Bando Azul (Descalzos) vs. Bando Rojo (Armadura Completa). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Hombres Sin Camisa vs. Tapados hasta el Cuello — Bando Azul (Sin Camisa) vs. Bando Rojo (Tapados hasta el Cuello). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Tercera Edad (Ancianos) vs. Guardería (Niños y Chiquitos) — Bando Azul (Tercera Edad) vs. Bando Rojo (Guardería). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Furros / Animales vs. Cazadores y Carniceros — Bando Azul (Furros / Animales) vs. Bando Rojo (Cazadores y Carniceros). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Tóxicos / Veneno vs. Hospital (Curadores y Doctores) — Bando Azul (Tóxicos / Veneno) vs. Bando Rojo (Hospital). Se asigna automáticamente un bando a cada equipo.",
+      "Duelo: Monstruos / Bichos Feos vs. Modelos de Pasarela / Divas — Bando Azul (Monstruos / Bichos Feos) vs. Bando Rojo (Modelos / Divas). Se asigna automáticamente un bando a cada equipo."
     ];
 
     const GRIETA_WHEEL_2 = [
@@ -5670,46 +5808,16 @@
     ];
 
     const GRIETA_WHEEL_3 = [
-      "Beneficio: Sin Recall Rival (2 min) — Durante 2 minutos exactos el equipo rival tiene prohibido usar Retirada (B); deben volver a base caminando.",
-      "Beneficio: Apagón de Visión (2 min) — Durante 2 minutos exactos el equipo rival tiene prohibido colocar wards (ni baratijas ni pinks).",
-      "Beneficio: Bufo de Jungla Gratis — El equipo rival debe cederos su próximo bufo Rojo o Azul sin pelearlo ni intentar robarlo.",
-      "Beneficio: Dragón / Larvas Sin Contestar — El rival no puede entrar al río durante el próximo Dragón o tanda de Larvas (si no hay objetivo vivo, 1 bufo enemigo gratis).",
-      "Beneficio: Torre Segura (60s) — Durante 60 segundos exactos el equipo rival tiene prohibido atacar la torre que elijáis aunque tenga súbditos.",
-      "Beneficio: Freno de Asedio — Si el rival os hace un Exterminio (Ace), no pueden golpear vuestras torres ni inhibidores hasta que reaparezca 1 aliado.",
-      "Beneficio: Comodín Individual — 1 jugador de vuestro equipo puede comprar 1 objeto legendario ignorando cualquier restricción de build de la Ruleta 1.",
-      "Beneficio: Componente Libre — 1 jugador de vuestro equipo puede comprar 1 componente épico libre aunque no encaje con la condición de la Ruleta 1.",
-      "Beneficio: Botas Libres — Todo el equipo puede comprar las botas que quiera (incluso si la Ruleta 1 las prohibía o exigía las mismas).",
-      "Beneficio: Impuesto de Oro — Elegís a 1 rival para que en su próximo back o muerte no pueda comprar ningún objeto al llegar a base.",
-      "Beneficio: Retraso en Base (15s) — Elegís a 1 rival para que en su próxima muerte deba esperar 15 segundos extra en fuente antes de salir.",
-      "Beneficio: Sin Definitiva Rival (60s) — Elegís a 1 rival que tendrá prohibido usar su habilidad definitiva (R) durante los próximos 60 segundos.",
-      "Beneficio: Jungla Sin Smite (2 min) — El jungla rival tiene prohibido usar Aplastar durante los próximos 2 minutos exactos.",
-      "Beneficio: Limpieza de Oleada — El equipo rival debe retroceder y dejaros limpiar 1 oleada completa en la línea que elijáis sin atacaros.",
-      "Beneficio: Golpe Coordinado (5s) — Antes de la siguiente pelea por objetivo, vuestro equipo puede pedir 5 segundos de tregua para posicionarse.",
-      "Beneficio: Salida Segura — Si caen 3 aliados en una pelea, los compañeros supervivientes pueden retirarse a base sin que el rival los persiga.",
-      "Beneficio: Escudo Anti-Castigo — Si alguien de vuestro equipo incumple una regla una vez, se le perdona la sanción (no pierde casilla en Eliminatoria ni -20 pts en Liga).",
-      "Beneficio: Perdón Doble — Vuestro equipo cuenta con 2 Escudos Anti-Castigo en esta partida antes de recibir sanciones.",
-      "Beneficio: Limpieza de Sanción — Elimina 1 sanción acumulada de vuestro equipo (recupera 1 casilla en Eliminatoria o devuelve +20 pts en Liga; si no hay sanciones, 1 Escudo Anti-Castigo).",
-      "Beneficio: Desempate Favorito — Si la partida termina en empate de estructuras y kills (o surge cualquier duda en una jugada), el punto cae para vuestro equipo.",
-      "Beneficio: Robo de Beneficio — Si el rival tiene un beneficio guardado sin usar, se lo robáis (si no tiene ninguno, 1 jugador compra 1 componente épico libre).",
-      "Beneficio: Rescate Extra (Próximo Draft) — En vuestra próxima partida podréis cambiar 2 campeones en lugar de 1 del sabotaje rival (si es la última partida, 1 jugador compra 1 objeto legendario libre).",
-      "Beneficio: Veto de Campeón — Vetáis 1 campeón al rival para la siguiente partida para que no pueda dároslo ni jugarlo (si es la última, 1 componente épico libre).",
-      "Beneficio: Re-roll de Pre-Pick — Podéis pedir 1 giro nuevo de la Ruleta 1 en vuestra próxima partida si no os gusta la condición (si es la última, 1 Escudo Anti-Castigo).",
-      "Beneficio: Sin Teleportar Rival (3 min) — Durante 3 minutos exactos el equipo rival tiene prohibido usar Teleportar (TP).",
-      "Beneficio: Heraldo Sin Contestar — El rival no puede entrar al río ni pelear el próximo Heraldo de la Grieta (si ya cayó, 1 bufo enemigo gratis).",
-      "Beneficio: Línea Protegida (3 min) — Elegís 1 línea (Top, Mid o Bot); el jungla rival tiene prohibido gankear esa línea durante 3 minutos.",
-      "Beneficio: Destierro del Río (90s) — Durante 90 segundos exactos el equipo rival tiene prohibido pisar el río (salvo para cruzar rápido si ya están peleando).",
-      "Beneficio: Jungla Abierta (2 min) — Durante 2 minutos el rival no puede defender ni pelear los campamentos de uno de sus lados de la jungla (Top o Bot, a vuestra elección).",
-      "Beneficio: Cambio de Línea Forzado (2 min) — Obligáis al Top y al Mid rivales a intercambiar sus líneas durante los próximos 2 minutos.",
-      "Beneficio: Sin Plantas Rivales (3 min) — Durante 3 minutos el equipo rival tiene prohibido usar Piñas Explosivas, Frutos de Miel y Flores del Adivino.",
-      "Beneficio: Escurridizos Garantizados — El equipo rival debe cederos los próximos 2 Cangrejos Escurridizos del río sin pelearlos.",
-      "Beneficio: Back Seguro de Equipo — Vuestro equipo puede pedir 1 retirada (Recall) limpia y simultánea sin que el rival pueda interrumpirla ni perseguirlos.",
-      "Beneficio: Sin Pinks Rivales (3 min) — Durante 3 minutos el equipo rival tiene prohibido comprar o colocar Centinelas de Control (Pinks).",
-      "Beneficio: Tregua de Barón (2 min) — Durante 2 minutos el equipo rival tiene prohibido iniciar o acercarse al foso del Barón Nashor.",
-      "Beneficio: Prohibido Splitpush (2 min) — Durante 2 minutos el equipo rival tiene prohibido empujar líneas laterales más allá del río; deben jugar agrupados.",
-      "Beneficio: Hechizo Bloqueado (90s) — Elegís a 1 rival que tendrá prohibido usar su hechizo secundario (Ignite, Exhaust, TP, Heal o Ghost; nunca Flash ni Smite) durante 90s.",
-      "Beneficio: Rescate de Inhibidor (45s) — Si el rival destruye vuestra torre de inhibidor, no puede tocar el inhibidor durante los siguientes 45 segundos.",
-      "Beneficio: Intercambio de Rol Libre — Si la Ruleta 1 imponía roles, líneas o prohibía swaps, vuestro equipo queda libre de cambiar líneas como quiera.",
-      "Beneficio: Escudo de Placas (60s) — El equipo rival tiene prohibido golpear vuestras torretas exteriores durante los próximos 60 segundos."
+      "Beneficio: Paseo por el Río — El equipo enemigo debe quedarse AFK en el río durante los primeros 45s tras salir minions (o hasta el min 2:00).",
+      "Beneficio: Prohibido Calzado — El equipo rival tiene prohibido comprar botas (básicas o mejoradas) hasta el minuto 12:00.",
+      "Beneficio: Sin Flash — 2 rivales (elegidos por tu equipo) deben jugar toda la partida sin Destello (Flash).",
+      "Beneficio: Impuesto de Sangre — 1 rival elegido por su equipo debe regalar la Primera Sangre en el río antes de que salgan los minions.",
+      "Beneficio: Sabotaje de Draft — Tu equipo impone 1 campeón obligatorio al rival dentro de su temática o condición actual.",
+      "Beneficio: Sin Jungla al Inicio — El jungla rival juega sin leash y no puede empezar su primer campamento hasta el min 1:45 (en ARAM: 1 rival espera 15s en fuente al inicio).",
+      "Beneficio: Embargo de Objetos — El equipo rival tiene prohibido completar objetos legendarios enteros hasta el minuto 10:00 (solo componentes).",
+      "Beneficio: Cambio de Líneas Forzado — Al minuto 1:00 eliges a 2 rivales que deben intercambiar sus roles/líneas obligatoriamente (en ARAM: intercambian hechizos o builds).",
+      "Beneficio: Escudo Anti-Ban — El equipo rival pierde todos sus bloqueos en la fase de selección (5 bans en blanco).",
+      "Beneficio: Dragón Regalado — El primer Dragón Elemental de la partida es gratis para tu equipo sin que el rival pueda contestarlo (en ARAM: primeras 3 reliquias de vida gratis sin pelear)."
     ];
 
     const GRIETA_CHAMPS_DB = {
@@ -6480,6 +6588,7 @@
         "Volibear"
       ],
       "Campeones: Inicial con la letra Z — Los 5 campeones del equipo deben empezar exactamente por la letra \"Z\".": [
+        "Zaahen",
         "Zac",
         "Zed",
         "Zeri",
@@ -7328,7 +7437,6 @@
         "Tristana",
         "Veigar",
         "Vex",
-        "Yuumi",
         "Ziggs"
       ],
       "Rol: Solo Asesinos — Los 5 campeones del equipo deben pertenecer a la clase de Asesinos (Zed, Akali, Talon, Katarina, Kha'Zix, Evelynn, etc.).": [
@@ -8458,6 +8566,8 @@
         "Vex",
         "Viego",
         "Yone",
+        "Yunara",
+        "Zaahen",
         "Zeri"
       ],
       "Campeones: Escuadrón Elemental — El equipo debe llevar campeones elementales de Fuego/Calor, Hielo/Agua y Rayo/Viento/Tierra (al menos 1 de cada elemento).": [
@@ -8535,24 +8645,6 @@
         "Veigar",
         "Xerath"
       ],
-      "Temática: Deportes / Mundiales — Los 5 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).": [
-        "Akali",
-        "Alistar",
-        "Amumu",
-        "Blitzcrank",
-        "Darius",
-        "Ekko",
-        "Ezreal",
-        "Gragas",
-        "Ivern",
-        "Jax",
-        "Katarina",
-        "Lee Sin",
-        "Lucian",
-        "Maokai",
-        "Rammus",
-        "Twisted Fate"
-      ],
       "Temática: Escuadrón Ánima / Anima Squad — Los 5 jugadores deben elegir un campeón que tenga skin o pertenezca a esta temática (no hace falta tener la skin equipada; revisa la lista de campeones elegibles).": [
         "Aatrox",
         "Aurora",
@@ -8592,9 +8684,150 @@
         "Sett",
         "Shaco",
         "Viego"
+      ],
+      "Temática: Deportes — Los 5 jugadores deben elegir un campeón con skin deportiva o de Lucha Libre (no hace falta tener la skin equipada; 28 campeones elegibles).": [
+        "Akali",
+        "Alistar",
+        "Amumu",
+        "Anivia",
+        "Blitzcrank",
+        "Braum",
+        "Corki",
+        "Darius",
+        "Dr. Mundo",
+        "Ekko",
+        "Ezreal",
+        "Fiddlesticks",
+        "Gnar",
+        "Gragas",
+        "Ivern",
+        "Jax",
+        "Jayce",
+        "Kassadin",
+        "Katarina",
+        "Lee Sin",
+        "Lucian",
+        "Maokai",
+        "Rammus",
+        "Trundle",
+        "Twitch",
+        "Twisted Fate",
+        "Veigar",
+        "Volibear"
+      ],
+      "Temática: Mundiales / Worlds — Los 5 jugadores deben elegir un campeón con skin de equipo campeón de Worlds (2011–2025) o línea Mundial/Campeonato (75 campeones elegibles).": [
+        "Aatrox",
+        "Akali",
+        "Alistar",
+        "Ambessa",
+        "Aphelios",
+        "Ashe",
+        "Azir",
+        "Bard",
+        "Caitlyn",
+        "Camille",
+        "Corki",
+        "Dr. Mundo",
+        "Ekko",
+        "Elise",
+        "Ezreal",
+        "Fiora",
+        "Galio",
+        "Gangplank",
+        "Gnar",
+        "Gragas",
+        "Graves",
+        "Irelia",
+        "Janna",
+        "Jarvan IV",
+        "Jax",
+        "Jayce",
+        "Jhin",
+        "Jinx",
+        "Kai'Sa",
+        "Kalista",
+        "Karthus",
+        "Kennen",
+        "Kha'Zix",
+        "Kindred",
+        "LeBlanc",
+        "Lee Sin",
+        "Leona",
+        "Malphite",
+        "Maokai",
+        "Miss Fortune",
+        "Nami",
+        "Nidalee",
+        "Nunu y Willump",
+        "Olaf",
+        "Orianna",
+        "Pyke",
+        "Rakan",
+        "Renekton",
+        "Rengar",
+        "Riven",
+        "Ryze",
+        "Seraphine",
+        "Shen",
+        "Shyvana",
+        "Singed",
+        "Sylas",
+        "Syndra",
+        "Taliyah",
+        "Talon",
+        "Thresh",
+        "Twisted Fate",
+        "Twitch",
+        "Varus",
+        "Vayne",
+        "Vi",
+        "Viego",
+        "Xayah",
+        "Xin Zhao",
+        "Yone",
+        "Yunara",
+        "Yuumi",
+        "Zac",
+        "Zed",
+        "Zoe",
+        "Zyra"
+      ],
+      "Duelo: Policías vs. Negros — Bando Azul (Policías/Oficiales) vs. Bando Rojo (Campeones Negros). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Policías / Oficiales: Caitlyn, Vi, Volibear, Trundle, Twitch, Singed, Nasus, Kayle, Graves, Blitzcrank",
+        "🔴 Campeones Negros: Lucian, Senna, Ekko, K'Sante, Ambessa, Mel, Pyke, Karma, Rell, Nidalee, Taliyah"
+      ],
+      "Duelo: Calvos vs. Puro Pelazo — Bando Azul (Calvos) vs. Bando Rojo (Puro Pelazo). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Calvos: Lee Sin, Braum, Pyke, Singed, Ryze, Brand, Gragas, Sion, Urgot, Dr. Mundo, Alistar, Blitzcrank",
+        "🔴 Puro Pelazo: Yasuo, Yone, Sett, Ahri, Sona, Seraphine, Rakan, Lux, Evelynn, Irelia, Kayn, Gwen, Taric, Ezreal"
+      ],
+      "Duelo: Descalzos (Sin Zapatos) vs. Armadura Completa — Bando Azul (Descalzos) vs. Bando Rojo (Armadura Completa). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Descalzos (Sin Zapatos): Briar, Cassiopeia, Janna, Nami, Lillia, Yuumi, Aurelion Sol, Anivia, Cho'Gath, Kha'Zix, Rek'Sai, Warwick, Volibear, Fizz, Teemo",
+        "🔴 Armadura Completa: Garen, Darius, Mordekaiser, Leona, Nautilus, Ornn, Jarvan IV, Poppy, Sejuani, Rell, Pantheon, Shen, Kayle, Aatrox"
+      ],
+      "Duelo: Hombres Sin Camisa vs. Tapados hasta el Cuello — Bando Azul (Sin Camisa) vs. Bando Rojo (Tapados hasta el Cuello). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Hombres Sin Camisa: Sett, Lee Sin, Braum, Sylas, Viego, Tryndamere, Yasuo, Yone, Gragas, Varus, Kayn, Rakan, Akshan, Pantheon, Dr. Mundo",
+        "🔴 Tapados hasta el Cuello: Leona, Nautilus, Mordekaiser, Zed, Shen, Jax, Kassadin, Malzahar, Viktor, Lissandra, Kayle, Poppy, Ornn, Singed"
+      ],
+      "Duelo: Tercera Edad (Ancianos) vs. Guardería (Niños y Chiquitos) — Bando Azul (Tercera Edad) vs. Bando Rojo (Guardería). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Tercera Edad (Ancianos): Zilean, Swain, Camille, Renata Glasc, Ornn, Master Yi, Ryze, Heimerdinger, Singed, Vladimir, Lissandra, Nasus, Zaahen",
+        "🔴 Guardería (Niños y Chiquitos): Annie, Milio, Nunu y Willump, Zoe, Amumu, Teemo, Tristana, Lulu, Veigar, Gnar, Poppy, Kennen, Fizz, Smolder, Yuumi"
+      ],
+      "Duelo: Furros / Animales vs. Cazadores y Carniceros — Bando Azul (Furros / Animales) vs. Bando Rojo (Cazadores y Carniceros). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Furros / Animales: Ahri, Rengar, Warwick, Volibear, Kindred, Nasus, Renekton, Sett, Xayah, Rakan, Wukong, Twitch, Gnar, Lillia, Aurora, Alistar, Nidalee",
+        "🔴 Cazadores y Carniceros: Vayne, Kha'Zix, Nidalee, Quinn, Graves, Caitlyn, Darius, Draven, Urgot, Pyke, Olaf, Tryndamere, Sion, Gangplank"
+      ],
+      "Duelo: Tóxicos / Veneno vs. Hospital (Curadores y Doctores) — Bando Azul (Tóxicos / Veneno) vs. Bando Rojo (Hospital). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Tóxicos / Veneno: Teemo, Singed, Twitch, Cassiopeia, Renata Glasc, Urgot, Dr. Mundo, Warwick, Zac, Briar, Shaco, Evelynn",
+        "🔴 Hospital (Curadores y Doctores): Soraka, Sona, Nami, Yuumi, Milio, Janna, Lulu, Karma, Seraphine, Shen, Taric, Dr. Mundo, Kennen, Akali"
+      ],
+      "Duelo: Monstruos / Bichos Feos vs. Modelos de Pasarela / Divas — Bando Azul (Monstruos / Bichos Feos) vs. Bando Rojo (Modelos / Divas). Se asigna automáticamente un bando a cada equipo.": [
+        "🔵 Monstruos / Bichos Feos: Cho'Gath, Kog'Maw, Kha'Zix, Vel'Koz, Rek'Sai, Bel'Veth, Skarner, Fiddlesticks, Urgot, Tahm Kench, Trundle, Nocturne, Shaco",
+        "🔴 Modelos de Pasarela / Divas: Ahri, Evelynn, Seraphine, Lux, Miss Fortune, Kai'Sa, Caitlyn, Qiyana, Katarina, Samira, Mel, Rakan, Sett, Ezreal, Taric"
       ]
     };
 
+
+    const DUELS_DATA = {"Duelo: Policías vs. Negros — Bando Azul (Policías/Oficiales) vs. Bando Rojo (Campeones Negros). Se asigna automáticamente un bando a cada equipo.": {"sideA": "Policías / Oficiales", "champsA": ["Caitlyn", "Vi", "Volibear", "Trundle", "Twitch", "Singed", "Nasus", "Kayle", "Graves", "Blitzcrank"], "sideB": "Campeones Negros", "champsB": ["Lucian", "Senna", "Ekko", "K'Sante", "Ambessa", "Mel", "Pyke", "Karma", "Rell", "Nidalee", "Taliyah"]}, "Duelo: Calvos vs. Puro Pelazo — Bando Azul (Calvos) vs. Bando Rojo (Puro Pelazo). Se asigna automáticamente un bando a cada equipo.": {"sideA": "Calvos", "champsA": ["Lee Sin", "Braum", "Pyke", "Singed", "Ryze", "Brand", "Gragas", "Sion", "Urgot", "Dr. Mundo", "Alistar", "Blitzcrank"], "sideB": "Puro Pelazo", "champsB": ["Yasuo", "Yone", "Sett", "Ahri", "Sona", "Seraphine", "Rakan", "Lux", "Evelynn", "Irelia", "Kayn", "Gwen", "Taric", "Ezreal"]}, "Duelo: Descalzos (Sin Zapatos) vs. Armadura Completa — Bando Azul (Descalzos) vs. Bando Rojo (Armadura Completa). Se asigna automáticamente un bando a cada equipo.": {"sideA": "Descalzos (Sin Zapatos)", "champsA": ["Briar", "Cassiopeia", "Janna", "Nami", "Lillia", "Yuumi", "Aurelion Sol", "Anivia", "Cho'Gath", "Kha'Zix", "Rek'Sai", "Warwick", "Volibear", "Fizz", "Teemo"], "sideB": "Armadura Completa", "champsB": ["Garen", "Darius", "Mordekaiser", "Leona", "Nautilus", "Ornn", "Jarvan IV", "Poppy", "Sejuani", "Rell", "Pantheon", "Shen", "Kayle", "Aatrox"]}, "Duelo: Hombres Sin Camisa vs. Tapados hasta el Cuello — Bando Azul (Sin Camisa) vs. Bando Rojo (Tapados hasta el Cuello). Se asigna automáticamente un bando a cada equipo.": {"sideA": "Hombres Sin Camisa", "champsA": ["Sett", "Lee Sin", "Braum", "Sylas", "Viego", "Tryndamere", "Yasuo", "Yone", "Gragas", "Varus", "Kayn", "Rakan", "Akshan", "Pantheon", "Dr. Mundo"], "sideB": "Tapados hasta el Cuello", "champsB": ["Leona", "Nautilus", "Mordekaiser", "Zed", "Shen", "Jax", "Kassadin", "Malzahar", "Viktor", "Lissandra", "Kayle", "Poppy", "Ornn", "Singed"]}, "Duelo: Tercera Edad (Ancianos) vs. Guardería (Niños y Chiquitos) — Bando Azul (Tercera Edad) vs. Bando Rojo (Guardería). Se asigna automáticamente un bando a cada equipo.": {"sideA": "Tercera Edad (Ancianos)", "champsA": ["Zilean", "Swain", "Camille", "Renata Glasc", "Ornn", "Master Yi", "Ryze", "Heimerdinger", "Singed", "Vladimir", "Lissandra", "Nasus", "Zaahen"], "sideB": "Guardería (Niños y Chiquitos)", "champsB": ["Annie", "Milio", "Nunu y Willump", "Zoe", "Amumu", "Teemo", "Tristana", "Lulu", "Veigar", "Gnar", "Poppy", "Kennen", "Fizz", "Smolder", "Yuumi"]}, "Duelo: Furros / Animales vs. Cazadores y Carniceros — Bando Azul (Furros / Animales) vs. Bando Rojo (Cazadores y Carniceros). Se asigna automáticamente un bando a cada equipo.": {"sideA": "Furros / Animales", "champsA": ["Ahri", "Rengar", "Warwick", "Volibear", "Kindred", "Nasus", "Renekton", "Sett", "Xayah", "Rakan", "Wukong", "Twitch", "Gnar", "Lillia", "Aurora", "Alistar", "Nidalee"], "sideB": "Cazadores y Carniceros", "champsB": ["Vayne", "Kha'Zix", "Nidalee", "Quinn", "Graves", "Caitlyn", "Darius", "Draven", "Urgot", "Pyke", "Olaf", "Tryndamere", "Sion", "Gangplank"]}, "Duelo: Tóxicos / Veneno vs. Hospital (Curadores y Doctores) — Bando Azul (Tóxicos / Veneno) vs. Bando Rojo (Hospital). Se asigna automáticamente un bando a cada equipo.": {"sideA": "Tóxicos / Veneno", "champsA": ["Teemo", "Singed", "Twitch", "Cassiopeia", "Renata Glasc", "Urgot", "Dr. Mundo", "Warwick", "Zac", "Briar", "Shaco", "Evelynn"], "sideB": "Hospital (Curadores y Doctores)", "champsB": ["Soraka", "Sona", "Nami", "Yuumi", "Milio", "Janna", "Lulu", "Karma", "Seraphine", "Shen", "Taric", "Dr. Mundo", "Kennen", "Akali"]}, "Duelo: Monstruos / Bichos Feos vs. Modelos de Pasarela / Divas — Bando Azul (Monstruos / Bichos Feos) vs. Bando Rojo (Modelos / Divas). Se asigna automáticamente un bando a cada equipo.": {"sideA": "Monstruos / Bichos Feos", "champsA": ["Cho'Gath", "Kog'Maw", "Kha'Zix", "Vel'Koz", "Rek'Sai", "Bel'Veth", "Skarner", "Fiddlesticks", "Urgot", "Tahm Kench", "Trundle", "Nocturne", "Shaco"], "sideB": "Modelos de Pasarela / Divas", "champsB": ["Ahri", "Evelynn", "Seraphine", "Lux", "Miss Fortune", "Kai'Sa", "Caitlyn", "Qiyana", "Katarina", "Samira", "Mel", "Rakan", "Sett", "Ezreal", "Taric"]}};
     const STORAGE_KEY_ARAM = "lol_aram_ruleta_3vs3_v5";
     const STORAGE_KEY_GRIETA = "lol_grieta_ruleta_5vs5_v3";
     const ACTIVE_GAME_MODE_KEY = "lol_trufas_active_game_mode";
@@ -8625,7 +8858,7 @@
     }
 
     const LOL_ELOS = [
-      { id: "unranked",    label: "Sin Rango",    short: "Sin Rango", weight: 2.5, cls: "bg-slate-700/70 text-slate-200 border-slate-500/60" },
+      { id: "unranked",    label: "Unranked / Sin Rango", short: "Unranked", weight: 3.0, cls: "bg-slate-700/70 text-slate-200 border-slate-500/60" },
       { id: "iron",        label: "Hierro",       short: "Hierro",    weight: 1.0, cls: "bg-stone-800/90 text-stone-300 border-stone-500/60" },
       { id: "bronze",      label: "Bronce",       short: "Bronce",    weight: 2.0, cls: "bg-amber-950/90 text-amber-400 border-amber-700/70" },
       { id: "silver",      label: "Plata",        short: "Plata",     weight: 3.0, cls: "bg-slate-600/60 text-slate-100 border-slate-400/70" },
@@ -8638,8 +8871,14 @@
       { id: "challenger",  label: "Challenger",   short: "Challenger",weight: 10.5,cls: "bg-amber-400/30 text-amber-100 border-amber-300/80" }
     ];
 
+    function normalizeEloIdLocal(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (!s || s === "sin rango" || s === "unranked") return "unranked";
+      return s;
+    }
     function getEloInfo(eloId) {
-      return LOL_ELOS.find(e => e.id === eloId) || LOL_ELOS[0];
+      const id = normalizeEloIdLocal(eloId);
+      return LOL_ELOS.find(e => e.id === id) || LOL_ELOS[0];
     }
 
     function getEloOptionsHtml(selectedId = "unranked") {
@@ -8709,6 +8948,7 @@
         soundOn: true,
         balanceSpinW1: true,
         expansionV2Applied: true,
+        expansionV3Applied: true,
         champsDb: JSON.parse(JSON.stringify(def.champsDb)),
         wheels: {
           w1: {
@@ -8970,7 +9210,7 @@
       if (w2T) w2T.textContent = isGrieta ? "2. MISIONES DE GRIETA" : "2. MISIONES (EN PARTIDA)";
       const w2D = document.getElementById("w2CardDesc");
       if (w2D) w2D.textContent = isGrieta
-        ? "Se gira en los minutos 10, 20 y 30: el primer equipo en cumplirla gira Beneficios"
+        ? "Se gira en los minutos 5, 15 y 25: el primer equipo en cumplirla gira Beneficios"
         : "Misión compartida en partida: quien la complete primero gira Beneficios";
       const w3T = document.getElementById("w3CardTitle");
       if (w3T) w3T.textContent = isGrieta ? "3. BENEFICIOS DE GRIETA" : "3. BENEFICIOS";
@@ -9026,13 +9266,13 @@
     /* =========================================================================
      * 2A. CRONÓMETRO DE MISIONES GRIETA (MINUTOS 10, 20 Y 30)
      * ========================================================================= */
-    const GRIETA_MILESTONES = [10, 20, 30];
+    const GRIETA_MILESTONES = [5, 15, 25];
     let grietaTimer = {
       running: false,
       elapsedSec: 0,
       intervalId: null,
       autoSpin: true,
-      triggered: { 10: false, 20: false, 30: false }
+      triggered: { 5: false, 15: false, 25: false }
     };
 
     function formatClockMMSS(totalSec) {
@@ -9127,7 +9367,7 @@
         grietaTimer.intervalId = null;
       }
       grietaTimer.elapsedSec = 0;
-      grietaTimer.triggered = { 10: false, 20: false, 30: false };
+      grietaTimer.triggered = { 5: false, 15: false, 25: false };
       renderGrietaTimerUI();
       showToast("↺ Cronómetro de Grieta reiniciado (00:00).");
     }
@@ -10487,30 +10727,72 @@
           if (noBen) {
             assignHint.textContent = "🚫 Cruce de Eliminatoria / En Espera: no se otorgan beneficios en esta partida.";
           } else {
-            assignHint.textContent = "🎁 Guardar este beneficio en el inventario del equipo:";
+            assignHint.textContent = "🎁 Beneficio OPCIONAL — El equipo puede aceptarlo o rechazarlo libremente:";
             [t1, t2].filter(Boolean).forEach((tm, idx) => {
+              const rosterNames = (tm.players || []).map(p => p.name || p).join(", ");
               const btn = document.createElement("button");
               btn.className = idx === 0
-                ? "rounded-xl border border-sky-400/60 bg-sky-500/25 px-4 py-2 text-sm font-bold text-sky-100 hover:bg-sky-500/40"
-                : "rounded-xl border border-rose-400/60 bg-rose-500/25 px-4 py-2 text-sm font-bold text-rose-100 hover:bg-rose-500/40";
-              btn.textContent = `+ Dar a ${tm.name}`;
+                ? "text-left rounded-xl border border-sky-400/60 bg-sky-500/25 px-4 py-2.5 text-sm font-bold text-sky-100 hover:bg-sky-500/40"
+                : "text-left rounded-xl border border-rose-400/60 bg-rose-500/25 px-4 py-2.5 text-sm font-bold text-rose-100 hover:bg-rose-500/40";
+              btn.innerHTML = `<span class="block">✅ Aceptar para ${idx === 0 ? "🔵" : "🔴"} ${escapeHtml(tm.name)}</span><span class="block text-[11px] font-medium opacity-80 mt-0.5">${escapeHtml(rosterNames || "Sin integrantes")}</span>`;
               btn.addEventListener("click", () => {
                 if (!tm.benefits) tm.benefits = [];
                 tm.benefits.push(title);
                 renderTournamentUI();
                 saveState();
-                showToast(`🎁 Beneficio guardado en ${tm.name}.`);
+                showToast(`✅ Beneficio aceptado y guardado en ${tm.name}.`);
               });
               assignBtns.appendChild(btn);
             });
+            const rejectBenBtn = document.createElement("button");
+            rejectBenBtn.type = "button";
+            rejectBenBtn.className = "rounded-xl border border-rose-400/55 bg-rose-950/60 px-4 py-2.5 text-sm font-bold text-rose-200 hover:bg-rose-900/80";
+            rejectBenBtn.textContent = "❌ Rechazar Beneficio (No usarlo)";
+            rejectBenBtn.addEventListener("click", () => {
+              if (state.wheels?.w3) state.wheels.w3.lastWinners = [];
+              updateCombinedBar();
+              saveState();
+              closeResultModal();
+              showToast("❌ Beneficio rechazado (opcional). Ningún equipo lo aplicará.");
+            });
+            assignBtns.appendChild(rejectBenBtn);
           }
         } else {
           assignBox.classList.add("hidden");
         }
 
+        const duelInfo = typeof DUELS_DATA !== "undefined" ? DUELS_DATA[raw] : null;
         const champs = state.champsDb[raw] || [];
         const themeBlock = document.getElementById("themeInfoBlock");
-        if (champs.length > 0) {
+        if (duelInfo) {
+          themeBlock.classList.remove("hidden");
+          document.getElementById("themeCountBadge").textContent = `⚔️ Duelo 2 Bandos (${duelInfo.champsA.length} vs ${duelInfo.champsB.length})`;
+          const warn = document.getElementById("themeWarningBox");
+          if (warn) warn.classList.add("hidden");
+          const listEl = document.getElementById("themeChampsList");
+          const t1Name = t1 ? t1.name : "Equipo Azul";
+          const t2Name = t2 ? t2.name : "Equipo Rojo";
+          const t1Members = t1 ? (t1.players || []).map(p => p.name || p).join(", ") : "";
+          const t2Members = t2 ? (t2.players || []).map(p => p.name || p).join(", ") : "";
+          listEl.innerHTML = `
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-2xl border border-sky-400/50 bg-sky-950/35 p-3.5 space-y-2">
+                <div>
+                  <p class="text-xs font-extrabold uppercase text-sky-300">🔵 ${escapeHtml(t1Name)} → ${escapeHtml(duelInfo.sideA)} (${duelInfo.champsA.length})</p>
+                  ${t1Members ? `<p class="text-[11px] text-sky-100/75 mt-0.5">${escapeHtml(t1Members)}</p>` : ""}
+                </div>
+                <div class="flex flex-wrap gap-1.5">${duelInfo.champsA.map(c => `<span class="rounded-lg border border-sky-400/35 bg-hexpanel px-2.5 py-1 text-xs font-bold text-sky-100">${escapeHtml(c)}</span>`).join("")}</div>
+              </div>
+              <div class="rounded-2xl border border-rose-400/50 bg-rose-950/35 p-3.5 space-y-2">
+                <div>
+                  <p class="text-xs font-extrabold uppercase text-rose-300">🔴 ${escapeHtml(t2Name)} → ${escapeHtml(duelInfo.sideB)} (${duelInfo.champsB.length})</p>
+                  ${t2Members ? `<p class="text-[11px] text-rose-100/75 mt-0.5">${escapeHtml(t2Members)}</p>` : ""}
+                </div>
+                <div class="flex flex-wrap gap-1.5">${duelInfo.champsB.map(c => `<span class="rounded-lg border border-rose-400/35 bg-hexpanel px-2.5 py-1 text-xs font-bold text-rose-100">${escapeHtml(c)}</span>`).join("")}</div>
+              </div>
+            </div>
+          `;
+        } else if (champs.length > 0) {
           themeBlock.classList.remove("hidden");
           document.getElementById("themeCountBadge").textContent = `${champs.length} campeones`;
           const warn = document.getElementById("themeWarningBox");
@@ -10843,7 +11125,7 @@
       return result;
     }
 
-    function addRegisteredPlayer(name, elo = "unranked", skipUndo = false, silentLimit = false) {
+    function addRegisteredPlayer(rawName, eloId = "unranked", isStaffSub = false) {
       if (!elo || elo === "unranked") elo = "gold";
       const cleanName = String(name || "").trim();
       if (!cleanName) return false;
@@ -10944,8 +11226,9 @@
             const row = document.createElement("div");
             row.className = "flex items-center justify-between gap-2 rounded-xl border border-amber-200/20 bg-hexpanel px-3 py-2";
             row.innerHTML = `
-              <span class="truncate text-sm font-bold text-hexgoldlight" title="${escapeHtml(rp.name)}">${idx + 1}. ${escapeHtml(rp.name)}</span>
+              <span class="truncate text-sm font-bold text-hexgoldlight" title="${escapeHtml(rp.name)}">${idx + 1}. ${escapeHtml(rp.name)}${rp.isStaffSub ? ` <span class="ml-1 rounded-md border border-purple-400/50 bg-purple-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-purple-200">🛡️ Staff (0 Trufas)</span>` : ""}</span>
               <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" class="rp-staff-btn rounded-lg border px-2 py-1 text-[11px] font-extrabold transition ${rp.isStaffSub ? "border-purple-400 bg-purple-500/30 text-purple-100" : "border-amber-200/20 bg-hexbg text-amber-200/60 hover:border-purple-400/60"}" title="Marcar/desmarcar como Staff / Reemplazo (0 Trufas)">🛡️</button>
                 <select class="reg-elo-select rounded-lg border px-2 py-1 text-xs font-extrabold outline-none cursor-pointer ${eloInfo.cls}">
                   ${getEloOptionsHtml(rp.elo)}
                 </select>
@@ -10954,6 +11237,11 @@
             `;
             row.querySelector(".reg-elo-select").addEventListener("change", e => {
               rp.elo = e.target.value;
+              renderRegisteredPlayersList();
+              saveState();
+            });
+            row.querySelector(".rp-staff-btn")?.addEventListener("click", () => {
+              rp.isStaffSub = !rp.isStaffSub;
               renderRegisteredPlayersList();
               saveState();
             });
@@ -11043,48 +11331,101 @@
       const ATTEMPTS = 80;
 
       for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
-        // Jitter pequeño para que jugadores de rangos cercanos roten entre sí y cada sorteo sea diferente
-        const jitterAmt = attempt < 30 ? 0.35 : 0.75;
+        // Algoritmo mejorado: equilibra promedio + distribución de rangos altos (Esmeralda+), bajos y Unranked + optimización por swaps
+        const jitterAmt = attempt < 40 ? 0.18 : 0.45;
         const ranked = players
-          .map(p => ({
-            p,
-            w: getEloInfo(p.elo).weight,
-            sortKey: getEloInfo(p.elo).weight + (Math.random() - 0.5) * jitterAmt
-          }))
+          .map(p => {
+            const w = getEloInfo(p.elo).weight;
+            return {
+              p,
+              w,
+              isHigh: w >= 6.0 ? 1 : 0,
+              isLow: w <= 2.0 ? 1 : 0,
+              isUnr: normalizeEloIdLocal(p.elo) === "unranked" ? 1 : 0,
+              sortKey: w + (Math.random() - 0.5) * jitterAmt
+            };
+          })
           .sort((a, b) => b.sortKey - a.sortKey);
 
-        const buckets = targetSizes.map(cap => ({ cap, members: [], sum: 0 }));
+        const buckets = targetSizes.map(cap => ({ cap, members: [], sum: 0, high: 0, low: 0, unr: 0 }));
 
         for (const item of ranked) {
           const open = buckets.filter(b => b.members.length < b.cap);
-          // Priorizar equipos con menor promedio actual (y si empatan o casi empatan, elegir al azar)
-          let minScore = Infinity;
-          open.forEach(b => {
-            const avgScore = b.members.length === 0 ? 0 : (b.sum / b.members.length);
-            const combined = b.sum + avgScore * 0.25;
-            if (combined < minScore) minScore = combined;
+          let minCost = Infinity;
+          const scored = open.map(b => {
+            const nextLen = b.members.length + 1;
+            const nextAvg = (b.sum + item.w) / nextLen;
+            const cost = nextAvg * 2.2
+              + (item.isHigh ? b.high * 1.9 : 0)
+              + (item.isLow ? b.low * 1.1 : 0)
+              + (item.isUnr ? b.unr * 1.2 : 0)
+              + b.members.length * 0.35;
+            if (cost < minCost) minCost = cost;
+            return { b, cost };
           });
-          const best = open.filter(b => {
-            const avgScore = b.members.length === 0 ? 0 : (b.sum / b.members.length);
-            return (b.sum + avgScore * 0.25) <= minScore + 0.45;
-          });
-          const chosen = best[Math.floor(Math.random() * best.length)];
+          const best = scored.filter(s => s.cost <= minCost + 0.22);
+          const chosen = best[Math.floor(Math.random() * best.length)].b;
           chosen.members.push(item.p);
           chosen.sum += item.w;
+          chosen.high += item.isHigh;
+          chosen.low += item.isLow;
+          chosen.unr += item.isUnr;
         }
 
-        const avgs = buckets.map(b => b.members.length ? b.sum / b.members.length : 0);
-        const spread = Math.max(...avgs) - Math.min(...avgs);
-        candidates.push({ buckets, spread });
+        // Optimización local 2-opt (intercambios entre equipos para reducir spread y disparidad de tiers)
+        const evalBuckets = (bks) => {
+          const avgs = bks.map(b => b.members.length ? b.sum / b.members.length : 0);
+          const spread = Math.max(...avgs) - Math.min(...avgs);
+          const highSpread = Math.max(...bks.map(b => b.high)) - Math.min(...bks.map(b => b.high));
+          const lowSpread = Math.max(...bks.map(b => b.low)) - Math.min(...bks.map(b => b.low));
+          const unrSpread = Math.max(...bks.map(b => b.unr)) - Math.min(...bks.map(b => b.unr));
+          return spread * 4.0 + highSpread * 1.6 + lowSpread * 0.9 + unrSpread * 0.9;
+        };
+        let curScore = evalBuckets(buckets);
+        for (let pass = 0; pass < 4; pass++) {
+          let improved = false;
+          for (let a = 0; a < buckets.length; a++) {
+            for (let b = a + 1; b < buckets.length; b++) {
+              for (let ia = 0; ia < buckets[a].members.length; ia++) {
+                for (let ib = 0; ib < buckets[b].members.length; ib++) {
+                  const pa = buckets[a].members[ia];
+                  const pb = buckets[b].members[ib];
+                  const wa = getEloInfo(pa.elo).weight;
+                  const wb = getEloInfo(pb.elo).weight;
+                  const ha = wa >= 6.0 ? 1 : 0, hb = wb >= 6.0 ? 1 : 0;
+                  const la = wa <= 2.0 ? 1 : 0, lb = wb <= 2.0 ? 1 : 0;
+                  const ua = pa.elo === "unranked" ? 1 : 0, ub = pb.elo === "unranked" ? 1 : 0;
+                  buckets[a].sum += wb - wa; buckets[b].sum += wa - wb;
+                  buckets[a].high += hb - ha; buckets[b].high += ha - hb;
+                  buckets[a].low += lb - la; buckets[b].low += la - lb;
+                  buckets[a].unr += ub - ua; buckets[b].unr += ua - ub;
+                  const nextScore = evalBuckets(buckets);
+                  if (nextScore + 0.001 < curScore) {
+                    buckets[a].members[ia] = pb;
+                    buckets[b].members[ib] = pa;
+                    curScore = nextScore;
+                    improved = true;
+                  } else {
+                    buckets[a].sum += wa - wb; buckets[b].sum += wb - wa;
+                    buckets[a].high += ha - hb; buckets[b].high += hb - ha;
+                    buckets[a].low += la - lb; buckets[b].low += lb - la;
+                    buckets[a].unr += ua - ub; buckets[b].unr += ub - ua;
+                  }
+                }
+              }
+            }
+          }
+          if (!improved) break;
+        }
+
+        candidates.push({ buckets, spread: curScore });
       }
 
       candidates.sort((a, b) => a.spread - b.spread);
       const minSpread = candidates[0].spread;
-      // Elegir al azar dentro de los repartos mejor equilibrados
-      const topBalanced = candidates.filter(c => c.spread <= minSpread + 0.35);
+      const topBalanced = candidates.filter(c => c.spread <= minSpread + 0.15);
       const picked = topBalanced[Math.floor(Math.random() * topBalanced.length)];
 
-      // Barajar el orden de los equipos (Equipo 1, 2, 3...)
       const groups = picked.buckets.map(b => b.members);
       for (let i = groups.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -11163,7 +11504,8 @@
             name: rp.name,
             elo: rp.elo || "unranked",
             isLeader: pIdx === leaderIdx,
-            sanctions: 0
+            sanctions: 0,
+            isStaffSub: Boolean(rp.isStaffSub)
           })),
           status: "active",
           hasBenefit: false,
@@ -11335,6 +11677,20 @@
           renderTeamEditorSlots();
         });
 
+        const staffBtn = document.createElement("button");
+        staffBtn.type = "button";
+        staffBtn.title = "Marcar como Staff / Reemplazo (0 Trufas, cuenta en ELO)";
+        staffBtn.className = `h-11 w-11 shrink-0 rounded-xl border text-base transition ${
+          slot.isStaffSub
+            ? "border-purple-400 bg-purple-500/30 text-purple-100"
+            : "border-amber-200/20 bg-hexbg text-slate-500 hover:border-purple-400/50"
+        }`;
+        staffBtn.textContent = "🛡️";
+        staffBtn.addEventListener("click", () => {
+          slot.isStaffSub = !slot.isStaffSub;
+          renderTeamEditorSlots();
+        });
+
         const input = document.createElement("input");
         input.type = "text";
         input.value = slot.name;
@@ -11367,6 +11723,7 @@
         });
 
         row.appendChild(leaderBtn);
+        row.appendChild(staffBtn);
         row.appendChild(input);
         row.appendChild(eloSel);
         row.appendChild(rmBtn);
@@ -12513,13 +12870,14 @@
      * 8A-BIS. MOTOR DE LIGA POR PUNTOS (TODOS CONTRA TODOS — BASE 100)
      * ========================================================================= */
     const LEAGUE_POINTS = {
-      WIN: 100,
-      STRUCTURE: 15,
-      MAX_STRUCTURES: 5,
-      KDA_MULT: 10,
-      MAX_KDA_PTS: 50,
-      SHUTDOWN: 20,
-      SANCTION: 20
+      WIN: 150,
+      LOSS: 60,
+      STRUCTURE: 0,
+      MAX_STRUCTURES: 0,
+      KDA_MULT: 20,
+      MAX_KDA_PTS: 100,
+      SHUTDOWN: 0,
+      SANCTION: 50
     };
     function getMaxLeagueStructures() {
       return activeGameMode === "grieta" ? 14 : LEAGUE_POINTS.MAX_STRUCTURES;
@@ -12802,11 +13160,11 @@
       const assists = Math.max(0, Math.floor(Number(rawStats.assists) || 0));
       const kda = computeKdaRatio(kills, deaths, assists);
 
-      const winPts = isWinner ? LEAGUE_POINTS.WIN : 0;
-      const structurePts = structures * LEAGUE_POINTS.STRUCTURE;
+      const winPts = isWinner ? LEAGUE_POINTS.WIN : LEAGUE_POINTS.LOSS;
+      const structurePts = 0;
       const kdaPts = Math.min(LEAGUE_POINTS.MAX_KDA_PTS, Math.round(kda * LEAGUE_POINTS.KDA_MULT));
-      const shutdownPts = shutdowns * LEAGUE_POINTS.SHUTDOWN;
-      const total = Math.max(0, winPts + structurePts + kdaPts + shutdownPts);
+      const shutdownPts = 0;
+      const total = Math.max(0, winPts + kdaPts);
       return { structures, structurePts, shutdowns, shutdownPts, kills, deaths, assists, kda, kdaPts, points: total };
     }
 
@@ -12969,14 +13327,14 @@
       const lines = [
         `📊 **TABLA DE POSICIONES — LIGA ${activeGameMode === "grieta" ? "GRIETA RULETA" : "ARAM RULETA"} (${t.teamSize}vs${t.teamSize})** 📊`,
         `• Progreso: **${playedM}/${totalM} partidas jugadas**`,
-        `• Sistema: Victoria +100 | 🏛️ Estructura +15 (máx 5) | KDA×10 (máx +50) | 🔥 Shutdown +20 c/u | Sanción -20`,
+        `• Sistema: 🏆 Victoria +150 | 💪 Derrota +60 | ⚔️ KDA×20 (máx +100) | ⚖️ Sanción -50`,
         ""
       ];
       standings.forEach((r, idx) => {
         const icon = medals[idx] || `${idx + 1}.`;
         const leader = r.team.players.find(p => p.isLeader) || r.team.players[0];
         const sancPart = r.sanctionPenalty > 0 ? ` | ⚖️ -${r.sanctionPenalty} pts` : "";
-        lines.push(`${icon} **${r.team.name}** — **${r.points} pts** _(${r.wins}V-${r.losses}D | 🏛️${r.structures} | KDA ${r.avgKda.toFixed(1)}${r.shutdowns ? ` | 🔥×${r.shutdowns}` : ""}${sancPart})_ • 👑 ${leader ? leader.name : "—"}`);
+        lines.push(`${icon} **${r.team.name}** — **${r.points} pts** _(${r.wins}V-${r.losses}D | KDA ${r.avgKda.toFixed(1)}${sancPart})_ • 👑 ${leader ? leader.name : "—"}`);
       });
       return lines.join("\n");
     }
@@ -13043,9 +13401,9 @@
                 <td class="px-2.5 py-3 text-center font-extrabold">
                   <span class="text-emerald-300">${r.wins}</span>-<span class="text-rose-300">${r.losses}</span>
                 </td>
-                <td class="px-2.5 py-3 text-center font-bold text-sky-200">${r.structures}</td>
+                <td class="hidden px-2.5 py-3 text-center font-bold text-sky-200">${r.structures}</td>
                 <td class="px-2.5 py-3 text-center font-bold text-emerald-200">${r.avgKda.toFixed(1)}</td>
-                <td class="px-2.5 py-3 text-center font-bold ${r.shutdowns > 0 ? "text-orange-300" : "text-amber-200/35"}">${r.shutdowns}</td>
+                <td class="hidden px-2.5 py-3 text-center font-bold text-orange-300">0</td>
                 <td class="px-3.5 py-3 text-right font-display text-lg font-bold ${idx === 0 ? "text-hexgold trufa-title-glow" : "text-hexgoldlight"}">${r.points}</td>
               </tr>
             `;
@@ -15369,7 +15727,7 @@
               ${isGrieta
                 ? `<li><strong>Ruleta 1 — Draft de Sabotaje:</strong> Cada equipo recibe su condición y el <strong>equipo rival le elige sus 5 campeones</strong> dentro de esa lista. Luego, cada equipo <strong>quita 1 campeón</strong> y elige su reemplazo libremente dentro de su misma condición (si alguien no tiene un campeón desbloqueado, el rival lo cambia).</li>`
                 : `<li><strong>Ruleta 1 (Pre-Pick):</strong> Define qué campeones, temática, rol, runas o build debéis elegir <em>antes</em> de entrar a partida.</li>`}
-              ${isGrieta ? `<li><strong>Ruleta 2 (Misiones en Min 10, 20 y 30):</strong> Se gira una nueva misión compartida al minuto 10, 20 y 30 de la partida; el primer equipo en completarla gana un giro en la Ruleta de Beneficios.</li>` : `<li><strong>Ruleta 2 (Misiones):</strong> Misión compartida durante la partida; el primer equipo en completarla gana un giro en la Ruleta de Beneficios.</li>`}
+              ${isGrieta ? `<li><strong>Ruleta 2 (Misiones en Min 10, 20 y 30):</strong> Se gira una nueva misión compartida al minuto 5, 15 y 25 de la partida; el primer equipo en completarla gana un giro en la Ruleta de Beneficios.</li>` : `<li><strong>Ruleta 2 (Misiones):</strong> Misión compartida durante la partida; el primer equipo en completarla gana un giro en la Ruleta de Beneficios.</li>`}
               <li><strong>Condición de Victoria:</strong> 1.º <strong>Tumbar el Nexo</strong> → 2.º Si no cae el Nexo, <strong>más torretas e inhibidores destruidos</strong> → 3.º En empate, <strong>más kills (derribos)</strong>.</li>
             </ul>
           </div>
@@ -15434,7 +15792,7 @@
         isGrieta
           ? `• **Ruleta 1 (Draft de Sabotaje):** Cada equipo recibe su condición y el **rival le elige sus 5 campeones** dentro de esa condición. Luego, cada equipo **quita 1 campeón** y elige su reemplazo dentro de la misma condición.`
           : `• **Ruleta 1 (Pre-Pick):** Marca los campeones, temática, rol, runas o build que debéis llevar antes de entrar.`,
-        isGrieta ? `• **Ruleta 2 (Misiones — Min 10, 20 y 30):** Se gira una misión compartida en el minuto 10, 20 y 30; quien la complete primero gana un giro en Beneficios.` : `• **Ruleta 2 (Misiones):** Misión compartida durante la partida; quien la complete primero gana un giro en la Ruleta de Beneficios.`,
+        isGrieta ? `• **Ruleta 2 (Misiones — Min 10, 20 y 30):** Se gira una misión compartida en el minuto 5, 15 y 25; quien la complete primero gana un giro en Beneficios.` : `• **Ruleta 2 (Misiones):** Misión compartida durante la partida; quien la complete primero gana un giro en la Ruleta de Beneficios.`,
         `• **Condición de Victoria:** 1.º **Tumbar el Nexo** → 2.º Si no cae, **más torretas e inhibidores destruidos** → 3.º En empate, **más kills (derribos)**.`,
         "",
         `🎁 **2. MISIONES Y BENEFICIOS**`,
@@ -15843,8 +16201,10 @@
         const nameIn = document.getElementById("quickAddPlayerName");
         const eloIn = document.getElementById("quickAddPlayerElo");
         if (!nameIn) return;
-        if (addRegisteredPlayer(nameIn.value, eloIn ? eloIn.value : "gold")) {
+        const stfChk = document.getElementById("quickAddPlayerStaff");
+        if (addRegisteredPlayer(nameIn.value, eloIn ? eloIn.value : "unranked", Boolean(stfChk?.checked))) {
           nameIn.value = "";
+          if (stfChk) stfChk.checked = false;
           renderRegisteredPlayersList();
           saveState();
           nameIn.focus();
@@ -16110,6 +16470,10 @@
 
           <!-- Estado 1: No conectado -->
           <div id="regDiscordUnverifiedBox" class="rounded-2xl border border-indigo-400/45 bg-indigo-950/35 p-3.5 space-y-2.5">
+            <div id="regDiscordManualFallback" class="pt-1 space-y-1.5">
+              <p class="text-[11px] text-amber-200/80">Si el botón de Discord falla en tu móvil/navegador, escribe tu usuario aquí:</p>
+              <input id="regDiscordManualInput" type="text" placeholder="Ej: @tu_usuario_discord" class="w-full rounded-xl border border-indigo-400/45 bg-hexbg px-3 py-2 text-sm font-bold text-white outline-none focus:border-hexgold" />
+            </div>
             <button id="regConnectDiscordBtn" type="button" class="w-full flex items-center justify-center gap-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] px-4 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-indigo-500/25 transition">
               <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
@@ -16218,7 +16582,7 @@
     };
     function normalizeEloId(rawElo) {
       const s = String(rawElo || "").trim().toLowerCase();
-      if (!s) return "gold";
+      if (!s) return "unranked";
       return ELO_LABEL_TO_ID[s] || rawElo;
     }
     function eloLabel(eloId) {
@@ -16484,10 +16848,11 @@
     const dstElo = document.getElementById("regEloSelect");
     if (dstElo) {
       dstElo.innerHTML = `
+        <option value="unranked" selected>Unranked / Sin Rango</option>
         <option value="iron">Hierro</option>
         <option value="bronze">Bronce</option>
         <option value="silver">Plata</option>
-        <option value="gold" selected>Oro</option>
+        <option value="gold">Oro</option>
         <option value="platinum">Platino</option>
         <option value="emerald">Esmeralda</option>
         <option value="diamond">Diamante</option>
@@ -16971,7 +17336,11 @@
                 </div>
                 <p class="text-sm sm:text-base font-extrabold text-white pt-1">🏆 Campeón: <span class="text-hexgold">${esc(a.championTeam)}</span>${a.runnerUpTeam ? ` • 🥈 2.º: <span class="text-slate-200">${esc(a.runnerUpTeam)}</span>` : ""}</p>
               </div>
-              <button data-arch-del="${esc(a.id)}" type="button" class="rounded-lg border border-rose-500/50 bg-rose-950/60 px-2.5 py-1 text-xs font-bold text-rose-200 hover:bg-rose-900/80">🗑️ Borrar</button>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button data-arch-edit="${esc(a.id)}" type="button" class="rounded-lg border border-hexgold/55 bg-hexgold/15 px-2.5 py-1 text-xs font-bold text-hexgoldlight hover:bg-hexgold/30">✏️ Editar Jugadores</button>
+                <button data-arch-discord="${esc(a.id)}" type="button" class="rounded-lg border border-indigo-400/60 bg-indigo-500/20 px-2.5 py-1 text-xs font-bold text-indigo-100 hover:bg-indigo-500/35">📋 Reporte Discord</button>
+                <button data-arch-del="${esc(a.id)}" type="button" class="rounded-lg border border-rose-500/50 bg-rose-950/60 px-2.5 py-1 text-xs font-bold text-rose-200 hover:bg-rose-900/80">🗑️ Borrar</button>
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
@@ -17003,6 +17372,41 @@
             </div>
           </div>
         `).join("");
+
+        bodyEl.querySelectorAll("[data-arch-discord]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-arch-discord");
+            const item = loadArchiveList().find(x => x.id === id);
+            if (!item) return;
+            const totalTrufas = (item.players || []).reduce((acc, p) => acc + (Number(p.trufas) || 0), 0);
+            const lines = [
+              `🏆 **REPORTE DE TORNEO — SOMOS TRUFAS** 🏆`,
+              `📅 **Fecha:** ${item.dateLabel} • ${item.timeLabel}`,
+              `🎮 **Modo:** ${item.gameMode} (${item.tourMode})`,
+              `🥇 **Campeón:** ${item.championTeam || "—"}${item.runnerUpTeam ? ` | 🥈 **2.º Lugar:** ${item.runnerUpTeam}` : ""}`,
+              ``,
+              `🪙 **REPARTO DE TRUFAS (${(item.players || []).length} participantes — Total: ${totalTrufas.toLocaleString("es-ES")}):**`
+            ];
+            (item.players || []).forEach(p => {
+              const disc = p.discord ? ` (@${p.discord})` : "";
+              const sanc = Number(p.sanctions) > 0 ? ` | ⚖️ ${p.sanctions} sanc.` : "";
+              lines.push(`• **${p.name}**${disc} — *${p.teamName}* | ${p.placement} | ${p.wins || 0}V${sanc} → **${Number(p.trufas || 0).toLocaleString("es-ES")} Trufas**`);
+            });
+            try {
+              await navigator.clipboard.writeText(lines.join("\n"));
+              if (typeof window.showToast === "function") window.showToast("📋 Reporte del torneo copiado para Discord.");
+            } catch {
+              if (typeof window.showToast === "function") window.showToast("⚠️ No se pudo copiar automáticamente.");
+            }
+          });
+        });
+
+        bodyEl.querySelectorAll("[data-arch-edit]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-arch-edit");
+            openArchiveEditorFor(id);
+          });
+        });
 
         bodyEl.querySelectorAll("[data-arch-del]").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -17097,6 +17501,94 @@
       }
     }
 
+    function openArchiveEditorFor(archiveId) {
+      const list = loadArchiveList();
+      const idx = list.findIndex(x => x.id === archiveId);
+      if (idx === -1) return;
+      const item = JSON.parse(JSON.stringify(list[idx]));
+      const bodyEl = document.getElementById("archiveModalBody");
+      if (!bodyEl) return;
+
+      const renderEditor = () => {
+        bodyEl.innerHTML = `
+          <div class="rounded-2xl border-2 border-hexgold/55 bg-hexbg/95 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-3">
+              <div>
+                <p class="font-display text-lg font-bold text-hexgold">✏️ EDITAR REGISTRO: ${esc(item.dateLabel)} • ${esc(item.gameMode)}</p>
+                <p class="text-xs text-amber-200/75">Edita nombres, @Discord, puestos, Trufas, marca Staff (0 Trufas), borra o añade jugadores.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="archEditAddPlayerBtn" type="button" class="rounded-xl border border-emerald-400/60 bg-emerald-500/20 px-3 py-1.5 text-xs font-extrabold text-emerald-100 hover:bg-emerald-500/35">+ Añadir Jugador</button>
+                <button id="archEditSaveBtn" type="button" class="btn-trufa-primary rounded-xl px-4 py-1.5 text-xs font-extrabold">💾 Guardar Cambios</button>
+                <button id="archEditCancelBtn" type="button" class="rounded-xl border border-amber-200/25 bg-hexcard px-3 py-1.5 text-xs font-bold text-amber-100">Volver</button>
+              </div>
+            </div>
+            <div class="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
+              ${(item.players || []).map((p, i) => `
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center rounded-xl border border-amber-200/15 bg-hexpanel/90 p-2.5 text-xs">
+                  <input data-ae-f="name" data-ae-i="${i}" type="text" value="${esc(p.name || "")}" placeholder="Jugador" class="sm:col-span-2 rounded-lg border border-amber-200/20 bg-hexbg px-2 py-1.5 font-bold text-white" />
+                  <input data-ae-f="discord" data-ae-i="${i}" type="text" value="${esc(p.discord || "")}" placeholder="@discord" class="sm:col-span-2 rounded-lg border border-amber-200/20 bg-hexbg px-2 py-1.5 text-indigo-200" />
+                  <input data-ae-f="teamName" data-ae-i="${i}" type="text" value="${esc(p.teamName || "")}" placeholder="Equipo" class="sm:col-span-2 rounded-lg border border-amber-200/20 bg-hexbg px-2 py-1.5 text-amber-100" />
+                  <input data-ae-f="placement" data-ae-i="${i}" type="text" value="${esc(p.placement || "")}" placeholder="Puesto" class="sm:col-span-2 rounded-lg border border-amber-200/20 bg-hexbg px-2 py-1.5 text-amber-100" />
+                  <input data-ae-f="trufas" data-ae-i="${i}" type="number" min="0" step="1000" value="${Number(p.trufas || 0)}" class="sm:col-span-2 rounded-lg border border-hexgold/40 bg-hexbg px-2 py-1.5 font-extrabold text-hexgold text-right" />
+                  <div class="sm:col-span-2 flex items-center justify-end gap-1.5">
+                    <button data-ae-staff="${i}" type="button" title="Marcar como Staff (0 Trufas)" class="rounded-lg border border-purple-400/55 bg-purple-500/20 px-2 py-1 font-extrabold text-purple-100 hover:bg-purple-500/35">🛡️ 0</button>
+                    <button data-ae-del="${i}" type="button" title="Eliminar del registro" class="rounded-lg border border-rose-500/50 bg-rose-950/60 px-2 py-1 font-bold text-rose-200 hover:bg-rose-900/80">✕</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        bodyEl.querySelectorAll("[data-ae-f]").forEach(inp => {
+          inp.addEventListener("input", () => {
+            const i = Number(inp.getAttribute("data-ae-i"));
+            const f = inp.getAttribute("data-ae-f");
+            if (!item.players[i]) return;
+            item.players[i][f] = f === "trufas"
+              ? Math.max(0, Number(inp.value) || 0)
+              : (f === "discord" ? inp.value.trim().replace(/^@+/, "") : inp.value.trim());
+          });
+        });
+        bodyEl.querySelectorAll("[data-ae-staff]").forEach(b => {
+          b.addEventListener("click", () => {
+            const i = Number(b.getAttribute("data-ae-staff"));
+            if (!item.players[i]) return;
+            item.players[i].placement = "🛡️ Staff Suplente (0 Trufas)";
+            item.players[i].trufas = 0;
+            renderEditor();
+          });
+        });
+        bodyEl.querySelectorAll("[data-ae-del]").forEach(b => {
+          b.addEventListener("click", () => {
+            const i = Number(b.getAttribute("data-ae-del"));
+            item.players.splice(i, 1);
+            renderEditor();
+          });
+        });
+        document.getElementById("archEditAddPlayerBtn")?.addEventListener("click", () => {
+          item.players = item.players || [];
+          item.players.push({ name: "Nuevo Jugador", discord: "", teamName: "Reemplazo", placement: "🥉 Premio de Consuelo", wins: 0, sanctions: 0, trufas: 15000 });
+          renderEditor();
+        });
+        document.getElementById("archEditCancelBtn")?.addEventListener("click", () => {
+          renderArchiveModal(document.getElementById("archiveSearchInput")?.value || "");
+        });
+        document.getElementById("archEditSaveBtn")?.addEventListener("click", () => {
+          const all = loadArchiveList();
+          const pos = all.findIndex(x => x.id === archiveId);
+          if (pos !== -1) {
+            all[pos] = item;
+            saveArchiveList(all);
+            if (typeof window.showToast === "function") window.showToast("💾 Registro del torneo actualizado y sincronizado.");
+          }
+          renderArchiveModal(document.getElementById("archiveSearchInput")?.value || "");
+        });
+      };
+      renderEditor();
+    }
+
     function openArchiveModal() {
       const modal = document.getElementById("tournamentArchiveModal");
       if (!modal) return;
@@ -17116,6 +17608,10 @@
     document.getElementById("sidebarArchiveQuickBtn")?.addEventListener("click", () => {
       document.getElementById("closeSidebarBtn")?.click();
       openArchiveModal();
+    });
+    document.getElementById("sidebarResetTourBtn")?.addEventListener("click", () => {
+      document.getElementById("closeSidebarBtn")?.click();
+      document.getElementById("tourResetBtn")?.click();
     });
     document.getElementById("closeArchiveModalBtn")?.addEventListener("click", closeArchiveModal);
     document.getElementById("closeArchiveFooterBtn")?.addEventListener("click", closeArchiveModal);
@@ -17548,13 +18044,22 @@
       if (wheelsPill) {
         wheelsPill.textContent = isInActiveMatch ? "🔴 Tu partida está en vivo" : "Esperando tu turno";
       }
+      const w1ChampsEl = document.getElementById("publicWheel1Champs");
       if (w1El) {
+        let shownW1 = "";
         if (assignedR1) {
-          w1El.textContent = assignedR1;
-        } else if (isInActiveMatch && w1Winners.length) {
-          w1El.textContent = w1Winners.length >= 2 ? (isT1Active ? w1Winners[0] : w1Winners[1]) : w1Winners[0];
-        } else {
-          w1El.textContent = "Aún no se ha girado la Ruleta 1 para tu equipo.";
+          shownW1 = assignedR1;
+        } else if (w1Winners.length) {
+          shownW1 = (isInActiveMatch && w1Winners.length >= 2) ? (isT1Active ? w1Winners[0] : w1Winners[1]) : w1Winners[0];
+        }
+        w1El.textContent = shownW1 || "Sin girar aún...";
+        if (w1ChampsEl) {
+          const cDb = st?.champsDb || {};
+          const listC = cDb[shownW1] || [];
+          w1ChampsEl.innerHTML = listC.length ? `<span class="font-bold text-hexgold">Campeones (${listC.length}):</span> ${esc(listC.slice(0, 24).join(", "))}${listC.length > 24 ? "…" : ""}` : "";
+        }
+      } else if (false) {
+        w1El.textContent = "Aún no se ha girado la Ruleta 1 para tu equipo.";
         }
       }
       if (w2El) {
@@ -17938,7 +18443,7 @@
 
     const ADMIN_ONLY_HEADER_IDS = [
       "headerAdminNavWrap", "sidebarNavSection", "sidebarAdminSection", "spinMatchBtn", "spinAllBtn", "globalUndoBtn",
-      "globalRedoBtn", "copyDiscordBtn", "soundToggleBtn", "openManagerBtn"
+      "globalRedoBtn", "copyDiscordBtn", "soundToggleBtn", "openManagerBtn", "copyDiscordBtn", "copyFullRulesDiscordBtn", "copyShortRulesDiscordBtn", "sidebarResetTourBtn"
     ];
 
     function applyRoleUI() {
@@ -18083,6 +18588,25 @@
       startDiscordOAuth();
     });
     handleDiscordOAuthCallback();
+
+    document.getElementById("publicRefreshWheelsBtn")?.addEventListener("click", () => {
+      if (typeof window.TrufasApp?.loadState === "function") window.TrufasApp.loadState();
+      if (typeof window.TrufasApp?.renderAll === "function") window.TrufasApp.renderAll();
+      applyRoleUI();
+      if (typeof window.showToast === "function") window.showToast("🔄 Estado del torneo actualizado.");
+    });
+
+    const handleAppResume = () => {
+      if (document.visibilityState && document.visibilityState !== "visible") return;
+      try {
+        if (typeof window.TrufasApp?.loadState === "function") window.TrufasApp.loadState();
+        if (typeof window.TrufasApp?.renderAll === "function") window.TrufasApp.renderAll();
+        applyRoleUI();
+      } catch {}
+    };
+    document.addEventListener("visibilitychange", handleAppResume);
+    window.addEventListener("focus", handleAppResume);
+
 
     const regIsSubCheck = document.getElementById("regIsSubCheck");
     const regSubFields = document.getElementById("regSubFields");
@@ -18447,7 +18971,8 @@
       const name = document.getElementById("regNameInput").value.trim();
       const elo = document.getElementById("regEloSelect").value;
       const verifiedDiscord = getVerifiedDiscord();
-      const discord = (verifiedDiscord?.username || document.getElementById("regDiscordInput").value || "").trim().replace(/^@+/, "");
+      const manualDisc = (document.getElementById("regDiscordManualInput")?.value || "").trim().replace(/^@+/, "");
+      const discord = (verifiedDiscord?.username || manualDisc || document.getElementById("regDiscordInput").value || "").trim().replace(/^@+/, "");
       const discordId = String(verifiedDiscord?.id || document.getElementById("regDiscordIdInput")?.value || "").trim();
       const isSub = !!document.getElementById("regIsSubCheck")?.checked;
       const subFor = (document.getElementById("regSubForInput")?.value || "").trim();
@@ -18910,7 +19435,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h3 class="font-display text-xl sm:text-2xl font-bold text-hexgold trufa-title-glow">NOTAS DE VERSIÓN</h3>
-              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.S52 • Semana Actual</span>
+              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.S52.30 • Semana Actual</span>
             </div>
             <p class="text-xs sm:text-sm text-amber-200/75">Año 2026 • Todas las mejoras, cambios y arreglos de la plataforma Somos Trufas.</p>
           </div>
@@ -18925,11 +19450,11 @@
           📅 <strong>Versionado semanal:</strong> todas las mejoras y arreglos realizados durante una misma semana se agrupan en una sola versión. Si una semana no hay cambios, la versión se mantiene.
         </div>
 
-        <!-- VERSIÓN ACTUAL: v2026.S52 -->
+        <!-- VERSIÓN ACTUAL: v2026.S52.30 -->
         <article class="rounded-2xl border-2 border-hexgold/50 bg-hexbg/80 p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
             <div class="flex items-center gap-2.5">
-              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.S52</span>
+              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.S52.30</span>
               <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2.5 py-0.5 text-[11px] font-extrabold text-hexgoldlight">SEMANA ACTUAL</span>
             </div>
             <span class="text-xs font-bold text-amber-200/70">Semana del 21 al 27 Dic 2026</span>
