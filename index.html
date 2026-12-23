@@ -616,7 +616,7 @@
           📜 Reglas
         </button>
         <button id="openChangelogBtn" type="button" title="Ver versión y novedades de la página" class="hidden sm:inline-flex items-center rounded-xl border border-amber-300/55 bg-amber-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
-          ✨ v2026.19
+          ✨ v2026.20
         </button>
       </div>
     </div>
@@ -695,7 +695,7 @@
         </button>
         <button id="sidebarChangelogQuickBtn" type="button" class="w-full flex items-center justify-between rounded-xl border border-amber-300/45 bg-amber-500/15 px-3.5 py-2.5 text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
           <span>✨ Notas de Versión</span>
-          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.19</span>
+          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.20</span>
         </button>
       </div>
     </div>
@@ -703,7 +703,7 @@
     <!-- Pie del Sidebar -->
     <div class="border-t border-amber-200/15 bg-hexbg/75 px-5 py-3 text-[11px] font-semibold text-amber-200/65 flex items-center justify-between">
       <span>@SOMOSTRUFAS</span>
-      <span>v2026.19</span>
+      <span>v2026.20</span>
     </div>
   </aside>
 
@@ -711,6 +711,17 @@
   <!-- PORTAL PÚBLICO (NO-ADMIN): BIENVENIDA, ESPERA Y MI EQUIPO -->
   <!-- ========================================================= -->
   <div id="trufasPublicPortal" class="hidden mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 py-4 sm:py-7 space-y-5 sm:space-y-6 animate-view-in">
+
+    <!-- BANNER GLOBAL DE PAUSA PARA JUGADORES -->
+    <div id="publicPausedBanner" class="hidden rounded-3xl border-2 border-amber-400/75 bg-gradient-to-r from-amber-950/90 via-[#2a1508] to-rose-950/85 px-5 py-4 shadow-[0_0_35px_rgba(251,191,36,0.22)]">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-400/60 bg-amber-500/20 text-2xl">⏸️</span>
+        <div class="min-w-0 flex-1">
+          <p class="font-display text-lg sm:text-xl font-bold text-amber-300 tracking-wide">TORNEO EN PAUSA TEMPORAL</p>
+          <p id="publicPausedReasonText" class="text-xs sm:text-sm font-semibold text-amber-100/90">El organizador ha pausado el torneo para gestionar un reemplazo o incidencia. Espera indicaciones en Discord.</p>
+        </div>
+      </div>
+    </div>
 
     <!-- ESTADO 1: BIENVENIDA -->
     <section id="publicWelcomeCard" class="space-y-6">
@@ -735,12 +746,26 @@
           </p>
         </div>
 
+        <!-- Banner para volver rápido a tu interfaz si ya estás dentro del torneo -->
+        <div id="publicAlreadyInBanner" class="hidden relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border-2 border-emerald-400/65 bg-emerald-950/55 px-4 py-3.5 shadow-lg">
+          <div class="space-y-0.5">
+            <p class="font-display text-base sm:text-lg font-bold text-emerald-300">🎟️ ¡Ya estás dentro del torneo!</p>
+            <p id="publicAlreadyInText" class="text-xs sm:text-sm text-emerald-100/85">Tus datos ya están confirmados. Puedes volver a tu interfaz cuando quieras sin perder tu sitio.</p>
+          </div>
+          <button id="publicReturnToTourBtn" type="button" class="btn-trufa-primary w-full sm:w-auto shrink-0 rounded-xl px-5 py-2.5 font-display text-sm sm:text-base font-bold shadow-md">
+            ↩️ Volver a mi Torneo
+          </button>
+        </div>
+
         <div class="relative flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
           <button id="publicOpenRegBtn" type="button" class="btn-trufa-primary w-full sm:w-auto rounded-2xl px-6 py-3.5 font-display text-base sm:text-lg font-bold shadow-lg text-center">
             📝 Inscribirme al Torneo
           </button>
           <button id="publicOpenSubRegBtn" type="button" class="w-full sm:w-auto rounded-2xl border border-purple-400/60 bg-purple-500/20 px-5 py-3.5 font-display text-sm sm:text-base font-bold text-purple-100 hover:bg-purple-500/35 text-center">
             🔄 Entrar como Reemplazo
+          </button>
+          <button id="publicRecoverSessionBtn" type="button" class="w-full sm:w-auto rounded-2xl border border-hexgold/55 bg-hexgold/15 px-5 py-3.5 font-display text-sm sm:text-base font-bold text-hexgoldlight hover:bg-hexgold/30 text-center">
+            🔎 Ya estoy inscrito (Volver)
           </button>
           <button id="publicOpenRulesBtn" type="button" class="w-full sm:w-auto rounded-2xl border border-emerald-400/55 bg-emerald-500/15 px-5 py-3.5 font-display text-sm sm:text-base font-bold text-emerald-100 hover:bg-emerald-500/30 text-center">
             📜 Ver Reglas Completas
@@ -800,12 +825,21 @@
 
       <div id="publicWaitingDetails" class="mx-auto max-w-xl rounded-2xl border border-hexgold/25 bg-hexbg/85 p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm"></div>
 
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+      <div id="publicWaitingLockedHint" class="hidden mx-auto max-w-xl rounded-xl border border-emerald-400/35 bg-emerald-950/35 px-4 py-2 text-center text-xs font-bold text-emerald-200">
+        🔒 Tus datos ya fueron aceptados por el organizador y no se pueden modificar.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
         <button id="publicWaitingRulesBtn" type="button" class="rounded-xl border border-emerald-400/55 bg-emerald-500/15 px-4 py-2.5 text-xs sm:text-sm font-bold text-emerald-100 hover:bg-emerald-500/30">
-          📜 Leer Reglas mientras esperas
+          📜 Leer Reglas
+        </button>
+        <button id="publicWaitingHomeBtn" type="button" class="rounded-xl border border-hexgold/45 bg-hexgold/15 px-4 py-2.5 text-xs sm:text-sm font-bold text-hexgoldlight hover:bg-hexgold/25">
+          🏠 Ver Inicio
         </button>
         <button id="publicResetSessionBtn" type="button" class="rounded-xl border border-amber-200/25 bg-hexcard px-4 py-2.5 text-xs sm:text-sm font-bold text-amber-100 hover:border-hexgold">
-          ✏️ Cambiar / Corregir mis datos
+          ✏️ Corregir mis datos
+        </button>
+        <button id="publicWaitingAbandonBtn" type="button" class="hidden rounded-xl border border-rose-500/55 bg-rose-950/60 px-4 py-2.5 text-xs sm:text-sm font-bold text-rose-200 hover:bg-rose-900/75">
+          🚪 Abandonar Torneo
         </button>
       </div>
     </section>
@@ -835,7 +869,10 @@
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-hexgold">🎟️ TU FICHA EN EL TORNEO</span>
               <h3 id="publicMyNameTitle" class="font-display text-2xl font-bold text-white mt-0.5">Jugador</h3>
             </div>
-            <button id="publicLeaveDashboardBtn" type="button" class="rounded-xl border border-amber-200/20 bg-hexcard px-3 py-1.5 text-xs font-bold text-amber-100/85 hover:border-hexgold">Cambiar</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="publicGoHomeSafeBtn" type="button" title="Ir al inicio sin salirte del torneo" class="rounded-xl border border-hexgold/40 bg-hexcard px-2.5 py-1.5 text-xs font-bold text-hexgoldlight hover:border-hexgold">🏠 Inicio</button>
+              <button id="publicAbandonTourBtn" type="button" title="Abandonar el torneo y avisar al organizador" class="rounded-xl border border-rose-500/55 bg-rose-950/65 px-2.5 py-1.5 text-xs font-bold text-rose-200 hover:bg-rose-900/80">🚪 Salir</button>
+            </div>
           </div>
           <div id="publicMyBadges" class="flex flex-wrap gap-2"></div>
           <div id="publicMyStatsBox" class="rounded-2xl border border-amber-200/15 bg-hexbg/80 p-3.5 text-xs sm:text-sm text-amber-100/85 space-y-1.5"></div>
@@ -907,6 +944,24 @@
   </div>
 
 <main class="mx-auto max-w-[1860px] px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- BANNER ADMIN: ALERTA DE ABANDONO Y PAUSA DEL TORNEO -->
+    <div id="adminWithdrawalAlertBanner" class="hidden rounded-3xl border-2 border-rose-500/80 bg-gradient-to-r from-rose-950/90 via-[#2a120a] to-amber-950/85 p-5 shadow-[0_0_45px_rgba(244,63,94,0.28)] space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-rose-400/60 bg-rose-500/20 text-2xl animate-pulse">🚨</span>
+          <div>
+            <p id="adminPauseBannerTitle" class="font-display text-lg sm:text-xl font-bold text-rose-200 tracking-wide">TORNEO EN PAUSA — ALERTA DE MODERACIÓN</p>
+            <p id="adminPauseBannerSub" class="text-xs sm:text-sm text-amber-100/85">Un participante abandonó el torneo. Reemplázalo, descalifica al equipo o reanuda cuando esté resuelto.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="adminOpenSubFromPauseBtn" type="button" class="rounded-xl border border-purple-400/60 bg-purple-500/20 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-purple-100 hover:bg-purple-500/35">🔄 Abrir Reemplazos</button>
+          <button id="adminResumeTourBtn" type="button" class="btn-trufa-primary rounded-xl px-4 py-2 font-display text-xs sm:text-sm font-bold">▶️ Reanudar Torneo</button>
+        </div>
+      </div>
+      <div id="adminWithdrawalsList" class="space-y-2"></div>
+    </div>
 
     <!-- BANNER PARTIDA ACTIVA (SIEMPRE VISIBLE Y LEGIBLE EN STREAM) -->
     <div id="activeMatchTopBanner" class="hidden flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-hexgold/45 bg-gradient-to-r from-sky-950/75 via-hexpanel/95 to-rose-950/75 px-5 py-3.5 shadow-xl">
@@ -1358,6 +1413,7 @@
             <button id="tourUndoBtn" disabled title="No hay acciones para deshacer (Ctrl+Z)" class="rounded-xl border border-amber-300/55 bg-amber-500/20 px-4 py-2.5 text-sm font-bold text-amber-100 transition hover:bg-amber-500/35 disabled:opacity-35 disabled:cursor-not-allowed">↩️ Deshacer</button>
             <button id="tourRedoBtn" disabled title="No hay acciones para rehacer (Ctrl+Y)" class="rounded-xl border border-amber-300/55 bg-amber-500/20 px-4 py-2.5 text-sm font-bold text-amber-100 transition hover:bg-amber-500/35 disabled:opacity-35 disabled:cursor-not-allowed">↪️ Rehacer</button>
             <button id="tourCopyDiscordBtn" class="rounded-xl border border-indigo-400/60 bg-indigo-500/20 px-4 py-2.5 text-sm font-bold text-indigo-100 hover:bg-indigo-500/35">📋 Copiar Plantilla Discord</button>
+            <button id="tourPauseToggleBtn" type="button" class="rounded-xl border border-amber-400/60 bg-amber-500/20 px-4 py-2.5 text-sm font-bold text-amber-100 hover:bg-amber-500/35">⏸️ Pausar</button>
             <button id="tourResetBtn" class="rounded-xl border border-rose-500/60 bg-rose-950/70 px-4 py-2.5 text-sm font-bold text-rose-100 hover:bg-rose-900/80">🗑️ Nuevo Torneo</button>
             <button id="tourBackToWheelsBtn" class="btn-trufa-primary rounded-xl px-4 py-2.5 text-sm font-bold">🎡 IR A RULETAS</button>
           </div>
@@ -8701,6 +8757,8 @@
           registeredPlayers: [],
           discordUsers: {},
           discordAvatars: {},
+          paused: false,
+          pauseReason: "",
           resetAt: 0,
           balanceByElo: true,
           departedPlayers: [],
@@ -8811,6 +8869,8 @@
             registeredPlayers: Array.isArray(parsed.tournament.registeredPlayers) ? parsed.tournament.registeredPlayers : [],
             discordUsers: (parsed.tournament.discordUsers && typeof parsed.tournament.discordUsers === "object") ? parsed.tournament.discordUsers : {},
             discordAvatars: (parsed.tournament.discordAvatars && typeof parsed.tournament.discordAvatars === "object") ? parsed.tournament.discordAvatars : {},
+            paused: Boolean(parsed.tournament.paused),
+            pauseReason: String(parsed.tournament.pauseReason || ""),
             resetAt: Number(parsed.tournament.resetAt) || 0,
             balanceByElo: typeof parsed.tournament.balanceByElo === "boolean" ? parsed.tournament.balanceByElo : true,
             departedPlayers: Array.isArray(parsed.tournament.departedPlayers) ? parsed.tournament.departedPlayers : [],
@@ -15973,6 +16033,9 @@
     let isAdminUser = false;
     let isApplyingRemote = false;
     let latestRegistrations = [];
+    let latestWithdrawals = [];
+    let processedWithdrawalIds = new Set();
+    let publicBrowsingHome = false;
     let registrationOpenRemote = true;
     let subRegistrationOpenRemote = true;
     let remoteResetAt = 0;
@@ -16038,6 +16101,7 @@
       submitRegistration: (entry) => canPublicSubmit(Boolean(entry?.isSub))
         ? push(ref(db, "registrations"), sanitizeFirebaseKeys(entry))
         : Promise.reject(new Error("REGISTRATIONS_CLOSED")),
+      submitWithdrawal: (entry) => push(ref(db, "registrations"), sanitizeFirebaseKeys({ ...entry, type: "withdrawal" })),
       removeRegistration: (id) => remove(ref(db, `registrations/${id}`)),
       clearAllRegistrations: () => isAdminUser
         ? Promise.allSettled(latestRegistrations.map(r => remove(ref(db, `registrations/${r.id}`))))
@@ -16365,6 +16429,124 @@
       return false;
     }
 
+    
+    function setTournamentPaused(isPaused, reason = "") {
+      if (!isAdminUser) return;
+      const st = window.TrufasApp?.getState?.();
+      if (!st || !st.tournament) return;
+      st.tournament.paused = Boolean(isPaused);
+      st.tournament.pauseReason = isPaused ? String(reason || "Pausa activada por el organizador.") : "";
+      window.TrufasApp.saveState();
+      renderAdminPauseBanner();
+    }
+
+    function renderAdminPauseBanner() {
+      const banner = document.getElementById("adminWithdrawalAlertBanner");
+      const titleEl = document.getElementById("adminPauseBannerTitle");
+      const subEl = document.getElementById("adminPauseBannerSub");
+      const listEl = document.getElementById("adminWithdrawalsList");
+      const pauseToggleBtn = document.getElementById("tourPauseToggleBtn");
+      const st = window.TrufasApp?.getState?.();
+      const t = st?.tournament || {};
+      const isPaused = Boolean(t.paused);
+
+      if (pauseToggleBtn) {
+        pauseToggleBtn.textContent = isPaused ? "▶️ Reanudar" : "⏸️ Pausar";
+        pauseToggleBtn.className = isPaused
+          ? "rounded-xl border-2 border-emerald-400 bg-emerald-500/25 px-4 py-2.5 text-sm font-extrabold text-emerald-100 hover:bg-emerald-500/40"
+          : "rounded-xl border border-amber-400/60 bg-amber-500/20 px-4 py-2.5 text-sm font-bold text-amber-100 hover:bg-amber-500/35";
+      }
+
+      if (!banner || !listEl) return;
+      if (!isAdminUser || (!isPaused && latestWithdrawals.length === 0)) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+
+      if (latestWithdrawals.length > 0) {
+        if (titleEl) titleEl.textContent = `🚨 TORNEO EN PAUSA — ${latestWithdrawals.length} ABANDONO${latestWithdrawals.length > 1 ? "S" : ""} REPORTADO${latestWithdrawals.length > 1 ? "S" : ""}`;
+        if (subEl) subEl.textContent = "Un integrante se salió del torneo. Elige una acción: buscar reemplazo, descalificar al equipo o reanudar.";
+      } else {
+        if (titleEl) titleEl.textContent = "⏸️ TORNEO EN PAUSA MANUAL";
+        if (subEl) subEl.textContent = t.pauseReason || "Todos los participantes ven el aviso de pausa en tiempo real.";
+      }
+
+      listEl.innerHTML = latestWithdrawals.map(w => {
+        const tm = (t.teams || []).find(x => x.id === w.teamId) || (t.teams || []).find(x => (x.players || []).some(p => String(p?.name || "").trim().toLowerCase() === String(w.name || "").trim().toLowerCase()));
+        const pl = tm ? (tm.players || []).find(p => String(p?.name || "").trim().toLowerCase() === String(w.name || "").trim().toLowerCase()) : null;
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-400/50 bg-hexbg/85 px-4 py-3">
+            <div class="min-w-0 space-y-0.5">
+              <p class="text-sm font-extrabold text-white">🚪 <span class="text-rose-300">${esc(w.name)}</span> salió de <span class="text-hexgold">${esc(tm?.name || w.teamName || "Torneo")}</span>${w.discord ? ` <span class="text-xs text-indigo-200">(@${esc(w.discord)})</span>` : ""}</p>
+              ${w.reason ? `<p class="text-xs text-amber-200/80">Motivo: "${esc(w.reason)}"</p>` : `<p class="text-xs text-amber-200/60">Sin motivo especificado.</p>`}
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              ${(tm && pl) ? `<button data-w-replace="${w.id}" data-w-tid="${tm.id}" data-w-pid="${pl.id}" type="button" class="rounded-xl border border-purple-400/65 bg-purple-500/25 px-3 py-1.5 text-xs font-extrabold text-purple-100 hover:bg-purple-500/40">🔄 Reemplazar</button>` : ""}
+              ${tm ? `<button data-w-dq="${w.id}" data-w-tid="${tm.id}" type="button" class="rounded-xl border border-rose-500/70 bg-rose-600/30 px-3 py-1.5 text-xs font-extrabold text-rose-100 hover:bg-rose-600/50">🚫 Descalificar Equipo</button>` : ""}
+              <button data-w-dismiss="${w.id}" type="button" class="rounded-xl border border-amber-200/30 bg-hexcard px-3 py-1.5 text-xs font-bold text-amber-100 hover:border-hexgold">✓ Descartar</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-w-replace]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const wid = btn.dataset.wReplace;
+          const tid = btn.dataset.wTid;
+          const pid = btn.dataset.wPid;
+          if (typeof window.TrufasApp?.openReplacePlayerModal === "function") {
+            window.TrufasApp.openReplacePlayerModal(tid, pid);
+          }
+          await cloud.removeRegistration(wid).catch(() => {});
+        });
+      });
+
+      listEl.querySelectorAll("[data-w-dq]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const wid = btn.dataset.wDq;
+          const tid = btn.dataset.wTid;
+          const stNow = window.TrufasApp?.getState?.();
+          const tm = (stNow?.tournament?.teams || []).find(x => x.id === tid);
+          if (!tm) return;
+          if (!confirm(`¿Seguro que deseas DESCALIFICAR a "${tm.name}" del torneo?`)) return;
+          tm.status = "eliminated";
+          if (!Array.isArray(stNow.tournament.history)) stNow.tournament.history = [];
+          stNow.tournament.history.unshift(`🚫 ${tm.name} fue descalificado por abandono de un integrante.`);
+          window.TrufasApp.saveState();
+          window.TrufasApp.renderAll();
+          await cloud.removeRegistration(wid).catch(() => {});
+          if (typeof window.showToast === "function") window.showToast(`🚫 ${tm.name} descalificado.`);
+        });
+      });
+
+      listEl.querySelectorAll("[data-w-dismiss]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          await cloud.removeRegistration(btn.dataset.wDismiss).catch(() => {});
+        });
+      });
+    }
+
+    document.getElementById("tourPauseToggleBtn")?.addEventListener("click", () => {
+      const st = window.TrufasApp?.getState?.();
+      const currentlyPaused = Boolean(st?.tournament?.paused);
+      setTournamentPaused(!currentlyPaused, currentlyPaused ? "" : "El organizador ha pausado el torneo temporalmente.");
+      if (typeof window.showToast === "function") {
+        window.showToast(currentlyPaused ? "▶️ Torneo reanudado." : "⏸️ Torneo pausado para todos los participantes.");
+      }
+    });
+
+    document.getElementById("adminResumeTourBtn")?.addEventListener("click", async () => {
+      await Promise.allSettled(latestWithdrawals.map(w => cloud.removeRegistration(w.id)));
+      setTournamentPaused(false, "");
+      if (typeof window.showToast === "function") window.showToast("▶️ Torneo reanudado.");
+    });
+
+    document.getElementById("adminOpenSubFromPauseBtn")?.addEventListener("click", () => {
+      if (!subRegistrationOpenRemote && toggleSubOpenBtn) toggleSubOpenBtn.click();
+      else if (typeof window.showToast === "function") window.showToast("🔄 Los reemplazos ya están abiertos.");
+    });
+
     function renderRegistrationsInbox() {
       const listEl = document.getElementById("cloudRegistrationsList");
       const badgeEl = document.getElementById("cloudRegCountBadge");
@@ -16490,28 +16672,66 @@
         }
       }
 
-      const welcomeCard = document.getElementById("publicWelcomeCard");
-      const waitingCard = document.getElementById("publicWaitingCard");
-      const dashCard = document.getElementById("publicPlayerDashboard");
-
-      if (!mine || !mine.name) {
-        welcomeCard?.classList.remove("hidden");
-        waitingCard?.classList.add("hidden");
-        dashCard?.classList.add("hidden");
-        return;
-      }
-
       const st = window.TrufasApp?.getState?.();
       const t = st?.tournament || {};
       const teams = Array.isArray(t.teams) ? t.teams : [];
       const regPlayers = Array.isArray(t.registeredPlayers) ? t.registeredPlayers : [];
-      const myNameLow = String(mine.name).trim().toLowerCase();
 
+      // Banner de Pausa en tiempo real para todos los jugadores
+      const pubPauseBanner = document.getElementById("publicPausedBanner");
+      const pubPauseText = document.getElementById("publicPausedReasonText");
+      if (pubPauseBanner) {
+        if (t.paused) {
+          pubPauseBanner.classList.remove("hidden");
+          if (pubPauseText) pubPauseText.textContent = t.pauseReason || "El organizador ha pausado el torneo temporalmente para gestionar un reemplazo o incidencia.";
+        } else {
+          pubPauseBanner.classList.add("hidden");
+        }
+      }
+
+      const welcomeCard = document.getElementById("publicWelcomeCard");
+      const waitingCard = document.getElementById("publicWaitingCard");
+      const dashCard = document.getElementById("publicPlayerDashboard");
+      const alreadyInBanner = document.getElementById("publicAlreadyInBanner");
+      const alreadyInText = document.getElementById("publicAlreadyInText");
+      const recoverBtn = document.getElementById("publicRecoverSessionBtn");
+
+      const myNameLow = mine && mine.name ? String(mine.name).trim().toLowerCase() : "";
       let myTeam = null;
       let myPlayerObj = null;
-      for (const tm of teams) {
-        const found = (tm.players || []).find(p => String(p?.name || p || "").trim().toLowerCase() === myNameLow);
-        if (found) { myTeam = tm; myPlayerObj = found; break; }
+      if (myNameLow) {
+        for (const tm of teams) {
+          const found = (tm.players || []).find(p => String(p?.name || p || "").trim().toLowerCase() === myNameLow);
+          if (found) { myTeam = tm; myPlayerObj = found; break; }
+        }
+      }
+      const inPool = Boolean(myNameLow && regPlayers.some(rp => String(rp?.name || "").trim().toLowerCase() === myNameLow));
+
+      // Si no hay sesión local, o si el jugador está navegando el inicio temporalmente
+      if (!mine || !mine.name || publicBrowsingHome) {
+        welcomeCard?.classList.remove("hidden");
+        waitingCard?.classList.add("hidden");
+        dashCard?.classList.add("hidden");
+        if (alreadyInBanner) {
+          if (mine && mine.name) {
+            alreadyInBanner.classList.remove("hidden");
+            if (alreadyInText) {
+              alreadyInText.textContent = myTeam
+                ? `Estás en el equipo "${myTeam.name}" como ${mine.name}. Pulsa para volver a tu interfaz.`
+                : (inPool
+                    ? `Ya estás aceptado en el torneo como ${mine.name}. Pulsa para volver a la sala de espera.`
+                    : `Tu solicitud como ${mine.name} está en espera. Pulsa para volver a ver el estado.`);
+            }
+          } else {
+            alreadyInBanner.classList.add("hidden");
+          }
+        }
+        if (openRegBtn && mine && mine.name) openRegBtn.classList.add("hidden");
+        if (recoverBtn) {
+          const hasAnyActivePlayers = teams.length > 0 || regPlayers.length > 0;
+          recoverBtn.classList.toggle("hidden", Boolean(mine && mine.name) || !hasAnyActivePlayers);
+        }
+        return;
       }
 
       if (!myTeam) {
@@ -16519,7 +16739,13 @@
         waitingCard?.classList.remove("hidden");
         dashCard?.classList.add("hidden");
 
-        const inPool = regPlayers.some(rp => String(rp?.name || "").trim().toLowerCase() === myNameLow);
+        // Bloquear edición de datos si ya fue aceptado en el torneo
+        const resetBtn = document.getElementById("publicResetSessionBtn");
+        const lockedHint = document.getElementById("publicWaitingLockedHint");
+        const waitAbandonBtn = document.getElementById("publicWaitingAbandonBtn");
+        if (resetBtn) resetBtn.classList.toggle("hidden", inPool);
+        if (lockedHint) lockedHint.classList.toggle("hidden", !inPool);
+        if (waitAbandonBtn) waitAbandonBtn.classList.toggle("hidden", !inPool);
         const wBadge = document.getElementById("publicWaitingBadge");
         const wTitle = document.getElementById("publicWaitingTitle");
         const wSub = document.getElementById("publicWaitingSubtext");
@@ -17047,12 +17273,15 @@
         if (el) el.classList.toggle("hidden", !isAdminUser);
       });
 
-      const canRegAny = isAdminUser || registrationOpenRemote || subRegistrationOpenRemote;
+      let myActiveReg = null;
+      try { myActiveReg = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
+      const hasMySession = Boolean(!isAdminUser && myActiveReg && myActiveReg.name);
+      const canRegAny = isAdminUser || hasMySession || registrationOpenRemote || subRegistrationOpenRemote;
       regBtn.classList.toggle("hidden", !canRegAny);
       regBtn.disabled = !canRegAny;
-      regBtn.textContent = (!registrationOpenRemote && subRegistrationOpenRemote && !isAdminUser)
-        ? "🔄 Reemplazo"
-        : "📝 Inscribirme";
+      regBtn.textContent = hasMySession
+        ? "🎟️ Mi Torneo"
+        : ((!registrationOpenRemote && subRegistrationOpenRemote && !isAdminUser) ? "🔄 Reemplazo" : "📝 Inscribirme");
 
       if (!canRegAny && regModal) {
         regModal.classList.add("hidden");
@@ -17072,6 +17301,8 @@
           el.closest("#trufasPublicPortal") ||
           el.closest("#rulesModal") ||
           el.closest("#publicEndResultModal") ||
+          el.closest("#publicAbandonModal") ||
+          el.closest("#publicRecoverModal") ||
           el.closest("#changelogModal")
         ) {
           el.disabled = false;
@@ -17087,6 +17318,7 @@
         el.style.opacity = isAdminUser ? "" : "0.65";
       });
 
+      renderAdminPauseBanner();
       renderPublicPortal();
     }
 
@@ -17178,7 +17410,19 @@
       }
     });
 
-    regBtn.addEventListener("click", () => openRegModal(false));
+    regBtn.addEventListener("click", () => {
+      if (!isAdminUser) {
+        let mineNow = null;
+        try { mineNow = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
+        if (mineNow && mineNow.name) {
+          publicBrowsingHome = false;
+          renderPublicPortal();
+          if (typeof window.showToast === "function") window.showToast("🎟️ De vuelta en tu interfaz del torneo.");
+          return;
+        }
+      }
+      openRegModal(false);
+    });
     document.getElementById("publicOpenRegBtn")?.addEventListener("click", () => openRegModal(false));
     document.getElementById("publicOpenSubRegBtn")?.addEventListener("click", () => openRegModal(true));
 
@@ -17306,11 +17550,170 @@
     document.getElementById("publicFinishedExitBtn")?.addEventListener("click", leaveTournamentClean);
 
     const resetMine = () => {
+      publicBrowsingHome = false;
       try { localStorage.removeItem("trufas_my_registration_v1"); } catch {}
-      renderPublicPortal();
+      applyRoleUI();
     };
     document.getElementById("publicResetSessionBtn")?.addEventListener("click", resetMine);
-    document.getElementById("publicLeaveDashboardBtn")?.addEventListener("click", resetMine);
+
+    const goHomeSafe = () => {
+      publicBrowsingHome = true;
+      renderPublicPortal();
+    };
+    const returnToMyTournament = () => {
+      publicBrowsingHome = false;
+      renderPublicPortal();
+    };
+    document.getElementById("publicGoHomeSafeBtn")?.addEventListener("click", goHomeSafe);
+    document.getElementById("publicWaitingHomeBtn")?.addEventListener("click", goHomeSafe);
+    document.getElementById("publicReturnToTourBtn")?.addEventListener("click", returnToMyTournament);
+    document.getElementById("homeLogoBtn")?.addEventListener("click", () => {
+      if (!isAdminUser) {
+        let mineNow = null;
+        try { mineNow = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
+        if (mineNow && mineNow.name) {
+          publicBrowsingHome = !publicBrowsingHome;
+          renderPublicPortal();
+        }
+      }
+    });
+
+    // Modal de Abandono (avisa al organizador + pausa el torneo)
+    const abandonModal = document.getElementById("publicAbandonModal");
+    const abandonReasonIn = document.getElementById("publicAbandonReasonInput");
+    const openAbandonModal = () => {
+      if (abandonReasonIn) abandonReasonIn.value = "";
+      abandonModal?.classList.remove("hidden");
+      abandonModal?.classList.add("flex");
+    };
+    const closeAbandonModal = () => {
+      abandonModal?.classList.add("hidden");
+      abandonModal?.classList.remove("flex");
+    };
+    document.getElementById("publicAbandonTourBtn")?.addEventListener("click", openAbandonModal);
+    document.getElementById("publicWaitingAbandonBtn")?.addEventListener("click", openAbandonModal);
+    document.getElementById("closePublicAbandonBtn")?.addEventListener("click", closeAbandonModal);
+    document.getElementById("cancelPublicAbandonBtn")?.addEventListener("click", closeAbandonModal);
+
+    document.getElementById("confirmPublicAbandonBtn")?.addEventListener("click", async () => {
+      let mine = null;
+      try { mine = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
+      if (!mine || !mine.name) { closeAbandonModal(); return; }
+      const st = window.TrufasApp?.getState?.();
+      const teams = Array.isArray(st?.tournament?.teams) ? st.tournament.teams : [];
+      const myLow = String(mine.name).trim().toLowerCase();
+      const myTeam = teams.find(tm => (tm.players || []).some(p => String(p?.name || p || "").trim().toLowerCase() === myLow));
+      const reason = (abandonReasonIn?.value || "").trim();
+
+      const btn = document.getElementById("confirmPublicAbandonBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "Enviando alerta..."; }
+      try {
+        await cloud.submitWithdrawal({
+          name: mine.name,
+          discord: mine.discord || "",
+          teamId: myTeam?.id || "",
+          teamName: myTeam?.name || "Lista de inscritos",
+          reason,
+          createdAt: Date.now()
+        });
+      } catch (e) {
+        console.warn("No se pudo enviar alerta de abandono:", e);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "🚪 Confirmar Abandono"; }
+      }
+      closeAbandonModal();
+      publicBrowsingHome = false;
+      try { localStorage.removeItem("trufas_my_registration_v1"); } catch {}
+      applyRoleUI();
+      if (typeof window.showToast === "function") {
+        window.showToast("🚪 Has abandonado el torneo. Se ha notificado al organizador.");
+      }
+    });
+
+    // Modal Recuperar Ficha (para volver al torneo si ya estás inscrito)
+    const recoverModal = document.getElementById("publicRecoverModal");
+    const recoverInput = document.getElementById("publicRecoverNameInput");
+    const recoverErr = document.getElementById("publicRecoverError");
+    const openRecoverModal = () => {
+      if (recoverErr) { recoverErr.classList.add("hidden"); recoverErr.textContent = ""; }
+      const vd = getVerifiedDiscord();
+      if (recoverInput) recoverInput.value = vd?.username || "";
+      recoverModal?.classList.remove("hidden");
+      recoverModal?.classList.add("flex");
+      setTimeout(() => recoverInput?.focus(), 60);
+    };
+    const closeRecoverModal = () => {
+      recoverModal?.classList.add("hidden");
+      recoverModal?.classList.remove("flex");
+    };
+    document.getElementById("publicRecoverSessionBtn")?.addEventListener("click", openRecoverModal);
+    document.getElementById("closePublicRecoverBtn")?.addEventListener("click", closeRecoverModal);
+    document.getElementById("cancelPublicRecoverBtn")?.addEventListener("click", closeRecoverModal);
+
+    document.getElementById("confirmPublicRecoverBtn")?.addEventListener("click", () => {
+      const q = String(recoverInput?.value || "").trim().replace(/^@+/, "").toLowerCase();
+      if (!q) {
+        if (recoverErr) { recoverErr.textContent = "Escribe tu apodo de LoL o tu usuario de Discord."; recoverErr.classList.remove("hidden"); }
+        return;
+      }
+      const st = window.TrufasApp?.getState?.();
+      const t = st?.tournament || {};
+      const teams = Array.isArray(t.teams) ? t.teams : [];
+      const regPlayers = Array.isArray(t.registeredPlayers) ? t.registeredPlayers : [];
+      const discMap = (t.discordUsers && typeof t.discordUsers === "object") ? t.discordUsers : {};
+
+      let matchedName = "";
+      let matchedElo = "unranked";
+      let matchedDiscord = "";
+
+      const matchByDiscordKey = Object.keys(discMap).find(k => String(discMap[k] || "").trim().replace(/^@+/, "").toLowerCase() === q);
+
+      for (const tm of teams) {
+        const p = (tm.players || []).find(pl => {
+          const pn = String(pl?.name || pl || "").trim().toLowerCase();
+          return pn === q || (matchByDiscordKey && pn === matchByDiscordKey);
+        });
+        if (p) {
+          matchedName = typeof p === "string" ? p : p.name;
+          matchedElo = p?.elo || "unranked";
+          matchedDiscord = discMap[matchedName.trim().toLowerCase()] || "";
+          break;
+        }
+      }
+      if (!matchedName) {
+        const rp = regPlayers.find(r => {
+          const rn = String(r?.name || "").trim().toLowerCase();
+          return rn === q || (matchByDiscordKey && rn === matchByDiscordKey);
+        });
+        if (rp) {
+          matchedName = rp.name;
+          matchedElo = rp.elo || "unranked";
+          matchedDiscord = discMap[matchedName.trim().toLowerCase()] || "";
+        }
+      }
+
+      if (!matchedName) {
+        if (recoverErr) {
+          recoverErr.textContent = "No encontramos ese apodo ni ese Discord en el torneo actual. Revisa cómo te inscribiste.";
+          recoverErr.classList.remove("hidden");
+        }
+        return;
+      }
+
+      const restored = {
+        name: matchedName,
+        elo: matchedElo,
+        discord: matchedDiscord,
+        avatarUrl: getAvatarForPlayer(matchedName) || "",
+        createdAt: Date.now(),
+        tournamentResetAt: Number(t.resetAt || remoteResetAt || 0)
+      };
+      try { localStorage.setItem("trufas_my_registration_v1", JSON.stringify(restored)); } catch {}
+      publicBrowsingHome = false;
+      closeRecoverModal();
+      applyRoleUI();
+      if (typeof window.showToast === "function") window.showToast(`🎟️ ¡Bienvenido de vuelta, ${matchedName}!`);
+    });
 
     document.getElementById("closeRegModalBtn").addEventListener("click", () => { regModal.classList.add("hidden"); regModal.classList.remove("flex"); });
     document.getElementById("cancelRegModalBtn").addEventListener("click", () => { regModal.classList.add("hidden"); regModal.classList.remove("flex"); });
@@ -17490,8 +17893,24 @@
       if (isAdminUser) {
         unsubRegs = onValue(ref(db, "registrations"), snap => {
           const raw = snap.val() || {};
-          latestRegistrations = Object.entries(raw).map(([id, v]) => ({ id, ...v }));
+          const allEntries = Object.entries(raw).map(([id, v]) => ({ id, ...v }));
+          latestRegistrations = allEntries.filter(r => r.type !== "withdrawal");
+          latestWithdrawals = allEntries.filter(r => r.type === "withdrawal");
+
+          const freshWithdrawals = latestWithdrawals.filter(w => !processedWithdrawalIds.has(w.id));
+          if (freshWithdrawals.length > 0) {
+            freshWithdrawals.forEach(w => processedWithdrawalIds.add(w.id));
+            const lastW = freshWithdrawals[freshWithdrawals.length - 1];
+            const st = window.TrufasApp?.getState?.();
+            if (st && st.tournament && !st.tournament.paused) {
+              setTournamentPaused(true, `${lastW.name} abandonó el torneo (${lastW.teamName || "En espera"}). Buscando reemplazo o solución...`);
+            }
+            if (typeof window.showToast === "function") {
+              window.showToast(`🚨 ¡ALERTA! ${lastW.name} abandonó el torneo. Torneo en PAUSA automática.`);
+            }
+          }
           renderRegistrationsInbox();
+          renderAdminPauseBanner();
         });
       } else {
         latestRegistrations = [];
@@ -17504,6 +17923,55 @@
 
 
   <!-- ========================================================= -->
+  
+  <!-- MODAL CONFIRMACIÓN DE ABANDONO DE TORNEO (JUGADOR) -->
+  <div id="publicAbandonModal" class="modal-backdrop-in fixed inset-0 z-[98] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
+    <div class="modal-pop-in relative w-full max-w-md rounded-3xl border-2 border-rose-500/75 bg-gradient-to-b from-[#2c1212] via-hexpanel to-[#120a05] p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="rounded-full border border-rose-400/50 bg-rose-500/20 px-3 py-0.5 text-[11px] font-extrabold uppercase text-rose-200">⚠️ ALERTA AL ORGANIZADOR</span>
+          <h3 class="mt-2 font-display text-2xl font-bold text-rose-200">¿Abandonar el torneo?</h3>
+        </div>
+        <button id="closePublicAbandonBtn" type="button" class="rounded-xl border border-amber-200/25 bg-hexcard px-3 py-1.5 text-sm font-bold text-amber-100">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-amber-100/85 leading-relaxed">
+        Si abandonas ahora, se enviará una <strong>alerta inmediata al organizador</strong> y el torneo se pondrá <strong>en pausa</strong> para buscar reemplazo o descalificar a tu equipo. Si solo quieres ir al inicio sin salirte, usa el botón <strong>🏠 Inicio</strong>.
+      </p>
+      <div>
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-amber-200/80 mb-1.5">Motivo (opcional)</label>
+        <input id="publicAbandonReasonInput" type="text" class="w-full rounded-xl border border-rose-400/40 bg-hexbg px-3.5 py-2.5 text-sm text-white outline-none focus:border-rose-400" placeholder="Ej: Se me fue el internet, me tengo que ir..." />
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <button id="cancelPublicAbandonBtn" type="button" class="flex-1 rounded-xl border border-emerald-400/55 bg-emerald-500/20 py-2.5 text-sm font-extrabold text-emerald-100 hover:bg-emerald-500/35">Cancelar (Seguir jugando)</button>
+        <button id="confirmPublicAbandonBtn" type="button" class="flex-1 rounded-xl border border-rose-500 bg-rose-600/80 py-2.5 text-sm font-extrabold text-white hover:bg-rose-600">🚪 Confirmar Abandono</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RECUPERAR FICHA (SI YA ESTÁS INSCRITO EN EL TORNEO) -->
+  <div id="publicRecoverModal" class="modal-backdrop-in fixed inset-0 z-[98] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
+    <div class="modal-pop-in relative w-full max-w-md rounded-3xl border-2 border-hexgold/70 bg-gradient-to-b from-[#2b180b] via-hexpanel to-[#120a05] p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="rounded-full border border-hexgold/50 bg-hexgold/15 px-3 py-0.5 text-[11px] font-extrabold uppercase text-hexgoldlight">🎟️ VOLVER A MI FICHA</span>
+          <h3 class="mt-2 font-display text-2xl font-bold text-hexgold">Entrar a mi torneo</h3>
+        </div>
+        <button id="closePublicRecoverBtn" type="button" class="rounded-xl border border-amber-200/25 bg-hexcard px-3 py-1.5 text-sm font-bold text-amber-100">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-amber-100/85 leading-relaxed">
+        Escribe tu apodo exacto de <strong>League of Legends</strong> (o usuario de Discord) con el que estás inscrito para volver directamente a tu equipo.
+      </p>
+      <div>
+        <input id="publicRecoverNameInput" type="text" class="w-full rounded-xl border border-hexgold/45 bg-hexbg px-4 py-2.5 text-sm font-bold text-white outline-none focus:border-hexgold" placeholder="Tu apodo de LoL o @Discord..." />
+        <p id="publicRecoverError" class="mt-1.5 hidden text-xs font-bold text-rose-300"></p>
+      </div>
+      <div class="flex gap-2.5 pt-1">
+        <button id="cancelPublicRecoverBtn" type="button" class="rounded-xl border border-amber-200/25 bg-hexcard px-4 py-2.5 text-sm font-bold text-amber-100">Cancelar</button>
+        <button id="confirmPublicRecoverBtn" type="button" class="btn-trufa-primary flex-1 rounded-xl py-2.5 text-sm font-extrabold">🔎 Buscar y Entrar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL FINAL PARA JUGADORES (VICTORIA O DERROTA MOTIVADORA)-->
   <!-- ========================================================= -->
   <div id="publicEndResultModal" class="modal-backdrop-in fixed inset-0 z-[96] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md overflow-y-auto">
@@ -17559,7 +18027,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h3 class="font-display text-xl sm:text-2xl font-bold text-hexgold trufa-title-glow">NOTAS DE VERSIÓN</h3>
-              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.19 • Actual</span>
+              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.20 • Actual</span>
             </div>
             <p class="text-xs sm:text-sm text-amber-200/75">Año 2026 • Todas las mejoras, cambios y arreglos de la plataforma Somos Trufas.</p>
           </div>
@@ -17570,12 +18038,36 @@
       <!-- Cuerpo con historial de versiones -->
       <div class="flex-1 overflow-y-auto p-6 space-y-5">
 
-        <!-- VERSIÓN ACTUAL: v2026.19 -->
+        <!-- VERSIÓN ACTUAL: v2026.20 -->
         <article class="rounded-2xl border-2 border-hexgold/50 bg-hexbg/80 p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
             <div class="flex items-center gap-2.5">
-              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.19</span>
+              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.20</span>
               <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2.5 py-0.5 text-[11px] font-extrabold text-hexgoldlight">NUEVA</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🚨 Pausa</span>
+              <span><strong>Alerta de abandono y pausa automática del torneo:</strong> si un integrante abandona el torneo, el organizador recibe una alerta inmediata en vivo y el torneo se pausa automáticamente para todos, con botones directos para <strong>🔄 Reemplazar</strong>, <strong>🚫 Descalificar al equipo</strong> o <strong>▶️ Reanudar</strong> (más control manual de pausa).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">🔒 Bloqueo</span>
+              <span><strong>Datos bloqueados una vez admitido:</strong> cuando el organizador ya tiene los datos del jugador dentro del torneo, se bloquea la opción de modificarlos.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/50 bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">🎟️ Navegación</span>
+              <span><strong>Volver a mi torneo sin salirse:</strong> los jugadores pueden visitar el inicio o las reglas usando <strong>🏠 Inicio</strong> y regresar con un clic desde <strong>🎟️ Mi Torneo</strong> o el botón <strong>🔎 Ya estoy inscrito (Volver)</strong>.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.19 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.19</span>
             </div>
             <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
           </div>
@@ -17790,7 +18282,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.19";
+      const APP_VERSION = "2026.20";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
