@@ -616,7 +616,7 @@
           📜 Reglas
         </button>
         <button id="openChangelogBtn" type="button" title="Ver versión y novedades de la página" class="hidden sm:inline-flex items-center rounded-xl border border-amber-300/55 bg-amber-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
-          ✨ v2026.S52.30
+          ✨ v2026.S52
         </button>
       </div>
     </div>
@@ -703,7 +703,7 @@
         </button>
         <button id="sidebarChangelogQuickBtn" type="button" class="w-full flex items-center justify-between rounded-xl border border-amber-300/45 bg-amber-500/15 px-3.5 py-2.5 text-sm font-bold text-hexgoldlight hover:bg-amber-500/30">
           <span>✨ Notas de Versión</span>
-          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.S52.30</span>
+          <span class="rounded-md bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold text-hexgold">v2026.S52</span>
         </button>
       </div>
     </div>
@@ -711,7 +711,7 @@
     <!-- Pie del Sidebar -->
     <div class="border-t border-amber-200/15 bg-hexbg/75 px-5 py-3 text-[11px] font-semibold text-amber-200/65 flex items-center justify-between">
       <span>@SOMOSTRUFAS</span>
-      <span>v2026.S52.30</span>
+      <span>v2026.S52</span>
     </div>
   </aside>
 
@@ -1162,9 +1162,9 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <span id="grietaNextMilestoneText" class="text-xs font-bold text-amber-200/80">Próximo giro: Min 5:00</span>
-            <button id="grietaMile10Btn" data-mile="5" type="button" title="Girar Misión del Minuto 5 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 5</button>
-            <button id="grietaMile20Btn" data-mile="15" type="button" title="Girar Misión del Minuto 15 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 15</button>
-            <button id="grietaMile30Btn" data-mile="25" type="button" title="Girar Misión del Minuto 25 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 25</button>
+            <button id="grietaMile5Btn" data-mile="5" type="button" title="Girar Misión del Minuto 5 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 5</button>
+            <button id="grietaMile15Btn" data-mile="15" type="button" title="Girar Misión del Minuto 15 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 15</button>
+            <button id="grietaMile25Btn" data-mile="25" type="button" title="Girar Misión del Minuto 25 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 25</button>
             <label class="flex items-center gap-1.5 rounded-lg border border-hexgold/30 bg-hexpanel px-2.5 py-1 text-xs font-bold text-hexgoldlight cursor-pointer">
               <input id="grietaAutoSpinCheck" type="checkbox" checked class="h-3.5 w-3.5 accent-hexgold" />
               Auto-girar
@@ -1695,14 +1695,10 @@
                 <div id="matchTeam1Preview" class="space-y-1.5 text-xs text-amber-50/90"></div>
                 <!-- Inputs rápidos de puntos con calculadora KDA (solo modo Liga por Puntos) -->
                 <div id="leagueStatsT1" class="hidden pt-2 border-t border-sky-400/25 space-y-2">
-                  <div class="grid grid-cols-1 gap-1.5">
-                    <div class="hidden">
-                      <label id="lT1StructLabel">Estructuras</label>
-                      <input id="lT1Structures" type="hidden" value="0" />
-                    </div>
-                    <div class="hidden">
-                      <input id="lT1Shutdowns" type="hidden" value="0" />
-                    </div>
+                  <div class="hidden">
+                    <label id="lT1StructLabel">Estructuras</label>
+                    <input id="lT1Structures" type="hidden" value="0" />
+                    <input id="lT1Shutdowns" type="hidden" value="0" />
                   </div>
                   <div class="grid grid-cols-4 gap-1.5 items-end">
                     <div>
@@ -1742,14 +1738,10 @@
                 <div id="matchTeam2Preview" class="space-y-1.5 text-xs text-amber-50/90"></div>
                 <!-- Inputs rápidos de puntos con calculadora KDA (solo modo Liga por Puntos) -->
                 <div id="leagueStatsT2" class="hidden pt-2 border-t border-rose-400/25 space-y-2">
-                  <div class="grid grid-cols-1 gap-1.5">
-                    <div class="hidden">
-                      <label id="lT2StructLabel">Estructuras</label>
-                      <input id="lT2Structures" type="hidden" value="0" />
-                    </div>
-                    <div class="hidden">
-                      <input id="lT2Shutdowns" type="hidden" value="0" />
-                    </div>
+                  <div class="hidden">
+                    <label id="lT2StructLabel">Estructuras</label>
+                    <input id="lT2Structures" type="hidden" value="0" />
+                    <input id="lT2Shutdowns" type="hidden" value="0" />
                   </div>
                   <div class="grid grid-cols-4 gap-1.5 items-end">
                     <div>
@@ -2383,7 +2375,6 @@
       "Comodín: Ronda Espejo — Team 1 y Team 2 juegan exactamente con esta misma condición (un solo giro para ambos)",
       "Comodín: Ronda Libre Total — Ambos equipos juegan el campeón, runas y build que quieran sin restricciones",
       "Comodín: Salva-vidas — Se vuelve a girar la Ruleta 1; si a un equipo no le gusta lo que salga, tiene 1 Re-roll gratis",
-      "Comodín: Sin voz — Durante toda la partida, ambos equipos juegan muteados en Discord (solo pings y chat)",
       "Comodín: Veto Cruzado — Team 1 veta 3 campeones al Team 2, y Team 2 veta 3 campeones al Team 1",
       "Región: Aguas Estancadas — Los 3 campeones del equipo deben pertenecer por lore a la región de Aguas Estancadas.",
       "Región: Demacia — Los 3 campeones del equipo deben pertenecer por lore a la región de Demacia.",
@@ -2477,49 +2468,37 @@
     ];
 
     const DEFAULT_WHEEL_2 = [
-      "Combate: Primera Sangre Dorada — El primer equipo que consiga la Primera Sangre de la partida gana un giro en Beneficios",
-      "Combate: Asesinato Doble Relámpago — El primer equipo en conseguir una Double Kill limpia gana un giro en Beneficios",
-      "Combate: Racha Imparable — El primer equipo en el que un jugador logre una Triple Kill gana un giro en Beneficios",
-      "Combate: Exterminio (Ace) — El primer equipo que consiga un Exterminio limpio gana un giro en Beneficios",
-      "Combate: Carrera a 10 Kills — El primer equipo en llegar a 10 kills en el marcador gana un giro en Beneficios",
-      "Combate: Carrera a 15 Kills — El primer equipo en llegar a 15 kills en el marcador gana un giro en Beneficios",
-      "Combate: Trabajo en Equipo Perfecto — El primer equipo en lograr una kill en la que participen los 3 jugadores (1 kill + 2 asistencias) gana un giro en Beneficios",
-      "Combate: Cazador de Recompensas — El primer equipo que cobre un Shutdown (cortar una racha enemiga) gana un giro en Beneficios",
-      "Combate: Racha Asesina (5 Kills) — El primer jugador en llegar a 5 kills seguidas sin morir le da a su equipo un giro en Beneficios",
-      "Combate: Caza al Líder — El primer equipo en eliminar 2 veces al Líder rival gana un giro en Beneficios",
-      "Combate: Diveo Bajo Torre — El primer equipo que consiga una kill a un rival dentro del rango de su propia torre gana un giro en Beneficios",
-      "Combate: Doble Baja Simultánea — El primer equipo que consiga 2 kills en menos de 10 segundos gana un giro en Beneficios",
-      "Combate: Sin Piedad — El primer equipo en conseguir 3 kills seguidas sin que muera ningún aliado gana un giro en Beneficios",
-      "Objetivos: Primera Torre — El primer equipo que destruya la primera torre enemiga gana un giro en Beneficios",
-      "Objetivos: Asedio Rápido — El primer equipo que deje una torre enemiga por debajo del 50% de vida gana un giro en Beneficios",
-      "Objetivos: Demolición de Inhibidor — El primer equipo que destruya el inhibidor enemigo gana un giro en Beneficios",
-      "Objetivos: Duelo de Reliquias — El primer equipo que tome 3 reliquias de vida del puente gana un giro en Beneficios",
-      "Objetivos: Robo de Reliquia — El primer equipo que robe una reliquia de vida del lado enemigo del puente gana un giro en Beneficios",
-      "Objetivos: Duelo de Súbditos — El primer equipo que sume 100 súbditos entre sus 3 jugadores gana un giro en Beneficios",
-      "Objetivos: Ola Imparable — El primer equipo que consiga meter 2 oleadas seguidas bajo la torre enemiga gana un giro en Beneficios",
-      "Duelo: 1vs1 de Campeones (Minuto 8) — Al minuto 8:00 exacto, cada equipo elige a 1 jugador para un 1vs1 limpio en el centro (los demás miran); el ganador da un giro en Beneficios",
-      "Duelo: Duelo de Líderes (Minuto 6) — Al minuto 6:00 exacto, los Líderes de ambos equipos hacen un 1vs1 limpio en el centro; quien gane da un giro en Beneficios",
-      "Duelo: Cuenta Atrás Mortal (Minuto 10) — Al minuto 10:00 exacto, pelea total 3vs3 en el centro sin retroceder; el equipo ganador se lleva un giro en Beneficios",
-      "Duelo: Rey de la Colina (Arbusto Central) — El primer equipo que controle el arbusto central durante 20 segundos seguidos sin rivales dentro gana un giro en Beneficios",
-      "Habilidad: Ejecución Limpia — El primer jugador que consiga una kill estando por debajo del 20% de vida le da a su equipo un giro en Beneficios",
-      "Habilidad: Escapista — El primer jugador que sobreviva a una pelea quedando con menos del 15% de vida y vuelva a su torre gana un giro en Beneficios para su team",
-      "Habilidad: Intocable — El primer jugador en llegar al minuto 5:00 sin haber muerto ni una sola vez le da a su equipo un giro en Beneficios",
-      "Habilidad: Impacto Helado — El primer equipo en acertar 3 Bolas de Nieve (Marca) y lanzarse en todas ellas gana un giro en Beneficios (si nadie lleva Marca, se vuelve a girar)",
-      "Habilidad: Asistencia Total — El primer equipo en el que sus 3 jugadores consigan al menos 1 kill cada uno gana un giro en Beneficios",
-      "Habilidad: Remontada Exprés — Si un equipo va perdiendo por 3 o más kills y logra empatar el marcador, gana automáticamente un giro en Beneficios"
+      "Combate: Primera Sangre — El primer equipo en conseguir la Primera Sangre gana un giro en Beneficios.",
+      "Combate: Double Kill — El primer equipo en conseguir un Asesinato Doble (Double Kill) gana un giro en Beneficios.",
+      "Combate: Triple Kill — El primer equipo en el que un jugador logre una Triple Kill gana un giro en Beneficios.",
+      "Combate: Exterminio (Ace) — El primer equipo en conseguir un Exterminio (Ace) gana un giro en Beneficios.",
+      "Combate: Carrera a 10 Kills — El primer equipo en llegar a 10 kills en el marcador gana un giro en Beneficios.",
+      "Combate: Carrera a 15 Kills — El primer equipo en llegar a 15 kills en el marcador gana un giro en Beneficios.",
+      "Combate: Todos con Kill — El primer equipo en el que sus 3 jugadores consigan al menos 1 kill cada uno gana un giro en Beneficios.",
+      "Combate: Diveo Bajo Torre — El primer equipo que consiga una kill bajo la torre enemiga gana un giro en Beneficios.",
+      "Combate: Sin Piedad (3-0) — El primer equipo en conseguir 3 kills seguidas sin perder a ningún aliado gana un giro en Beneficios.",
+      "Combate: Racha Asesina (5 Kills) — El primer jugador en llegar a 5 kills seguidas sin morir le da a su equipo un giro en Beneficios.",
+      "Objetivos: Primera Torreta — El primer equipo que destruya la primera torreta enemiga gana un giro en Beneficios.",
+      "Objetivos: Demolición de Inhibidor — El primer equipo que destruya el inhibidor enemigo gana un giro en Beneficios.",
+      "Objetivos: Robo de Reliquia — El primer equipo que robe una reliquia de vida del lado enemigo del puente gana un giro en Beneficios.",
+      "Duelo: 1vs1 de Campeones — Cada equipo elige a 1 jugador para un 1vs1 limpio en el centro del puente (los demás miran); el ganador da un giro en Beneficios.",
+      "Duelo: Duelo de Líderes — Los Líderes de ambos equipos hacen un 1vs1 limpio en el centro del puente; quien gane da un giro en Beneficios.",
+      "Duelo: Pelea Total 3vs3 — Pelea total 3vs3 en el centro del puente sin retroceder hasta que caiga un equipo; el ganador gira Beneficios.",
+      "Duelo: Rey del Arbusto — El primer equipo que mantenga a un aliado dentro del arbusto enemigo durante 15 segundos seguidos gana un giro en Beneficios.",
+      "Habilidad: Remontada Exprés — Si el equipo que va perdiendo en kills logra empatar o superar el marcador, gana automáticamente un giro en Beneficios."
     ];
 
     const DEFAULT_WHEEL_3 = [
-      "Beneficio: Paseo por el Río — El equipo enemigo debe quedarse AFK en el río durante los primeros 45s tras salir minions (o hasta el min 2:00).",
-      "Beneficio: Prohibido Calzado — El equipo rival tiene prohibido comprar botas (básicas o mejoradas) hasta el minuto 12:00.",
+      "Beneficio: Paseo por el Puente — El equipo enemigo debe quedarse AFK detrás de su primera torre durante los primeros 45s tras salir minions.",
+      "Beneficio: Prohibido Calzado — El equipo rival tiene prohibido comprar botas (básicas o mejoradas) hasta el minuto 10:00.",
       "Beneficio: Sin Flash — 2 rivales (elegidos por tu equipo) deben jugar toda la partida sin Destello (Flash).",
-      "Beneficio: Impuesto de Sangre — 1 rival elegido por su equipo debe regalar la Primera Sangre en el río antes de que salgan los minions.",
+      "Beneficio: Impuesto de Sangre — 1 rival elegido por su equipo debe regalar la Primera Sangre en el centro del puente antes de que salgan minions.",
       "Beneficio: Sabotaje de Draft — Tu equipo impone 1 campeón obligatorio al rival dentro de su temática o condición actual.",
-      "Beneficio: Sin Jungla al Inicio — El jungla rival juega sin leash y no puede empezar su primer campamento hasta el min 1:45 (en ARAM: 1 rival espera 15s en fuente al inicio).",
-      "Beneficio: Embargo de Objetos — El equipo rival tiene prohibido completar objetos legendarios enteros hasta el minuto 10:00 (solo componentes).",
-      "Beneficio: Cambio de Líneas Forzado — Al minuto 1:00 eliges a 2 rivales que deben intercambiar sus roles/líneas obligatoriamente (en ARAM: intercambian hechizos o builds).",
-      "Beneficio: Escudo Anti-Ban — El equipo rival pierde todos sus bloqueos en la fase de selección (5 bans en blanco).",
-      "Beneficio: Dragón Regalado — El primer Dragón Elemental de la partida es gratis para tu equipo sin que el rival pueda contestarlo (en ARAM: primeras 3 reliquias de vida gratis sin pelear)."
+      "Beneficio: Salida Tardía — 1 rival (elegido por tu equipo) debe esperar 30 segundos AFK en su fuente al iniciar la partida.",
+      "Beneficio: Embargo de Objetos — El equipo rival tiene prohibido completar objetos legendarios enteros hasta el minuto 8:00 (solo componentes).",
+      "Beneficio: Cambio de Hechizos Forzado — Tu equipo elige los 2 hechizos de invocador obligatorios para 1 jugador rival.",
+      "Beneficio: Escudo Anti-Ban — El equipo rival pierde todos sus bloqueos en la fase de selección (bans en blanco).",
+      "Beneficio: Reliquias Regaladas — Las primeras 3 reliquias de vida del puente son gratis para tu equipo sin que el rival pueda pelearlas."
     ];
 
     const DEFAULT_CHAMPS_DB = {
@@ -5614,13 +5593,11 @@
       "Campeones: Misma inicial — Los 5 campeones del equipo deben empezar por la misma letra (la elegís vosotros, ej: Ahri, Ashe y Amumu).",
       "Comodín: Capitán manda (Sin Sabotaje) — Se anula el sabotaje rival: el capitán de cada equipo elige los 5 campeones de su propio team.",
       "Comodín: Doble Giro — Se gira la ruleta dos veces y cada equipo elige cuál de las dos condiciones jugar",
-      "Comodín: Intercambio — Team 1 y Team 2 pueden cambiar su condición entre sí (si se gira por separado)",
       "Comodín: Mismo Hechizo Secundario — Los 5 jugadores de cada equipo deben compartir al menos 1 mismo hechizo de invocador (el jungla puede mantener Smite).",
       "Comodín: Protege al Rey — Cada equipo elige a 1 \"Rey\"; si el Rey muere 5 veces en total, ese equipo pierde la partida.",
       "Comodín: Ronda Espejo — Team 1 y Team 2 juegan exactamente con esta misma condición (un solo giro para ambos)",
       "Comodín: Ronda Libre Total — Se anula el sabotaje: ambos equipos eligen libremente sus 5 campeones, runas y build sin restricciones.",
       "Comodín: Salva-vidas — Se vuelve a girar la Ruleta 1; si a un equipo no le gusta lo que salga, tiene 1 Re-roll gratis",
-      "Comodín: Sin voz — Durante toda la partida, ambos equipos juegan muteados en Discord (solo pings y chat)",
       "Comodín: Veto Cruzado — Antes del Draft de Sabotaje, cada equipo veta 5 campeones para que el rival no pueda usarlos ni asignarlos.",
       "Región: Aguas Estancadas — Los 5 campeones del equipo deben pertenecer por lore a la región de Aguas Estancadas.",
       "Región: Demacia — Los 5 campeones del equipo deben pertenecer por lore a la región de Demacia.",
@@ -5731,7 +5708,6 @@
       "Tienda: Sello Oscuro Obligatorio — Los 5 jugadores deben comprar Sello Oscuro en su primer back y no pueden venderlo en toda la partida.",
       "Tienda: Todos con Hidra / Tiamat — Los 5 jugadores deben comprar un objeto de Tiamat/Hidra como 1.er o 2.º ítem legendario (si son rango, Huracán de Runaan).",
       "Tienda: Objetos de 3000+ Oro — Solo podéis completar objetos legendarios que cuesten 3000 de oro o más (botas y objeto inicial sí valen).",
-      "Comodín: Intercambio de Roles — Tras el Draft de Sabotaje, debéis asignar los 5 campeones a roles totalmente distintos a su línea habitual (Off-Meta).",
       "Comodín: Sin Tirador (Bot Doble Caos) — Prohibido llevar tiradores (ADC) en Bot; debéis jugar doble luchador, doble mago o doble tanque en la línea inferior.",
       "Comodín: Capitán Elige Líneas — El Líder rival decide qué jugador de vuestro equipo va a Top, Jungla, Mid, ADC y Support.",
       "Duelo: Policías vs. Negros — Bando Azul (Policías/Oficiales) vs. Bando Rojo (Campeones Negros). Se asigna automáticamente un bando a cada equipo.",
@@ -5745,66 +5721,26 @@
     ];
 
     const GRIETA_WHEEL_2 = [
-      "Objetivos: Próximo Dragón Elemental — El equipo que asegure el siguiente Dragón Elemental que salga en el mapa gana un giro en Beneficios.",
-      "Objetivos: Próximo Objetivo Superior — El equipo que asegure el siguiente objetivo del foso superior (Larvas, Heraldo o Barón Nashor) gana un giro en Beneficios.",
+      "Objetivos: Próximo Dragón Elemental — El equipo que asegure el siguiente Dragón Elemental gana un giro en Beneficios.",
+      "Objetivos: Próximo Objetivo Superior — El equipo que asegure las próximas Larvas del Vacío, Heraldo o Barón Nashor gana un giro en Beneficios.",
       "Objetivos: Próxima Torreta — El primer equipo que destruya cualquier torreta enemiga a partir de este momento gana un giro en Beneficios.",
-      "Objetivos: Demolición de Inhibidor — El primer equipo que destruya un inhibidor enemigo a partir de este momento gana un giro en Beneficios.",
-      "Objetivos: Asedio Rápido — El primer equipo que baje una torreta enemiga en pie a menos del 50% de vida a partir de ahora gana un giro en Beneficios.",
-      "Objetivos: Escurridizo Doble — El primer equipo que asegure 2 Cangrejos Escurridizos del río a partir de ahora gana un giro en Beneficios.",
+      "Objetivos: Torreta de Top — El primer equipo que destruya la siguiente torreta en pie de Top gana un giro en Beneficios.",
+      "Objetivos: Torreta de Mid — El primer equipo que destruya la siguiente torreta en pie de Mid gana un giro en Beneficios.",
+      "Objetivos: Torreta de Bot — El primer equipo que destruya la siguiente torreta en pie de Bot gana un giro en Beneficios.",
+      "Objetivos: Demolición de Inhibidor — El primer equipo que destruya un inhibidor enemigo gana un giro en Beneficios.",
       "Objetivos: Robo de Objetivo Épico — Si un equipo roba un Dragón, Heraldo o Barón mientras el rival lo estaba haciendo, gana un giro en Beneficios.",
-      "Objetivos: Presión de Súbditos — El primer equipo que logre estrellar 2 oleadas seguidas bajo una torreta enemiga gana un giro en Beneficios.",
-      "Objetivos: Doble Objetivo — El primer equipo que destruya 1 torreta y asegure 1 objetivo épico (Dragón/Heraldo/Barón) gana un giro en Beneficios.",
-      "Objetivos: Conquista de Jungla — El primer equipo que limpie 2 campamentos dentro de la jungla enemiga a partir de ahora gana un giro en Beneficios.",
-      "Mapa: Robo de Bufo Enemigo — El primer equipo que robe un bufo Rojo o Azul dentro de la jungla enemiga a partir de ahora gana un giro en Beneficios.",
-      "Mapa: Emboscada en Jungla Rival — El primer equipo que consiga una kill dentro de la jungla enemiga a partir de ahora gana un giro en Beneficios.",
-      "Mapa: Cazador de Visión — El primer equipo que destruya 3 centinelas (wards) enemigos a partir de ahora gana un giro en Beneficios.",
-      "Mapa: Escolta de Oleada — El primer equipo que lleve una oleada con súbdito de asedio (cañón) hasta golpear una torre enemiga gana un giro en Beneficios.",
-      "Mapa: Caza en el Río — El primer equipo que consiga una kill dentro del río (superior o inferior) a partir de ahora gana un giro en Beneficios.",
-      "Combate: Próxima Kill Limpia — El primer equipo que consiga una kill a partir de este momento sin perder a ningún aliado en esa jugada gana un giro en Beneficios.",
-      "Combate: Asesinato Doble Relámpago — El primer equipo en conseguir una Double Kill a partir de ahora gana un giro en Beneficios.",
-      "Combate: Racha Imparable — El primer equipo en el que un jugador logre una Triple Kill a partir de ahora gana un giro en Beneficios.",
+      "Combate: Próxima Kill Limpia — El primer equipo que consiga una kill a partir de ahora sin perder a ningún aliado gana un giro en Beneficios.",
+      "Combate: Double Kill — El primer equipo en conseguir una Double Kill a partir de este momento gana un giro en Beneficios.",
+      "Combate: Triple Kill — El primer equipo en conseguir una Triple Kill (o más) a partir de ahora gana un giro en Beneficios.",
       "Combate: Exterminio (Ace) — El primer equipo que consiga un Exterminio (Ace) a partir de ahora gana un giro en Beneficios.",
       "Combate: Carrera de +5 Kills — El primer equipo que sume 5 kills adicionales desde el marcador actual gana un giro en Beneficios.",
-      "Combate: Cazador de Recompensas — El primer equipo que cobre un Shutdown (cortar una racha enemiga) a partir de ahora gana un giro en Beneficios.",
-      "Combate: Caza al Líder — El primer equipo que elimine al Líder rival a partir de este momento gana un giro en Beneficios.",
-      "Combate: Diveo Bajo Torre — El primer equipo que consiga una kill a un rival bajo su propia torreta a partir de ahora gana un giro en Beneficios.",
-      "Combate: Sin Piedad — El primer equipo en conseguir 3 kills seguidas sin que muera ningún aliado gana un giro en Beneficios.",
-      "Combate: Trabajo en Equipo — El primer equipo que logre una kill con participación de los 5 jugadores (1 kill + 4 asistencias) gana un giro en Beneficios.",
-      "Combate: Ejecución al Límite — El primer jugador que consiga una kill estando por debajo del 25% de vida le da a su equipo un giro en Beneficios.",
-      "Duelo: 1vs1 de Junglas (Inmediato) — Ambos junglas se citan ahora mismo en el río central para un 1vs1 limpio (los demás miran); el ganador da un giro en Beneficios.",
-      "Duelo: Duelo de Líderes (Inmediato) — Los Líderes de ambos equipos hacen ahora mismo un 1vs1 limpio en Mid; quien gane da un giro en Beneficios.",
-      "Duelo: Pelea Total 5vs5 en el Río — Ambos equipos se citan ahora mismo en el foso del Dragón (o Barón) para una pelea 5vs5 sin retroceder; el ganador gira Beneficios.",
-      "Duelo: Rey del Río (20s) — El primer equipo que controle el centro del río durante 20 segundos seguidos con al menos 3 aliados y sin rivales dentro gana un giro en Beneficios.",
-      "Objetivos: Caza de Placas — El primer equipo que tire 2 placas de torreta enemigas a partir de ahora gana un giro en Beneficios (si ya cayeron, 1 torreta).",
-      "Objetivos: Larvas del Vacío — El equipo que asegure al menos 2 Larvas del Vacío de la próxima tanda gana un giro en Beneficios (si ya no hay, próximo objetivo épico).",
-      "Objetivos: Estrellar al Heraldo — El equipo que consiga invocar y estrellar al Heraldo contra una torre enemiga gana un giro en Beneficios.",
-      "Objetivos: Barón Nashor — El equipo que asegure al Barón Nashor gana un giro en Beneficios.",
-      "Objetivos: Doble Dragón — El primer equipo que consiga asegurar 2 Dragones Elementales más a partir de este momento gana un giro en Beneficios.",
-      "Objetivos: Demolición en Top — El primer equipo que destruya la siguiente torreta en pie de la línea de Top gana un giro en Beneficios.",
-      "Objetivos: Demolición en Bot — El primer equipo que destruya la siguiente torreta en pie de la línea de Bot gana un giro en Beneficios.",
-      "Objetivos: Demolición en Mid — El primer equipo que destruya la siguiente torreta en pie de la línea de Mid gana un giro en Beneficios.",
-      "Objetivos: Asedio Doble — El primer equipo que destruya 2 torretas enemigas en menos de 4 minutos gana un giro en Beneficios.",
-      "Objetivos: Robar con Smite — Si un jungla roba un objetivo épico (Dragón, Heraldo o Barón) estando el rival haciéndolo, su equipo gana un giro en Beneficios.",
-      "Visión: Cazador de Pinks — El primer equipo que destruya 2 Centinelas de Control (Pinks) enemigos a partir de ahora gana un giro en Beneficios.",
-      "Visión: Invasión de Visión — El primer equipo que tenga 3 wards aliados colocados simultáneamente dentro de la jungla enemiga gana un giro en Beneficios.",
-      "Visión: Control Total del Río — El primer equipo que mantenga 2 Pinks aliados vivos en el río al mismo tiempo durante 60 segundos gana un giro en Beneficios.",
-      "Visión: Ward en Base Rival — El primer equipo que consiga colocar un ward dentro de la base enemiga (tras la torre de inhibidor) gana un giro en Beneficios.",
-      "Visión: Emboscada al Ward — El primer equipo que mate a un rival mientras está limpiando o colocando un ward gana un giro en Beneficios.",
-      "Visión: Foso Despejado — El primer equipo que destruya 2 wards enemigos dentro o alrededor del foso del Dragón/Barón gana un giro en Beneficios.",
-      "Macro: Saqueo de Jungla — El primer equipo que robe 3 campamentos dentro de la jungla enemiga a partir de ahora gana un giro en Beneficios.",
-      "Macro: Empuje Dividido (Split) — El primer equipo que tire una torre lateral mientras hay una pelea en el otro lado del mapa gana un giro en Beneficios.",
-      "Macro: Gankeo 3vs1 Limpio — El primer equipo que ejecute un gankeo 3vs1 exitoso en Top o Bot sin perder a ningún aliado gana un giro en Beneficios.",
-      "Macro: Defensa Heroica — El primer equipo que salve una torre a menos del 25% de vida matando al rival que la estaba golpeando gana un giro en Beneficios.",
-      "Macro: Doble Escurridizo — El primer equipo que mate a ambos Cangrejos Escurridizos (Top y Bot) de forma consecutiva gana un giro en Beneficios.",
-      "Macro: Presión en 2 Líneas — El primer equipo que consiga golpear 2 torretas enemigas distintas al mismo tiempo gana un giro en Beneficios.",
-      "Combate: Solo-Kill en Línea Lateral — El primer jugador que consiga una 1vs1 limpia (sin asistencias) en Top o Bot le da a su equipo un giro en Beneficios.",
-      "Combate: Kill con Piña Explosiva — El primer equipo que consiga una kill justo después de usar una Piña Explosiva para entrar o cortar huida gana un giro en Beneficios.",
-      "Combate: Cuádruple Kill (Quadra) — Si un jugador logra una Quadra Kill o Pentakill, su equipo gana automáticamente un giro en Beneficios.",
-      "Combate: Invasión de Base — El primer equipo que consiga una kill dentro de la base enemiga gana un giro en Beneficios.",
-      "Combate: Outplay 1vs2 — El primer jugador que sobreviva a un 1vs2 llevándose al menos 1 kill le da a su equipo un giro en Beneficios.",
-      "Duelo: 1vs1 de Top Laners (Inmediato) — Ambos Top Laners se citan ahora mismo en el foso del Heraldo/Barón para un 1vs1 limpio; el ganador gira Beneficios.",
-      "Duelo: 1vs1 de Supports (Inmediato) — Ambos Supports se citan ahora mismo en el centro del río para un 1vs1 limpio (sin ayuda); el ganador gira Beneficios.",
-      "Duelo: 2vs2 de Bot Lanes (Inmediato) — Ambas Bot Lanes (ADC + Supp) se citan ahora mismo en el foso del Dragón para un 2vs2 limpio; el ganador gira Beneficios."
+      "Combate: Sin Piedad (3-0) — El primer equipo en lograr 3 kills seguidas sin que muera ningún aliado gana un giro en Beneficios.",
+      "Combate: Solo-Kill en Línea — El primer jugador que consiga una kill 1vs1 limpia (sin asistencias) en cualquier línea da a su equipo un giro en Beneficios.",
+      "Combate: Invasión de Jungla — El primer equipo que consiga una kill dentro de la jungla enemiga a partir de ahora gana un giro en Beneficios.",
+      "Duelo: 1vs1 de Junglas — Ambos junglas se citan ahora mismo en el río central para un 1vs1 limpio (los demás miran); el ganador gira Beneficios.",
+      "Duelo: 1vs1 de Top Laners — Ambos Top Laners se citan ahora mismo en el río superior para un 1vs1 limpio; el ganador gira Beneficios.",
+      "Duelo: 2vs2 de Bot Lanes — Ambas Bot Lanes (ADC + Supp) se citan en el foso del Dragón para un 2vs2 limpio; los ganadores giran Beneficios.",
+      "Duelo: Pelea Total 5vs5 en el Río — Ambos equipos se citan en el foso del Dragón (o Barón) para una pelea 5vs5 sin retroceder; el ganador gira Beneficios."
     ];
 
     const GRIETA_WHEEL_3 = [
@@ -5813,11 +5749,11 @@
       "Beneficio: Sin Flash — 2 rivales (elegidos por tu equipo) deben jugar toda la partida sin Destello (Flash).",
       "Beneficio: Impuesto de Sangre — 1 rival elegido por su equipo debe regalar la Primera Sangre en el río antes de que salgan los minions.",
       "Beneficio: Sabotaje de Draft — Tu equipo impone 1 campeón obligatorio al rival dentro de su temática o condición actual.",
-      "Beneficio: Sin Jungla al Inicio — El jungla rival juega sin leash y no puede empezar su primer campamento hasta el min 1:45 (en ARAM: 1 rival espera 15s en fuente al inicio).",
+      "Beneficio: Sin Jungla al Inicio — El jungla rival juega sin leash y no puede empezar su primer campamento hasta el min 1:45.",
       "Beneficio: Embargo de Objetos — El equipo rival tiene prohibido completar objetos legendarios enteros hasta el minuto 10:00 (solo componentes).",
-      "Beneficio: Cambio de Líneas Forzado — Al minuto 1:00 eliges a 2 rivales que deben intercambiar sus roles/líneas obligatoriamente (en ARAM: intercambian hechizos o builds).",
+      "Beneficio: Cambio de Líneas Forzado — Al minuto 1:00 eliges a 2 rivales que deben intercambiar sus roles/líneas obligatoriamente.",
       "Beneficio: Escudo Anti-Ban — El equipo rival pierde todos sus bloqueos en la fase de selección (5 bans en blanco).",
-      "Beneficio: Dragón Regalado — El primer Dragón Elemental de la partida es gratis para tu equipo sin que el rival pueda contestarlo (en ARAM: primeras 3 reliquias de vida gratis sin pelear)."
+      "Beneficio: Dragón Regalado — El primer Dragón Elemental de la partida es gratis para tu equipo sin que el rival pueda contestarlo."
     ];
 
     const GRIETA_CHAMPS_DB = {
@@ -8948,7 +8884,7 @@
         soundOn: true,
         balanceSpinW1: true,
         expansionV2Applied: true,
-        expansionV3Applied: true,
+        expansionV31Applied: true,
         champsDb: JSON.parse(JSON.stringify(def.champsDb)),
         wheels: {
           w1: {
@@ -9081,7 +9017,24 @@
             }
           });
         }
-        if (!parsed.expansionV2Applied) {
+        if (!parsed.expansionV31Applied) {
+          state.champsDb = JSON.parse(JSON.stringify(def.champsDb));
+          state.wheels.w1.allItems = [...def.w1];
+          state.wheels.w1.activeItems = [...def.w1];
+          state.wheels.w1.filter = "Todas";
+          state.wheels.w2.allItems = [...def.w2];
+          state.wheels.w2.activeItems = [...def.w2];
+          state.wheels.w2.filter = "Todas";
+          state.wheels.w3.allItems = [...def.w3];
+          state.wheels.w3.activeItems = [...def.w3];
+          state.wheels.w3.filter = "Todas";
+          if (activeGameMode === "grieta") {
+            state.wheels.w1.multiCount = 1;
+          }
+          state.expansionV2Applied = true;
+          state.expansionV31Applied = true;
+          setTimeout(() => saveState(), 50);
+        } else if (!parsed.expansionV2Applied) {
           const defaultsMap = { w1: DEFAULT_WHEEL_1, w2: DEFAULT_WHEEL_2, w3: DEFAULT_WHEEL_3 };
           ["w1", "w2", "w3"].forEach(id => {
             const w = state.wheels[id];
@@ -9155,6 +9108,7 @@
         const payload = {
           soundOn: state.soundOn,
           expansionV2Applied: true,
+          expansionV31Applied: true,
           champsDb: state.champsDb,
           wheels: {
             w1: { allItems: state.wheels.w1.allItems, activeItems: state.wheels.w1.activeItems, filter: state.wheels.w1.filter, multiCount: state.wheels.w1.multiCount, lastWinners: state.wheels.w1.lastWinners },
@@ -9305,7 +9259,7 @@
             ? `Faltan ${formatClockMMSS(rem)} para Min ${nextMile}`
             : `Próximo giro: Min ${nextMile}:00`;
         } else {
-          nextTxt.textContent = "✓ Hitos 10', 20' y 30' completados";
+          nextTxt.textContent = "✓ Hitos 5', 15' y 25' completados";
         }
       }
 
@@ -10830,7 +10784,8 @@
           const { title, desc } = splitTitleAndDesc(raw);
           const tl = TEAM_LABELS[idx] || TEAM_LABELS[0];
           const teamRef = idx === 0 ? t1 : idx === 1 ? t2 : null;
-          const teamTitle = teamRef ? `${tl.icon} ${teamRef.name}` : `${tl.icon} ${tl.label}`;
+          const rosterStr = teamRef ? (teamRef.players || []).map(p => p.name || p).join(", ") : "";
+          const teamTitle = teamRef ? `${tl.icon} ${teamRef.name}${rosterStr ? ` (${rosterStr})` : ""}` : `${tl.icon} ${tl.label}`;
           const champs = state.champsDb[raw] || [];
 
           const card = document.createElement("div");
@@ -11125,8 +11080,8 @@
       return result;
     }
 
-    function addRegisteredPlayer(rawName, eloId = "unranked", isStaffSub = false) {
-      if (!elo || elo === "unranked") elo = "gold";
+    function addRegisteredPlayer(name, elo = "unranked", skipUndo = false, silentLimit = false, isStaffSub = false) {
+      if (!elo) elo = "unranked";
       const cleanName = String(name || "").trim();
       if (!cleanName) return false;
       const t = state.tournament;
@@ -11134,12 +11089,12 @@
       t.registeredPlayers.forEach(p => {
         if (!p) return;
         const map = {
-          "sin rango": "unranked", "hierro": "iron", "bronce": "bronze", "plata": "silver",
+          "sin rango": "unranked", "unranked": "unranked", "hierro": "iron", "bronce": "bronze", "plata": "silver",
           "oro": "gold", "platino": "platinum", "esmeralda": "emerald", "diamante": "diamond",
           "maestro": "master", "gran maestro": "grandmaster", "g. maestro": "grandmaster", "challenger": "challenger", "retador": "challenger"
         };
         const low = String(p.elo || "").trim().toLowerCase();
-        if (!low || low === "unranked") p.elo = "gold";
+        if (!low) p.elo = "unranked";
         else if (map[low]) p.elo = map[low];
       });
 
@@ -11159,7 +11114,8 @@
       t.registeredPlayers.push({
         id: `reg_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
         name: cleanName,
-        elo: getEloInfo(elo).id
+        elo: getEloInfo(elo).id,
+        isStaffSub: Boolean(isStaffSub)
       });
       return true;
     }
@@ -11331,7 +11287,7 @@
       const ATTEMPTS = 80;
 
       for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
-        // Algoritmo mejorado: equilibra promedio + distribución de rangos altos (Esmeralda+), bajos y Unranked + optimización por swaps
+        // Algoritmo mejorado: equilibra promedio + distribución de rangos altos (Esmeralda+), bajos y Unranked + optimización 2-opt
         const jitterAmt = attempt < 40 ? 0.18 : 0.45;
         const ranked = players
           .map(p => {
@@ -11372,7 +11328,6 @@
           chosen.unr += item.isUnr;
         }
 
-        // Optimización local 2-opt (intercambios entre equipos para reducir spread y disparidad de tiers)
         const evalBuckets = (bks) => {
           const avgs = bks.map(b => b.members.length ? b.sum / b.members.length : 0);
           const spread = Math.max(...avgs) - Math.min(...avgs);
@@ -11394,7 +11349,8 @@
                   const wb = getEloInfo(pb.elo).weight;
                   const ha = wa >= 6.0 ? 1 : 0, hb = wb >= 6.0 ? 1 : 0;
                   const la = wa <= 2.0 ? 1 : 0, lb = wb <= 2.0 ? 1 : 0;
-                  const ua = pa.elo === "unranked" ? 1 : 0, ub = pb.elo === "unranked" ? 1 : 0;
+                  const ua = normalizeEloIdLocal(pa.elo) === "unranked" ? 1 : 0;
+                  const ub = normalizeEloIdLocal(pb.elo) === "unranked" ? 1 : 0;
                   buckets[a].sum += wb - wa; buckets[b].sum += wa - wb;
                   buckets[a].high += hb - ha; buckets[b].high += ha - hb;
                   buckets[a].low += lb - la; buckets[b].low += la - lb;
@@ -13401,7 +13357,7 @@
                 <td class="px-2.5 py-3 text-center font-extrabold">
                   <span class="text-emerald-300">${r.wins}</span>-<span class="text-rose-300">${r.losses}</span>
                 </td>
-                <td class="hidden px-2.5 py-3 text-center font-bold text-sky-200">${r.structures}</td>
+                <td class="hidden px-2.5 py-3 text-center font-bold text-sky-200">0</td>
                 <td class="px-2.5 py-3 text-center font-bold text-emerald-200">${r.avgKda.toFixed(1)}</td>
                 <td class="hidden px-2.5 py-3 text-center font-bold text-orange-300">0</td>
                 <td class="px-3.5 py-3 text-right font-display text-lg font-bold ${idx === 0 ? "text-hexgold trufa-title-glow" : "text-hexgoldlight"}">${r.points}</td>
@@ -15727,7 +15683,7 @@
               ${isGrieta
                 ? `<li><strong>Ruleta 1 — Draft de Sabotaje:</strong> Cada equipo recibe su condición y el <strong>equipo rival le elige sus 5 campeones</strong> dentro de esa lista. Luego, cada equipo <strong>quita 1 campeón</strong> y elige su reemplazo libremente dentro de su misma condición (si alguien no tiene un campeón desbloqueado, el rival lo cambia).</li>`
                 : `<li><strong>Ruleta 1 (Pre-Pick):</strong> Define qué campeones, temática, rol, runas o build debéis elegir <em>antes</em> de entrar a partida.</li>`}
-              ${isGrieta ? `<li><strong>Ruleta 2 (Misiones en Min 10, 20 y 30):</strong> Se gira una nueva misión compartida al minuto 5, 15 y 25 de la partida; el primer equipo en completarla gana un giro en la Ruleta de Beneficios.</li>` : `<li><strong>Ruleta 2 (Misiones):</strong> Misión compartida durante la partida; el primer equipo en completarla gana un giro en la Ruleta de Beneficios.</li>`}
+              ${isGrieta ? `<li><strong>Ruleta 2 (Misiones en Min 5, 15 y 25):</strong> Se gira una nueva misión compartida al minuto 5, 15 y 25 de la partida; el primer equipo en completarla gana un giro en la Ruleta de Beneficios.</li>` : `<li><strong>Ruleta 2 (Misiones):</strong> Misión compartida durante la partida; el primer equipo en completarla gana un giro en la Ruleta de Beneficios.</li>`}
               <li><strong>Condición de Victoria:</strong> 1.º <strong>Tumbar el Nexo</strong> → 2.º Si no cae el Nexo, <strong>más torretas e inhibidores destruidos</strong> → 3.º En empate, <strong>más kills (derribos)</strong>.</li>
             </ul>
           </div>
@@ -15792,7 +15748,7 @@
         isGrieta
           ? `• **Ruleta 1 (Draft de Sabotaje):** Cada equipo recibe su condición y el **rival le elige sus 5 campeones** dentro de esa condición. Luego, cada equipo **quita 1 campeón** y elige su reemplazo dentro de la misma condición.`
           : `• **Ruleta 1 (Pre-Pick):** Marca los campeones, temática, rol, runas o build que debéis llevar antes de entrar.`,
-        isGrieta ? `• **Ruleta 2 (Misiones — Min 10, 20 y 30):** Se gira una misión compartida en el minuto 5, 15 y 25; quien la complete primero gana un giro en Beneficios.` : `• **Ruleta 2 (Misiones):** Misión compartida durante la partida; quien la complete primero gana un giro en la Ruleta de Beneficios.`,
+        isGrieta ? `• **Ruleta 2 (Misiones — Min 5, 15 y 25):** Se gira una misión compartida en el minuto 5, 15 y 25; quien la complete primero gana un giro en Beneficios.` : `• **Ruleta 2 (Misiones):** Misión compartida durante la partida; quien la complete primero gana un giro en la Ruleta de Beneficios.`,
         `• **Condición de Victoria:** 1.º **Tumbar el Nexo** → 2.º Si no cae, **más torretas e inhibidores destruidos** → 3.º En empate, **más kills (derribos)**.`,
         "",
         `🎁 **2. MISIONES Y BENEFICIOS**`,
@@ -15860,7 +15816,7 @@
       document.getElementById("gameModeAramBtn").addEventListener("click", () => switchGameMode("aram"));
       document.getElementById("gameModeGrietaBtn").addEventListener("click", () => switchGameMode("grieta"));
 
-      // Cronómetro de Misiones Grieta (Min 10, 20 y 30)
+      // Cronómetro de Misiones Grieta (Min 5, 15 y 25)
       document.getElementById("grietaTimerToggleBtn").addEventListener("click", toggleGrietaTimer);
       document.getElementById("grietaTimerResetBtn").addEventListener("click", resetGrietaTimer);
       document.getElementById("grietaTimerMinus1Btn").addEventListener("click", () => adjustGrietaTimer(-60));
@@ -16202,7 +16158,7 @@
         const eloIn = document.getElementById("quickAddPlayerElo");
         if (!nameIn) return;
         const stfChk = document.getElementById("quickAddPlayerStaff");
-        if (addRegisteredPlayer(nameIn.value, eloIn ? eloIn.value : "unranked", Boolean(stfChk?.checked))) {
+        if (addRegisteredPlayer(nameIn.value, eloIn ? eloIn.value : "unranked", false, false, Boolean(stfChk?.checked))) {
           nameIn.value = "";
           if (stfChk) stfChk.checked = false;
           renderRegisteredPlayersList();
@@ -16470,8 +16426,8 @@
 
           <!-- Estado 1: No conectado -->
           <div id="regDiscordUnverifiedBox" class="rounded-2xl border border-indigo-400/45 bg-indigo-950/35 p-3.5 space-y-2.5">
-            <div id="regDiscordManualFallback" class="pt-1 space-y-1.5">
-              <p class="text-[11px] text-amber-200/80">Si el botón de Discord falla en tu móvil/navegador, escribe tu usuario aquí:</p>
+            <div id="regDiscordManualFallback" class="space-y-1">
+              <p class="text-[11px] text-amber-200/80">Respaldo manual (si el botón de Discord falla en tu móvil/navegador):</p>
               <input id="regDiscordManualInput" type="text" placeholder="Ej: @tu_usuario_discord" class="w-full rounded-xl border border-indigo-400/45 bg-hexbg px-3 py-2 text-sm font-bold text-white outline-none focus:border-hexgold" />
             </div>
             <button id="regConnectDiscordBtn" type="button" class="w-full flex items-center justify-center gap-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] px-4 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-indigo-500/25 transition">
@@ -17609,10 +17565,6 @@
       document.getElementById("closeSidebarBtn")?.click();
       openArchiveModal();
     });
-    document.getElementById("sidebarResetTourBtn")?.addEventListener("click", () => {
-      document.getElementById("closeSidebarBtn")?.click();
-      document.getElementById("tourResetBtn")?.click();
-    });
     document.getElementById("closeArchiveModalBtn")?.addEventListener("click", closeArchiveModal);
     document.getElementById("closeArchiveFooterBtn")?.addEventListener("click", closeArchiveModal);
     document.getElementById("closePublicRejectedBtn")?.addEventListener("click", () => {
@@ -18052,14 +18004,11 @@
         } else if (w1Winners.length) {
           shownW1 = (isInActiveMatch && w1Winners.length >= 2) ? (isT1Active ? w1Winners[0] : w1Winners[1]) : w1Winners[0];
         }
-        w1El.textContent = shownW1 || "Sin girar aún...";
+        w1El.textContent = shownW1 || "Aún no se ha girado la Ruleta 1 para tu equipo.";
         if (w1ChampsEl) {
           const cDb = st?.champsDb || {};
           const listC = cDb[shownW1] || [];
-          w1ChampsEl.innerHTML = listC.length ? `<span class="font-bold text-hexgold">Campeones (${listC.length}):</span> ${esc(listC.slice(0, 24).join(", "))}${listC.length > 24 ? "…" : ""}` : "";
-        }
-      } else if (false) {
-        w1El.textContent = "Aún no se ha girado la Ruleta 1 para tu equipo.";
+          w1ChampsEl.innerHTML = listC.length ? `<span class="font-bold text-hexgold">Campeones (${listC.length}):</span> ${esc(listC.slice(0, 28).join(", "))}${listC.length > 28 ? "…" : ""}` : "";
         }
       }
       if (w2El) {
@@ -18973,7 +18922,7 @@
       const verifiedDiscord = getVerifiedDiscord();
       const manualDisc = (document.getElementById("regDiscordManualInput")?.value || "").trim().replace(/^@+/, "");
       const discord = (verifiedDiscord?.username || manualDisc || document.getElementById("regDiscordInput").value || "").trim().replace(/^@+/, "");
-      const discordId = String(verifiedDiscord?.id || document.getElementById("regDiscordIdInput")?.value || "").trim();
+      const discordId = String(verifiedDiscord?.id || document.getElementById("regDiscordIdInput")?.value || (manualDisc ? `manual_${manualDisc.toLowerCase().replace(/[^a-z0-9_.-]/g, "")}` : "")).trim();
       const isSub = !!document.getElementById("regIsSubCheck")?.checked;
       const subFor = (document.getElementById("regSubForInput")?.value || "").trim();
       const subType = document.getElementById("regSubTypeSelect")?.value || "player_sub";
@@ -18984,9 +18933,9 @@
         status.textContent = "Escribe al menos 2 caracteres en tu apodo.";
         return;
       }
-      if (!verifiedDiscord || !discord || !discordId) {
+      if (!discord || discord.length < 2) {
         status.className = "text-xs font-bold text-rose-300";
-        status.textContent = "Pulsa 'Conectar con Discord' para verificar tu cuenta antes de inscribirte.";
+        status.textContent = "Conecta tu Discord o escribe tu usuario manualmente en el campo de respaldo.";
         return;
       }
       if (!canPublicSubmit(isSub)) {
@@ -19010,7 +18959,7 @@
           discord,
           discordId,
           avatarUrl: verifiedDiscord?.avatarUrl || "",
-          discordVerified: true,
+          discordVerified: Boolean(verifiedDiscord && verifiedDiscord.id),
           isSub,
           subFor,
           subType,
@@ -19435,7 +19384,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h3 class="font-display text-xl sm:text-2xl font-bold text-hexgold trufa-title-glow">NOTAS DE VERSIÓN</h3>
-              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.S52.30 • Semana Actual</span>
+              <span class="rounded-full border border-emerald-400/55 bg-emerald-500/20 px-3 py-0.5 text-xs font-extrabold text-emerald-200">v2026.S52 • Semana Actual</span>
             </div>
             <p class="text-xs sm:text-sm text-amber-200/75">Año 2026 • Todas las mejoras, cambios y arreglos de la plataforma Somos Trufas.</p>
           </div>
@@ -19450,16 +19399,28 @@
           📅 <strong>Versionado semanal:</strong> todas las mejoras y arreglos realizados durante una misma semana se agrupan en una sola versión. Si una semana no hay cambios, la versión se mantiene.
         </div>
 
-        <!-- VERSIÓN ACTUAL: v2026.S52.30 -->
+        <!-- VERSIÓN ACTUAL: v2026.S52 -->
         <article class="rounded-2xl border-2 border-hexgold/50 bg-hexbg/80 p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
             <div class="flex items-center gap-2.5">
-              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.S52.30</span>
+              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.S52</span>
               <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2.5 py-0.5 text-[11px] font-extrabold text-hexgoldlight">SEMANA ACTUAL</span>
             </div>
             <span class="text-xs font-bold text-amber-200/70">Semana del 21 al 27 Dic 2026</span>
           </div>
           <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/55 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">🎡 Ruletas</span>
+              <span><strong>Rework completo de las 3 Ruletas (ARAM y Grieta):</strong> Deportes (28) y Mundiales/Worlds (75) separadas, Letra G (7/7), Letra Z (8 con Zaahen), Yordles (15 sin Yuumi, con Fizz), <strong>8 Duelos graciosos</strong> con bandos automáticos y nombres/integrantes, <strong>una sola ruleta en Grieta 5vs5</strong>, <strong>Misiones limpias</strong> sin objetivos imposibles en <strong>Min 5, 15 y 25</strong>, y <strong>10 Beneficios potentes y opcionales</strong> (Aceptar / Rechazar).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/55 bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">⚖️ Puntos &amp; ELO</span>
+              <span><strong>Nuevo sistema de Liga y Balanceo 2-opt:</strong> eliminadas Estructuras y Shutdowns (<strong>Victoria +150</strong>, <strong>Derrota +60</strong>, <strong>KDA ×20 tope +100</strong>, <strong>Sanción severa -50</strong>), opción oficial <strong>Unranked / Sin Rango</strong> (ya no se buguea en Oro) y balanceador mejorado por promedio + distribución de rangos.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-purple-400/55 bg-purple-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-purple-200">🛡️ Staff &amp; Archivo</span>
+              <span><strong>Rol Staff (0 Trufas), Historial Editable y Acceso Rápido:</strong> botón <strong>🗑️ Nuevo Torneo (Vaciar)</strong> en el menú lateral, <strong>✏️ Editar Jugadores</strong> y <strong>📋 Reporte Discord</strong> en cualquier torneo archivado, rol manual <strong>Staff (0 Trufas)</strong>, botones Admin ocultos a jugadores, <strong>Ruleta Activa arriba del todo</strong> sincronizada, respaldo manual de Discord y persistencia móvil al apagar la pantalla.</span>
+            </li>
             <li class="flex items-start gap-2.5">
               <span class="shrink-0 rounded-md border border-hexgold/50 bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">🏆 Eliminatorias</span>
               <span><strong>Auditoría y Rework completo (ARAM y Grieta):</strong> se eliminó el antiguo bloqueo 1v0 de beneficios (emparejamiento libre entre equipos activos), las descalificaciones dan <strong>victoria automática por inercia al rival</strong> y, cuando queda <strong>1 solo equipo en pie</strong>, se corona y festeja automáticamente al Campeón.</span>
@@ -19503,6 +19464,280 @@
           </ul>
         </article>
 
+        <!-- HISTORIAL COMPLETO DE VERSIONES ANTERIORES (v2026.22 → v2026.10) -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.22</span>
+              <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2.5 py-0.5 text-[11px] font-extrabold text-hexgoldlight">NUEVA</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✏️ Edición</span>
+              <span><strong>Corregir datos sin volver al inicio y sin duplicados:</strong> pulsar <strong>✏️ Corregir mis datos</strong> ahora abre directamente el formulario con tus datos actuales para editarlos y sobrescribe tu mismo registro en Firebase (clave única por cuenta de Discord), evitando que aparezcan personas duplicadas en el panel del Admin.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.21 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.21</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/50 bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">🏆 Eliminatorias</span>
+              <span><strong>Auditoría y Rework completo (ARAM y Grieta):</strong> se eliminó el antiguo bloqueo "1v0 de beneficios" (ahora puedes emparejar libremente a cualquier par de equipos no eliminados), las descalificaciones dan <strong>victoria automática por inercia al rival</strong> y, cuando queda <strong>1 solo equipo en pie</strong>, se corona y festeja automáticamente al Campeón.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🚨 Alarma</span>
+              <span><strong>Alarma en primer plano con sonido y auto-reanudación:</strong> los abandonos saltan en un modal encima de toda la pantalla; al descalificar, reemplazar o descartar la alerta, la pausa se quita automáticamente y los jugadores descalificados o de un torneo ya finalizado vuelven limpios al inicio sin botones de "Volver al torneo".</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-sky-400/50 bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-200">📚 Historial</span>
+              <span><strong>Archivo permanente de torneos con privacidad:</strong> cada torneo finalizado guarda fecha, hora, modo, victorias, sanciones y Trufas. El Admin consulta el archivo completo y cada jugador (verificado con Discord) solo puede consultar <strong>su propio historial personal</strong>.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.20 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.20</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🚨 Pausa</span>
+              <span><strong>Alerta de abandono y pausa automática del torneo:</strong> si un integrante abandona el torneo, el organizador recibe una alerta inmediata en vivo y el torneo se pausa automáticamente para todos, con botones directos para <strong>🔄 Reemplazar</strong>, <strong>🚫 Descalificar al equipo</strong> o <strong>▶️ Reanudar</strong> (más control manual de pausa).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">🔒 Bloqueo</span>
+              <span><strong>Datos bloqueados una vez admitido:</strong> cuando el organizador ya tiene los datos del jugador dentro del torneo, se bloquea la opción de modificarlos.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/50 bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">🎟️ Navegación</span>
+              <span><strong>Volver a mi torneo sin salirse:</strong> los jugadores pueden visitar el inicio o las reglas usando <strong>🏠 Inicio</strong> y regresar con un clic desde <strong>🎟️ Mi Torneo</strong> o el botón <strong>🔎 Ya estoy inscrito (Volver)</strong>.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.19 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.19</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">📱 Móvil</span>
+              <span><strong>Adaptación completa para celular (iOS y Android):</strong> se corrigió el fallo del fondo blanco en Safari/Chrome móvil, se añadió color oscuro a la barra del navegador (<code>theme-color</code>) y soporte de área segura (<code>viewport-fit=cover</code>).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/50 bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">⚡ Interfaz</span>
+              <span><strong>Header compacto en 1 fila y botones táctiles:</strong> en móvil se ocultan del header los accesos redundantes (Reglas y Versión ya están en el menú ☰), los botones principales ocupan el ancho completo para pulsarlos cómodamente y se evita el zoom automático de iOS al escribir.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.18 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.18</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🛡️ Moderación</span>
+              <span><strong>Bloqueo estricto de equipos incompletos:</strong> tanto al sortear como al crear equipos manuales, el sistema impide formar equipos si falta algún integrante para el formato activo (3vs3, 5vs5, etc.) e indica exactamente cuántos faltan o sobran.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span><strong>Fotos de perfil reales en VS, Victoria y Derrota:</strong> se reemplazaron los muñequitos por las fotos de perfil de Discord de cada integrante (con avatar de iniciales si entran manual), mostrando la <strong>👑 corona del Líder</strong> y animaciones de victoria o derrota.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/50 bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">🏆 Nuevo</span>
+              <span><strong>Podio oficial de equipos con medallas:</strong> al finalizar el torneo (tanto en la pantalla del organizador como en la de cada jugador) se muestra un podio visual de <strong>🥇 1.er Lugar</strong>, <strong>🥈 2.º Lugar</strong> y <strong>🥉 3.er Lugar</strong> con las fotos y coronas de cada equipo.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.17 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.17</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-amber-400/50 bg-amber-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-200">⚡ Ajustado</span>
+              <span><strong>Rareza real de los Easter Eggs:</strong> se bajó la probabilidad de los nombres míticos del server del 25% al <strong>4% por equipo</strong> y con un tope estricto de <strong>máximo 1 Easter Egg por sorteo</strong> para que sean una verdadera sorpresa.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.16 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.16</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span><strong>Nombres de equipo XD &amp; Easter Eggs del server:</strong> al sortear o crear equipos ahora aparecen nuevos nombres graciosos de LoL y, con probabilidad sorpresa, los apodos míticos de Somos Trufas.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.15 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.15</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span><strong>Verificación oficial con Discord (OAuth2):</strong> los jugadores conectan su cuenta real de Discord al inscribirse, mostrando su avatar, su <code>@usuario</code> real y el sello verde <strong>✓ Verificado</strong> en el formulario y en la bandeja del organizador.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span><strong>Navegación con historial (Atrás / Adelante):</strong> nuevos botones <strong>← Atrás</strong> y <strong>→</strong> en la barra superior (también con <code>Alt + ←</code> / <code>Alt + →</code>), botón <strong>← Volver</strong> en Ruletas y Torneo, y accesos directos de navegación dentro del menú lateral.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🔧 Arreglado</span>
+              <span><strong>Menú lateral 100% nítido:</strong> se eliminó la aceleración por transformación que difuminaba el texto del panel lateral y se aclaró el fondo para mantener toda la pantalla nítida al abrirlo.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.14 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-amber-200">v2026.14</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span><strong>Menú lateral desplegable (☰):</strong> todas las herramientas secundarias (control de inscripciones, reemplazos, gestor de ruletas, deshacer/rehacer, audio y Discord) ahora viven organizadas en un panel lateral limpio.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/50 bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">⚡ Mejorado</span>
+              <span><strong>Barra superior minimalista y mejor uso del espacio:</strong> el encabezado pasa a una sola fila despejada, se aprovecha mejor el ancho de pantalla y los botones de <strong>Girar 1+2 / Las 3</strong> ahora están integrados directamente en la vista de Ruletas.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🔧 Arreglado</span>
+              <span>Corrección de la visualización de la <strong>Condición Pre-Pick</strong> en la ficha del jugador y cierre real de la <strong>Liga por Puntos</strong> (ya no muestra fin de torneo antes de cerrar el podio).</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.13 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hexgold/20 pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display text-lg sm:text-xl font-bold text-hexgold">v2026.13</span>
+              <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2.5 py-0.5 text-[11px] font-extrabold text-hexgoldlight">NUEVA</span>
+            </div>
+            <span class="text-xs font-bold text-amber-200/70">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/50 bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🔧 Arreglado</span>
+              <span>Al pulsar <strong>🗑️ Nuevo Torneo</strong>, los jugadores que estaban inscritos salen automáticamente del torneo anterior y regresan al <strong>menú principal</strong> listos para volver a inscribirse (sin quedarse atascados en espera).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span>Nueva ventana de <strong>Notas de Versión (v2026.13)</strong> accesible desde la barra superior para consultar novedades, mejoras y arreglos en cualquier momento.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/50 bg-hexgold/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">⚡ Mejorado</span>
+              <span>Limpieza automática de inscripciones pendientes en tiempo real cuando el organizador inicia un torneo desde cero.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.12 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/15 pb-2">
+            <span class="font-display text-base sm:text-lg font-bold text-hexgoldlight">v2026.12</span>
+            <span class="text-xs font-semibold text-amber-200/60">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/45 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span><strong>Personitas animadas (palitos)</strong> enfrentadas en tu próximo cruce con corona animada 👑 para el Líder y animaciones de Victoria 🏆 y Derrota 💀.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexcyan/45 bg-hexcyan/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-orange-200">✏️ Modificado</span>
+              <span><strong>Rework del Gestor de Ruletas:</strong> diseño más moderno y espacioso con selector integrado para editar tanto <strong>ARAM (3vs3)</strong> como <strong>Grieta (5vs5)</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/45 bg-rose-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🔧 Arreglado</span>
+              <span>Bloqueo estricto del registro de reemplazos cuando el organizador apaga el interruptor <strong>🔄 Reemplazos: OFF</strong>.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.11 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/15 pb-2">
+            <span class="font-display text-base sm:text-lg font-bold text-hexgoldlight">v2026.11</span>
+            <span class="text-xs font-semibold text-amber-200/60">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/45 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span>Apartado <strong>🎡 Ruletas de tu Partida (En Vivo)</strong> y contador de <strong>🪙 Trufas aseguradas / premio final</strong> dentro de la ficha del jugador.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-hexgold/45 bg-hexgold/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">⚡ Mejorado</span>
+              <span>Control automático de <strong>disparidad de Elo (±1 rango o Suplente de Staff)</strong> al reemplazar jugadores para evitar partidas desbalanceadas.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- v2026.10 -->
+        <article class="rounded-2xl border border-amber-200/20 bg-hexbg/65 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/15 pb-2">
+            <span class="font-display text-base sm:text-lg font-bold text-hexgoldlight">v2026.10</span>
+            <span class="text-xs font-semibold text-amber-200/60">Diciembre 2026</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/45 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">✨ Añadido</span>
+              <span>Portal completo para jugadores con bienvenida, pantalla de espera animada, pase de equipo, pantalla final de Victoria/Derrota y Discord obligatorio para Trufas.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/45 bg-rose-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🔧 Arreglado</span>
+              <span>Restaurados los botones de prueba (<strong>+1 / +6</strong>), doble confirmación de <strong>Nuevo Torneo</strong> y <strong>Restaurar por defecto</strong>.</span>
+            </li>
+          </ul>
+        </article>
+
+      
+
       </div>
 
       <!-- Pie -->
@@ -19515,7 +19750,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.S52";
+      const APP_VERSION = "2026.S52-r2";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
@@ -19617,15 +19852,23 @@
       });
       document.getElementById("sidebarGoHomeBtn")?.addEventListener("click", () => {
         closeSidebar();
-        document.getElementById("navHomeBtn")?.click();
+        if (typeof switchMainView === "function") switchMainView("home");
+        else document.getElementById("navHomeBtn")?.click();
       });
       document.getElementById("sidebarGoWheelsBtn")?.addEventListener("click", () => {
         closeSidebar();
-        document.getElementById("navWheelsBtn")?.click();
+        if (typeof switchMainView === "function") switchMainView("wheels");
+        else document.getElementById("navWheelsBtn")?.click();
       });
       document.getElementById("sidebarGoTourBtn")?.addEventListener("click", () => {
         closeSidebar();
-        document.getElementById("navTournamentBtn")?.click();
+        if (typeof switchMainView === "function") switchMainView("tournament");
+        else document.getElementById("navTournamentBtn")?.click();
+      });
+      document.getElementById("sidebarResetTourBtn")?.addEventListener("click", () => {
+        closeSidebar();
+        if (typeof switchMainView === "function") switchMainView("tournament");
+        setTimeout(() => document.getElementById("tourResetBtn")?.click(), 60);
       });
 
       document.addEventListener("keydown", (e) => {
