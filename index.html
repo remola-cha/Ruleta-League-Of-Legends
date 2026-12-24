@@ -8963,6 +8963,8 @@
           registeredPlayers: [],
           discordUsers: {},
           discordAvatars: {},
+          directPins: {},
+          rejectedRegistrations: [],
           paused: false,
           pauseReason: "",
           resetAt: 0,
@@ -9098,13 +9100,15 @@
             activeLeagueMatchId: parsed.tournament.activeLeagueMatchId || "",
             leagueFinalized: Boolean(parsed.tournament.leagueFinalized),
             initialTeamCount: Number(parsed.tournament.initialTeamCount) || (Array.isArray(parsed.tournament.teams) ? parsed.tournament.teams.length : 0),
-            teams: Array.isArray(parsed.tournament.teams) ? parsed.tournament.teams.map(tm => ({ ...tm, hasBenefit: Boolean(tm.hasBenefit) })) : [],
+            teams: Array.isArray(parsed.tournament.teams) ? parsed.tournament.teams.map(tm => ({ ...tm, hasBenefit: Boolean(tm.hasBenefit), players: Array.isArray(tm.players) ? tm.players : [], benefits: Array.isArray(tm.benefits) ? tm.benefits : [] })) : [],
             finalBracket: Array.isArray(parsed.tournament.finalBracket) ? parsed.tournament.finalBracket : [],
             salvationQueue: Array.isArray(parsed.tournament.salvationQueue) ? parsed.tournament.salvationQueue : [],
             waitingTeamId: parsed.tournament.waitingTeamId || "",
             registeredPlayers: Array.isArray(parsed.tournament.registeredPlayers) ? parsed.tournament.registeredPlayers : [],
             discordUsers: (parsed.tournament.discordUsers && typeof parsed.tournament.discordUsers === "object") ? parsed.tournament.discordUsers : {},
             discordAvatars: (parsed.tournament.discordAvatars && typeof parsed.tournament.discordAvatars === "object") ? parsed.tournament.discordAvatars : {},
+            directPins: (parsed.tournament.directPins && typeof parsed.tournament.directPins === "object") ? parsed.tournament.directPins : {},
+            rejectedRegistrations: Array.isArray(parsed.tournament.rejectedRegistrations) ? parsed.tournament.rejectedRegistrations : [],
             paused: Boolean(parsed.tournament.paused),
             pauseReason: String(parsed.tournament.pauseReason || ""),
             resetAt: Number(parsed.tournament.resetAt) || 0,
@@ -9202,8 +9206,6 @@
       if (tourTitle) tourTitle.textContent = isGrieta ? "🏆 TORNEO GRIETA RULETA" : "🏆 TORNEO ARAM RULETA";
 
       const maxSt = getMaxLeagueStructures();
-      const leg = document.getElementById("leagueStructLegend");
-      if (leg) leg.textContent = `🏛️ Estructura +15 (máx ${maxSt})`;
       ["lT1", "lT2"].forEach(p => {
         const lbl = document.getElementById(`${p}StructLabel`);
         if (lbl) lbl.textContent = `🏛️ Estructuras (0–${maxSt})`;
@@ -13551,12 +13553,15 @@
       setTimeout(() => document.getElementById("replaceNewPlayerInput").focus(), 40);
     }
 
-    function closeReplacePlayerModal() {
+    function closeReplacePlayerModal(wasConfirmed = false) {
       const modal = document.getElementById("replacePlayerModal");
       if (!modal) return;
       modal.classList.add("hidden");
       modal.classList.remove("flex");
       replaceModalCtx = null;
+      if (!wasConfirmed && typeof window.TrufasCloudHooks?.onReplacementCancelled === "function") {
+        window.TrufasCloudHooks.onReplacementCancelled();
+      }
     }
 
     function updateReplaceEloWarning() {
@@ -13668,7 +13673,7 @@
       const staffLabel = isStaffSub ? " [🛡️ Staff Suplente — 0 Trufas]" : "";
       t.history.unshift(`🔄 Reemplazo en ${tm.name}: salió ${oldPlayer.name} (${reasonLabel}${note ? `: ${note}` : ""}) → entró ${newName}${staffLabel} (${nowStr})`);
 
-      closeReplacePlayerModal();
+      closeReplacePlayerModal(true);
       renderTournamentUI();
       updateActiveMatchBanner();
       saveState();
@@ -16445,30 +16450,63 @@
           <select id="regEloSelect" class="w-full rounded-xl border border-amber-200/25 bg-hexbg px-3.5 py-2.5 text-sm font-bold text-hexgoldlight outline-none focus:border-emerald-400"></select>
         </div>
         <div>
-          <label class="block text-xs font-extrabold uppercase text-amber-200/80 mb-1.5">Cuenta de Discord verificada * <span class="font-normal normal-case text-amber-200/60">(para entregarte tus Trufas)</span></label>
+          <label class="block text-xs font-extrabold uppercase text-amber-200/80 mb-1.5">Tu cuenta de Discord * <span class="font-normal normal-case text-amber-200/60">(para entregarte tus Trufas)</span></label>
           <input id="regDiscordInput" type="hidden" value="" />
           <input id="regDiscordIdInput" type="hidden" value="" />
 
-          <!-- Estado 1: No conectado -->
+          <!-- Estado 1: Selector Dual (Discord OAuth2 o Acceso Directo con PIN) -->
           <div id="regDiscordUnverifiedBox" class="rounded-2xl border border-indigo-400/45 bg-indigo-950/35 p-3.5 space-y-3">
-            <button id="regConnectDiscordBtn" type="button" class="w-full flex items-center justify-center gap-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] px-4 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-indigo-500/25 transition">
-              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-              </svg>
-              <span>Conectar con Discord (Verificar cuenta)</span>
-            </button>
-            <p id="regDiscordWebviewHint" class="hidden rounded-xl border border-amber-400/50 bg-amber-950/50 px-3 py-2 text-[11px] font-bold text-amber-200 leading-snug">
-              📱 Detectamos que abriste la página desde un navegador interno (WhatsApp/Discord/app). Si el botón azul te da error, abre el enlace en Safari/Chrome o escribe tu usuario manualmente aquí abajo.
-            </p>
-            <div id="regDiscordErrorBanner" class="hidden rounded-xl border border-rose-400/55 bg-rose-950/55 px-3 py-2 text-[11px] font-bold text-rose-100 leading-snug"></div>
-            <div id="regDiscordManualFallback" class="border-t border-indigo-400/25 pt-2.5 space-y-1.5">
-              <p class="text-[11px] font-semibold text-amber-200/85">¿Te da error Discord o prefieres rápido? Escribe tu usuario aquí (Respaldo manual):</p>
-              <input id="regDiscordManualInput" type="text" autocomplete="username" placeholder="Ej: @tu_usuario_discord" class="w-full rounded-xl border border-indigo-400/45 bg-hexbg px-3 py-2 text-sm font-bold text-white outline-none focus:border-hexgold" />
+            <!-- Pestañas de método de acceso -->
+            <div class="grid grid-cols-2 gap-1.5 rounded-xl border border-amber-200/15 bg-hexbg/90 p-1">
+              <button id="regAuthTabDirectBtn" type="button" class="rounded-lg bg-emerald-500/25 border border-emerald-400/60 px-2.5 py-1.5 text-xs font-extrabold text-emerald-100 transition">
+                ⚡ Acceso Directo
+              </button>
+              <button id="regAuthTabOAuthBtn" type="button" class="rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-bold text-indigo-200/80 hover:text-white transition">
+                🔵 Conectar Discord
+              </button>
             </div>
+
+            <!-- Panel A: Acceso Directo (@Discord + PIN 4 dígitos — 100% a prueba de errores) -->
+            <div id="regAuthDirectPanel" class="space-y-2.5">
+              <p class="text-[11px] text-emerald-100/85 leading-snug">
+                ✅ <strong>A prueba de errores:</strong> funciona en cualquier móvil, WhatsApp, Discord o incógnito sin redirecciones.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <div class="sm:col-span-7">
+                  <label class="block text-[10px] font-extrabold uppercase text-indigo-200/85 mb-1">Usuario de Discord *</label>
+                  <input id="regDiscordManualInput" type="text" autocomplete="username" maxlength="36" placeholder="Ej: @tu_usuario" class="w-full rounded-xl border border-indigo-400/45 bg-hexbg px-3 py-2 text-sm font-bold text-white outline-none focus:border-hexgold" />
+                </div>
+                <div class="sm:col-span-5">
+                  <label class="block text-[10px] font-extrabold uppercase text-hexgold/90 mb-1">PIN (4 dígitos) *</label>
+                  <input id="regDirectPinInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="Ej: 1234" class="w-full rounded-xl border border-hexgold/45 bg-hexbg px-3 py-2 text-center text-sm font-extrabold tracking-[0.25em] text-hexgoldlight outline-none focus:border-hexgold" />
+                </div>
+              </div>
+              <p class="text-[10px] text-amber-200/70 leading-snug">
+                🔒 Elige un PIN fácil de recordar (4 números). Te servirá para consultar <strong>Mi Historial</strong> en privado y editar tus datos sin duplicados.
+              </p>
+            </div>
+
+            <!-- Panel B: Discord OAuth2 Oficial -->
+            <div id="regAuthOAuthPanel" class="hidden space-y-2.5">
+              <button id="regConnectDiscordBtn" type="button" class="w-full flex items-center justify-center gap-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] px-4 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-indigo-500/25 transition">
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                </svg>
+                <span>Conectar con Discord (Avatar + ✓)</span>
+              </button>
+              <p id="regDiscordWebviewHint" class="hidden rounded-xl border border-amber-400/50 bg-amber-950/50 px-3 py-2 text-[11px] font-bold text-amber-200 leading-snug">
+                📱 Abriste la web desde un navegador interno (WhatsApp/Discord). Si falla la conexión, usa la pestaña <strong>⚡ Acceso Directo</strong>.
+              </p>
+              <p class="text-[11px] text-indigo-200/80 leading-snug text-center">
+                Importa tu avatar real y sello ✓ Verificado. Si te da algún error, cambia a <strong>⚡ Acceso Directo</strong> arriba.
+              </p>
+            </div>
+
+            <div id="regDiscordErrorBanner" class="hidden rounded-xl border border-rose-400/55 bg-rose-950/55 px-3 py-2 text-[11px] font-bold text-rose-100 leading-snug"></div>
           </div>
 
-          <!-- Estado 2: Verificado -->
-          <div id="regDiscordVerifiedBox" class="hidden flex items-center justify-between gap-3 rounded-2xl border border-emerald-400/55 bg-emerald-950/35 px-3.5 py-2.5">
+          <!-- Estado 2: Verificado con Discord OAuth2 -->
+          <div id="regDiscordVerifiedBox" class="hidden flex items-center justify-between gap-2 rounded-2xl border border-emerald-400/55 bg-emerald-950/35 px-3.5 py-2.5">
             <div class="flex items-center gap-3 min-w-0">
               <img id="regDiscordAvatar" src="" alt="Avatar Discord" class="h-10 w-10 shrink-0 rounded-full border-2 border-emerald-400/70 bg-hexbg object-cover" />
               <div class="min-w-0">
@@ -16479,9 +16517,14 @@
                 <p id="regDiscordUsernameTag" class="truncate text-xs font-bold text-indigo-200">@usuario</p>
               </div>
             </div>
-            <button id="regChangeDiscordBtn" type="button" class="shrink-0 rounded-xl border border-amber-200/25 bg-hexcard px-2.5 py-1.5 text-[11px] font-bold text-amber-100 hover:border-hexgold">
-              Cambiar
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="regSwitchToDirectBtn" type="button" title="Usar Acceso Directo con @Discord + PIN" class="rounded-xl border border-emerald-400/40 bg-emerald-950/60 px-2 py-1.5 text-[11px] font-bold text-emerald-200 hover:border-emerald-300">
+                ⚡ Directo
+              </button>
+              <button id="regChangeDiscordBtn" type="button" class="rounded-xl border border-amber-200/25 bg-hexcard px-2.5 py-1.5 text-[11px] font-bold text-amber-100 hover:border-hexgold">
+                Cambiar
+              </button>
+            </div>
           </div>
         </div>
         <div id="regSubBlock" class="rounded-2xl border border-purple-400/35 bg-purple-950/25 p-3.5 space-y-2.5">
@@ -16602,8 +16645,8 @@
       loginAdmin: (email, pass) => signInWithEmailAndPassword(auth, email, pass),
       logoutAdmin: () => signOut(auth),
       publishTournament: (payload) => isAdminUser ? set(ref(db, "tournament"), sanitizeFirebaseKeys(payload)) : Promise.resolve(),
-      submitRegistration: async (entry, existingId = "") => {
-        if (!canPublicSubmit(Boolean(entry?.isSub))) {
+      submitRegistration: async (entry, existingId = "", isEdit = false) => {
+        if (!isEdit && !canPublicSubmit(Boolean(entry?.isSub))) {
           throw new Error("REGISTRATIONS_CLOSED");
         }
         const safePayload = sanitizeFirebaseKeys(entry);
@@ -16625,8 +16668,83 @@
     const DISCORD_CLIENT_ID = "1584731516536094954";
     const DISCORD_REDIRECT_URI = "https://remola-cha.github.io/Ruleta-League-Of-Legends/";
     const DISCORD_AUTH_STORAGE_KEY = "trufas_verified_discord_v1";
+    const DIRECT_AUTH_STORAGE_KEY = "trufas_direct_access_v1";
     const REG_DRAFT_STORAGE_KEY = "trufas_reg_draft_v1";
     let verifiedDiscordMemory = null;
+    let directAccessMemory = null;
+    let regAuthTab = "direct"; // "direct" | "oauth"
+    let pendingSubRegIdToRemove = "";
+
+    function hashDirectPin(discordHandle, pin) {
+      const cleanU = String(discordHandle || "").trim().replace(/^@+/, "").toLowerCase();
+      const cleanP = String(pin || "").trim();
+      const str = `trufas_pin_v1::${cleanU}::${cleanP}`;
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "p_" + (h >>> 0).toString(16).padStart(8, "0");
+    }
+
+    function getDirectAccessProfile() {
+      if (directAccessMemory && directAccessMemory.username) return directAccessMemory;
+      try {
+        const raw = JSON.parse(localStorage.getItem(DIRECT_AUTH_STORAGE_KEY) || "null");
+        if (raw && raw.username) { directAccessMemory = raw; return raw; }
+      } catch {}
+      try {
+        const rawS = JSON.parse(sessionStorage.getItem(DIRECT_AUTH_STORAGE_KEY) || "null");
+        if (rawS && rawS.username) { directAccessMemory = rawS; return rawS; }
+      } catch {}
+      return null;
+    }
+
+    function setDirectAccessProfile(profile) {
+      directAccessMemory = (profile && profile.username) ? profile : null;
+      try {
+        if (!directAccessMemory) localStorage.removeItem(DIRECT_AUTH_STORAGE_KEY);
+        else localStorage.setItem(DIRECT_AUTH_STORAGE_KEY, JSON.stringify(directAccessMemory));
+      } catch {}
+      try {
+        if (!directAccessMemory) sessionStorage.removeItem(DIRECT_AUTH_STORAGE_KEY);
+        else sessionStorage.setItem(DIRECT_AUTH_STORAGE_KEY, JSON.stringify(directAccessMemory));
+      } catch {}
+    }
+
+    function saveDirectPinToState(discordHandle, pinHash) {
+      const key = String(discordHandle || "").trim().replace(/^@+/, "").toLowerCase();
+      if (!key || !pinHash) return;
+      try {
+        const st = window.TrufasApp?.getState?.();
+        if (st && st.tournament) {
+          if (!st.tournament.directPins || typeof st.tournament.directPins !== "object") {
+            st.tournament.directPins = {};
+          }
+          st.tournament.directPins[key] = pinHash;
+          window.TrufasApp.saveState();
+        }
+      } catch {}
+    }
+
+    function setRegAuthTab(tab) {
+      regAuthTab = tab === "oauth" ? "oauth" : "direct";
+      const directBtn = document.getElementById("regAuthTabDirectBtn");
+      const oauthBtn = document.getElementById("regAuthTabOAuthBtn");
+      const directPanel = document.getElementById("regAuthDirectPanel");
+      const oauthPanel = document.getElementById("regAuthOAuthPanel");
+      if (directBtn && oauthBtn) {
+        if (regAuthTab === "direct") {
+          directBtn.className = "rounded-lg bg-emerald-500/25 border border-emerald-400/60 px-2.5 py-1.5 text-xs font-extrabold text-emerald-100 transition";
+          oauthBtn.className = "rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-bold text-indigo-200/80 hover:text-white transition";
+        } else {
+          oauthBtn.className = "rounded-lg bg-[#5865F2]/35 border border-indigo-400/70 px-2.5 py-1.5 text-xs font-extrabold text-white transition";
+          directBtn.className = "rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-bold text-emerald-200/75 hover:text-white transition";
+        }
+      }
+      if (directPanel) directPanel.classList.toggle("hidden", regAuthTab !== "direct");
+      if (oauthPanel) oauthPanel.classList.toggle("hidden", regAuthTab !== "oauth");
+    }
 
     function isLikelyInAppBrowser() {
       const ua = navigator.userAgent || "";
@@ -16825,16 +16943,17 @@
       const status = document.getElementById("regStatusMsg");
       const errBanner = document.getElementById("regDiscordErrorBanner");
       if (msgKind === "error") {
+        setRegAuthTab("direct");
         if (errBanner) {
           errBanner.textContent = msgText;
           errBanner.classList.remove("hidden");
         }
         if (status) {
-          status.className = "text-xs font-bold text-amber-200";
-          status.textContent = "👇 Escribe tu @usuario de Discord en el campo de respaldo manual y pulsa Enviar inscripción.";
+          status.className = "text-xs font-bold text-emerald-200";
+          status.textContent = "⚡ Cambiado automáticamente a Acceso Directo: escribe tu @Discord y un PIN de 4 dígitos para entrar sin errores.";
         }
         if (manualIn) {
-          manualIn.classList.add("ring-2", "ring-amber-400", "border-amber-400");
+          manualIn.classList.add("ring-2", "ring-emerald-400", "border-emerald-400");
           setTimeout(() => manualIn.focus(), 180);
         }
       } else if (status && msgText) {
@@ -17156,7 +17275,15 @@
 
     window.TrufasCloudHooks = {
       onReplacementConfirmed: () => {
+        if (pendingSubRegIdToRemove) {
+          const rid = pendingSubRegIdToRemove;
+          pendingSubRegIdToRemove = "";
+          cloud.removeRegistration(rid).catch(() => {});
+        }
         autoUnpauseIfResolved();
+      },
+      onReplacementCancelled: () => {
+        pendingSubRegIdToRemove = "";
       }
     };
 
@@ -17412,6 +17539,7 @@
         runnerUpTeam: runnerTeam ? runnerTeam.name : "",
         totalTeams: t.teams.length,
         totalPlayers: players.length,
+        directPins: (t.directPins && typeof t.directPins === "object") ? { ...t.directPins } : {},
         players
       };
     }
@@ -17567,32 +17695,94 @@
         searchWrap?.classList.add("hidden");
 
         let verified = getVerifiedDiscord();
+        let authSourceLabel = verified ? "✓ Discord" : "";
+        if (!verified || !verified.username) {
+          const directProf = getDirectAccessProfile();
+          if (directProf && directProf.username) {
+            verified = { username: directProf.username, direct: true };
+            authSourceLabel = "⚡ Acceso Directo";
+          }
+        }
         if (!verified || !verified.username) {
           try {
             const mineHist = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null");
             if (mineHist && mineHist.discord) {
-              verified = { username: String(mineHist.discord).trim().replace(/^@+/, ""), manual: true };
+              verified = { username: String(mineHist.discord).trim().replace(/^@+/, ""), direct: true };
+              authSourceLabel = "⚡ Sesión Activa";
             }
           } catch {}
         }
         if (!verified || !verified.username) {
           if (footerEl) footerEl.textContent = "Verificación requerida por privacidad";
           bodyEl.innerHTML = `
-            <div class="rounded-2xl border-2 border-indigo-400/50 bg-indigo-950/35 p-6 text-center space-y-4">
-              <p class="text-3xl">🔐</p>
-              <h4 class="font-display text-xl font-bold text-white">Verifica tu cuenta de Discord</h4>
-              <p class="text-xs sm:text-sm text-indigo-100/85 max-w-md mx-auto leading-relaxed">
-                Por privacidad, cada jugador solo puede consultar <strong>su propio historial</strong>. Inicia sesión con Discord para ver tus torneos, victorias, sanciones y Trufas acumuladas.
-              </p>
-              <button id="archiveVerifyDiscordBtn" type="button" class="rounded-xl border border-indigo-300 bg-indigo-500 px-5 py-2.5 text-sm font-extrabold text-white shadow-lg hover:bg-indigo-400">
-                🔗 Verificar con Discord
-              </button>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Opción 1: Acceso Directo con @Discord + PIN -->
+              <div class="rounded-2xl border-2 border-emerald-400/55 bg-emerald-950/30 p-5 space-y-3.5 text-left">
+                <div class="flex items-center gap-2.5">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-xl">⚡</span>
+                  <div>
+                    <h4 class="font-display text-lg font-bold text-emerald-200 leading-tight">Acceso Directo (Sin errores)</h4>
+                    <p class="text-[11px] text-emerald-100/75">Ideal si Discord te da error o entras desde el móvil.</p>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <input id="archiveDirectUserInput" type="text" placeholder="@tu_usuario_discord" class="w-full rounded-xl border border-emerald-400/45 bg-hexbg px-3 py-2 text-sm font-bold text-white outline-none focus:border-hexgold" />
+                  <input id="archiveDirectPinInput" type="tel" inputmode="numeric" maxlength="4" placeholder="Tu PIN de 4 dígitos (Ej: 1234)" class="w-full rounded-xl border border-hexgold/45 bg-hexbg px-3 py-2 text-sm font-extrabold tracking-widest text-hexgoldlight outline-none focus:border-hexgold" />
+                  <p id="archiveDirectErr" class="hidden text-xs font-bold text-rose-300"></p>
+                </div>
+                <button id="archiveDirectUnlockBtn" type="button" class="w-full rounded-xl border border-emerald-400 bg-gradient-to-r from-emerald-500 to-green-400 px-4 py-2.5 text-sm font-extrabold text-hexbg shadow-md hover:brightness-110">
+                  🔓 Ver mi Historial
+                </button>
+              </div>
+
+              <!-- Opción 2: Discord OAuth2 -->
+              <div class="rounded-2xl border-2 border-indigo-400/50 bg-indigo-950/35 p-5 flex flex-col justify-between text-center space-y-4">
+                <div class="space-y-2">
+                  <p class="text-3xl">🔐</p>
+                  <h4 class="font-display text-lg font-bold text-white">Conectar con Discord</h4>
+                  <p class="text-xs text-indigo-100/85 leading-relaxed">
+                    Inicia sesión con tu cuenta oficial de Discord para consultar tus torneos, victorias, sanciones y Trufas acumuladas.
+                  </p>
+                </div>
+                <button id="archiveVerifyDiscordBtn" type="button" class="w-full rounded-xl border border-indigo-300 bg-[#5865F2] px-5 py-2.5 text-sm font-extrabold text-white shadow-lg hover:bg-[#4752C4]">
+                  🔗 Verificar con Discord
+                </button>
+              </div>
             </div>
           `;
           document.getElementById("archiveVerifyDiscordBtn")?.addEventListener("click", () => {
             modal.classList.add("hidden");
             modal.classList.remove("flex");
             startDiscordOAuth({ reopenArchive: true });
+          });
+          document.getElementById("archiveDirectUnlockBtn")?.addEventListener("click", () => {
+            const uRaw = (document.getElementById("archiveDirectUserInput")?.value || "").trim().replace(/^@+/, "");
+            const pRaw = (document.getElementById("archiveDirectPinInput")?.value || "").trim();
+            const errEl = document.getElementById("archiveDirectErr");
+            if (uRaw.length < 2) {
+              if (errEl) { errEl.textContent = "Escribe tu usuario de Discord (mínimo 2 caracteres)."; errEl.classList.remove("hidden"); }
+              return;
+            }
+            if (!/^\d{4}$/.test(pRaw)) {
+              if (errEl) { errEl.textContent = "El PIN debe tener exactamente 4 números (ej: 1234)."; errEl.classList.remove("hidden"); }
+              return;
+            }
+            const uLow = uRaw.toLowerCase();
+            const pinHash = hashDirectPin(uLow, pRaw);
+            // Comprobar PIN registrado en torneo actual o archivo (si existía uno guardado)
+            const stPin = window.TrufasApp?.getState?.();
+            let storedHash = stPin?.tournament?.directPins?.[uLow] || "";
+            if (!storedHash) {
+              for (const archItem of list) {
+                if (archItem?.directPins?.[uLow]) { storedHash = archItem.directPins[uLow]; break; }
+              }
+            }
+            if (storedHash && storedHash !== pinHash) {
+              if (errEl) { errEl.textContent = "❌ PIN incorrecto para @" + uRaw + ". Usa el PIN de 4 dígitos con el que te inscribiste."; errEl.classList.remove("hidden"); }
+              return;
+            }
+            setDirectAccessProfile({ username: uRaw, pinHash, updatedAt: Date.now() });
+            renderArchiveModal();
           });
           return;
         }
@@ -17608,7 +17798,12 @@
         const totalWins = myRecords.reduce((acc, x) => acc + (Number(x.me.wins) || 0), 0);
         const totalSanc = myRecords.reduce((acc, x) => acc + (Number(x.me.sanctions) || 0), 0);
 
-        if (footerEl) footerEl.textContent = `@${verified.username} • ${myRecords.length} torneo${myRecords.length === 1 ? "" : "s"} jugado${myRecords.length === 1 ? "" : "s"}`;
+        if (footerEl) footerEl.innerHTML = `@${esc(verified.username)} (${esc(authSourceLabel || "Verificado")}) • ${myRecords.length} torneo${myRecords.length === 1 ? "" : "s"} <button id="archiveLogoutAccountBtn" type="button" class="ml-2 underline text-amber-300 hover:text-hexgold">Cambiar cuenta</button>`;
+        document.getElementById("archiveLogoutAccountBtn")?.addEventListener("click", () => {
+          setVerifiedDiscord(null);
+          setDirectAccessProfile(null);
+          renderArchiveModal();
+        });
 
         if (!myRecords.length) {
           bodyEl.innerHTML = `<div class="rounded-2xl border border-amber-200/15 bg-hexbg/75 p-8 text-center text-sm text-amber-200/80">Hola <strong>@${esc(verified.username)}</strong>, aún no tienes torneos finalizados registrados en el historial. ¡Cuando termines tu próximo torneo aparecerá aquí!</div>`;
@@ -17795,7 +17990,7 @@
             ${r.avatarUrl ? `<img src="${esc(r.avatarUrl)}" alt="" class="h-9 w-9 shrink-0 rounded-full border border-emerald-400/60 object-cover bg-hexbg" />` : ""}
             <div class="min-w-0">
             <p class="truncate text-sm font-extrabold text-white">${esc(r.name)}</p>
-            <p class="text-[11px] text-amber-200/80">${esc(eloLabel(r.elo))}${r.discord ? ` • <span class="text-indigo-200 font-bold">@${esc(r.discord)}</span>${r.discordVerified ? ` <span title="Cuenta verificada con Discord" class="text-emerald-300 font-extrabold">✓</span>` : ""}` : ""}</p>
+            <p class="text-[11px] text-amber-200/80">${esc(eloLabel(r.elo))}${r.discord ? ` • <span class="text-indigo-200 font-bold">@${esc(r.discord)}</span>${r.discordVerified ? ` <span title="Cuenta verificada con Discord" class="text-emerald-300 font-extrabold">✓</span>` : ` <span title="Inscrito mediante Acceso Directo con PIN" class="rounded bg-amber-500/20 px-1 py-0.5 text-[9px] font-extrabold text-amber-200">⚡ Directo</span>`}` : ""}</p>
             ${subTag}
             </div>
           </div>
@@ -17809,12 +18004,13 @@
       }).join("");
 
       listEl.querySelectorAll("[data-reg-sub]").forEach(btn => {
-        btn.addEventListener("click", async () => {
+        btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-reg-sub");
           const item = latestRegistrations.find(x => x.id === id);
           if (!item) return;
+          if (item.discord && item.directPinHash) saveDirectPinToState(item.discord, item.directPinHash);
           if (openReplacementFromInbox(item)) {
-            await cloud.removeRegistration(id);
+            pendingSubRegIdToRemove = id;
           }
         });
       });
@@ -17826,15 +18022,19 @@
           if (!item) return;
           if (item.discord) saveDiscordUser(item.name, item.discord);
           if (item.avatarUrl) saveDiscordAvatar(item.name, item.avatarUrl);
+          if (item.discord && item.directPinHash) saveDirectPinToState(item.discord, item.directPinHash);
           const nameInput = document.getElementById("quickAddPlayerName");
           const eloSelect = document.getElementById("quickAddPlayerElo");
+          const staffChk = document.getElementById("quickAddPlayerStaff");
           const addBtn = document.getElementById("quickAddPlayerBtn");
           if (nameInput && eloSelect && addBtn) {
             nameInput.value = item.name;
             const normElo = normalizeEloId(item.elo);
             const matchOpt = Array.from(eloSelect.options).find(o => o.value.toLowerCase() === normElo.toLowerCase());
             if (matchOpt) eloSelect.value = matchOpt.value;
+            if (staffChk) staffChk.checked = Boolean(item.isSub && item.subType === "staff_sub");
             addBtn.click();
+            if (staffChk) staffChk.checked = false;
           }
           await cloud.removeRegistration(id);
         });
@@ -17922,7 +18122,8 @@
 
       const st = window.TrufasApp?.getState?.();
       const t = st?.tournament || {};
-      const teams = (Array.isArray(t.teams) ? t.teams : []).filter(tm => !tm.disqualified);
+      const allTeams = Array.isArray(t.teams) ? t.teams : [];
+      const teams = allTeams.filter(tm => !tm.disqualified);
       const regPlayers = Array.isArray(t.registeredPlayers) ? t.registeredPlayers : [];
 
       // Banner de Pausa en tiempo real para todos los jugadores
@@ -17948,7 +18149,7 @@
       let myTeam = null;
       let myPlayerObj = null;
       if (myNameLow) {
-        for (const tm of teams) {
+        for (const tm of allTeams) {
           const found = (tm.players || []).find(p => String(p?.name || p || "").trim().toLowerCase() === myNameLow);
           if (found) { myTeam = tm; myPlayerObj = found; break; }
         }
@@ -17986,7 +18187,7 @@
           rejModal.classList.remove("hidden");
           rejModal.classList.add("flex");
         }
-        applyRoleUI();
+        syncHeaderRegBtnOnly();
       }
 
       // Si ya había sido aceptado en el pool pero el organizador lo quitó de la lista
@@ -18002,7 +18203,7 @@
         if (typeof window.showToast === "function") {
           window.showToast("ℹ️ Fuiste retirado de la lista de espera del torneo. Volviendo al inicio.");
         }
-        applyRoleUI();
+        syncHeaderRegBtnOnly();
       }
 
       // Si el jugador ya salió/fue reemplazado o su equipo fue descalificado, devolverlo limpio al inicio normal
@@ -18016,6 +18217,7 @@
             ? "🚫 Tu equipo fue descalificado del torneo. Volviendo al inicio."
             : "🚪 Ya saliste de este torneo. Volviendo al inicio.");
         }
+        syncHeaderRegBtnOnly();
       }
 
       // Si el torneo ya concluyó y el jugador estaba en Inicio, no mostrar nada de "Volver al torneo"
@@ -18500,58 +18702,6 @@
         }
       }
       if (nextRoundEl) nextRoundEl.textContent = nextLabel;
-      function buildStickmanSvg(side, mood, isLeader, colorHex) {
-        // side: 'blue' (mira derecha) | 'red' (mira izquierda)
-        // mood: 'idle' | 'win' | 'lose'
-        const flip = side === "red" ? 'transform="scale(-1,1) translate(-48,0)"' : "";
-        const crown = isLeader
-          ? `<g class="stickman-crown"><path d="M16 11 L19 4 L24 8 L29 4 L32 11 Z" fill="#ffcc00" stroke="#fff7de" stroke-width="1.2" stroke-linejoin="round"/></g>`
-          : "";
-        if (mood === "win") {
-          return `
-            <svg viewBox="0 0 48 64" class="h-14 w-11 mx-auto overflow-visible stickman-win">
-              ${crown}
-              <g ${flip} stroke="${colorHex}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                <circle cx="24" cy="20" r="6.5" fill="#1d1109"/>
-                <path d="M21.5 21.5 Q24 24 26.5 21.5" stroke-width="1.8"/>
-                <line x1="24" y1="26.5" x2="24" y2="44"/>
-                <polyline points="24,31 14,22 10,16"/>
-                <polyline points="24,31 34,22 38,16"/>
-                <line x1="24" y1="44" x2="16" y2="59"/>
-                <line x1="24" y1="44" x2="32" y2="59"/>
-              </g>
-            </svg>`;
-        }
-        if (mood === "lose") {
-          return `
-            <svg viewBox="0 0 48 64" class="h-14 w-11 mx-auto overflow-visible stickman-lose">
-              ${crown}
-              <g ${flip} stroke="${colorHex}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                <circle cx="24" cy="28" r="6.5" fill="#1d1109"/>
-                <path d="M21.5 31 Q24 28.5 26.5 31" stroke-width="1.8"/>
-                <line x1="24" y1="34.5" x2="24" y2="49"/>
-                <polyline points="24,39 16,46 14,52"/>
-                <polyline points="24,39 32,46 34,52"/>
-                <line x1="24" y1="49" x2="17" y2="60"/>
-                <line x1="24" y1="49" x2="31" y2="60"/>
-              </g>
-            </svg>`;
-        }
-        return `
-          <svg viewBox="0 0 48 64" class="h-14 w-11 mx-auto overflow-visible stickman-idle">
-            ${crown}
-            <g ${flip} stroke="${colorHex}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-              <circle cx="24" cy="21" r="6.5" fill="#1d1109"/>
-              <circle cx="26.5" cy="20" r="1" fill="${colorHex}"/>
-              <line x1="24" y1="27.5" x2="24" y2="45"/>
-              <polyline points="24,32 16,38 14,44"/>
-              <polyline points="24,32 33,35 39,30"/>
-              <line x1="24" y1="45" x2="17" y2="60"/>
-              <line x1="24" y1="45" x2="31" y2="60"/>
-            </g>
-          </svg>`;
-      }
-
       function renderStickmenSquad(teamObj, side, mood) {
         const players = Array.isArray(teamObj?.players) ? teamObj.players : [];
         if (!players.length) {
@@ -18757,8 +18907,36 @@
 
     const ADMIN_ONLY_HEADER_IDS = [
       "headerAdminNavWrap", "sidebarNavSection", "sidebarAdminSection", "spinMatchBtn", "spinAllBtn", "globalUndoBtn",
-      "globalRedoBtn", "copyDiscordBtn", "soundToggleBtn", "openManagerBtn", "copyDiscordBtn", "copyFullRulesDiscordBtn", "copyShortRulesDiscordBtn", "sidebarResetTourBtn"
+      "globalRedoBtn", "copyDiscordBtn", "soundToggleBtn", "openManagerBtn", "copyFullRulesDiscordBtn", "copyShortRulesDiscordBtn", "sidebarResetTourBtn"
     ];
+
+    function computeHasMySession() {
+      if (isAdminUser) return false;
+      let myActiveReg = null;
+      try { myActiveReg = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
+      if (!myActiveReg || !myActiveReg.name) return false;
+      const stRole = window.TrufasApp?.getState?.();
+      const tRole = stRole?.tournament || {};
+      const isTourDoneRole = tRole.mode === "points" ? Boolean(tRole.leagueFinalized && tRole.championTeamId) : Boolean(tRole.championTeamId);
+      const myLowRole = String(myActiveReg.name).trim().toLowerCase();
+      const myTeamRole = (tRole.teams || []).find(tm => (tm.players || []).some(p => String(p?.name || p || "").trim().toLowerCase() === myLowRole));
+      const myDepartedRole = Boolean((tRole.departedPlayers || []).some(d => String(d?.name || "").trim().toLowerCase() === myLowRole));
+      return Boolean(!isTourDoneRole && !myDepartedRole && !(myTeamRole && myTeamRole.disqualified));
+    }
+
+    function syncHeaderRegBtnOnly() {
+      const hasMySession = computeHasMySession();
+      const canRegAny = isAdminUser || hasMySession || registrationOpenRemote || subRegistrationOpenRemote;
+      regBtn.classList.toggle("hidden", !canRegAny);
+      regBtn.disabled = !canRegAny;
+      regBtn.textContent = hasMySession
+        ? "🎟️ Mi Torneo"
+        : ((!registrationOpenRemote && subRegistrationOpenRemote && !isAdminUser) ? "🔄 Reemplazo" : "📝 Inscribirme");
+      if (!canRegAny && regModal && !isEditingMyReg) {
+        regModal.classList.add("hidden");
+        regModal.classList.remove("flex");
+      }
+    }
 
     function applyRoleUI() {
       adminBtn.textContent = isAdminUser ? "🔓 Salir Admin" : "🔐 Admin";
@@ -18773,35 +18951,22 @@
         if (el) el.classList.toggle("hidden", !isAdminUser);
       });
 
-      let myActiveReg = null;
-      try { myActiveReg = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
-      const stRole = window.TrufasApp?.getState?.();
-      const tRole = stRole?.tournament || {};
-      const isTourDoneRole = tRole.mode === "points" ? Boolean(tRole.leagueFinalized && tRole.championTeamId) : Boolean(tRole.championTeamId);
-      const myLowRole = myActiveReg?.name ? String(myActiveReg.name).trim().toLowerCase() : "";
-      const myTeamRole = myLowRole ? (tRole.teams || []).find(tm => (tm.players || []).some(p => String(p?.name || p || "").trim().toLowerCase() === myLowRole)) : null;
-      const myDepartedRole = Boolean(myLowRole && (tRole.departedPlayers || []).some(d => String(d?.name || "").trim().toLowerCase() === myLowRole));
-      const hasMySession = Boolean(!isAdminUser && myActiveReg && myActiveReg.name && !isTourDoneRole && !myDepartedRole && !(myTeamRole && myTeamRole.disqualified));
-      const canRegAny = isAdminUser || hasMySession || registrationOpenRemote || subRegistrationOpenRemote;
-      regBtn.classList.toggle("hidden", !canRegAny);
-      regBtn.disabled = !canRegAny;
-      regBtn.textContent = hasMySession
-        ? "🎟️ Mi Torneo"
-        : ((!registrationOpenRemote && subRegistrationOpenRemote && !isAdminUser) ? "🔄 Reemplazo" : "📝 Inscribirme");
-
-      if (!canRegAny && regModal) {
-        regModal.classList.add("hidden");
-        regModal.classList.remove("flex");
-      }
+      syncHeaderRegBtnOnly();
 
       const allowIds = new Set([
         "homeLogoBtn", "openSidebarBtn", "closeSidebarBtn", "openRulesBtn", "openChangelogBtn",
         "sidebarArchiveQuickBtn", "sidebarRulesQuickBtn", "sidebarChangelogQuickBtn", "cloudRegisterBtn", "cloudAdminBtn",
         "cloudToggleRegOpenBtn", "cloudToggleSubOpenBtn"
       ]);
+      const selfManagedDisabledIds = new Set([
+        "navBackBtn", "navForwardBtn", "globalUndoBtn", "globalRedoBtn", "tourUndoBtn", "tourRedoBtn",
+        "regIsSubCheck", "confirmPublicAbandonBtn", "cloudRegisterBtn"
+      ]);
 
       document.querySelectorAll("button, input, select, textarea").forEach(el => {
-        if (
+        if (selfManagedDisabledIds.has(el.id)) return;
+        const isPublicInteractive = Boolean(
+          allowIds.has(el.id) ||
           el.closest("#trufasAdminModal") ||
           el.closest("#trufasRegModal") ||
           el.closest("#trufasPublicPortal") ||
@@ -18813,18 +18978,20 @@
           el.closest("#adminAlarmOverlayModal") ||
           el.closest("#publicRejectedModal") ||
           el.closest("#changelogModal")
-        ) {
-          el.disabled = false;
+        );
+        if (isAdminUser || isPublicInteractive) {
+          if (el.dataset.roleLocked === "1") {
+            el.disabled = false;
+            delete el.dataset.roleLocked;
+          }
           el.style.opacity = "";
-          return;
+        } else {
+          if (!el.disabled) {
+            el.disabled = true;
+            el.dataset.roleLocked = "1";
+          }
+          el.style.opacity = "0.65";
         }
-        if (allowIds.has(el.id)) {
-          el.disabled = false;
-          el.style.opacity = "";
-          return;
-        }
-        el.disabled = !isAdminUser;
-        el.style.opacity = isAdminUser ? "" : "0.65";
       });
 
       const archLbl = document.getElementById("sidebarArchiveLabel");
@@ -18852,17 +19019,24 @@
       const nameIn = document.getElementById("regNameInput");
       const eloSel = document.getElementById("regEloSelect");
       const discIn = document.getElementById("regDiscordInput");
+      const manualDiscIn = document.getElementById("regDiscordManualInput");
+      const directPinIn = document.getElementById("regDirectPinInput");
       const subChk = document.getElementById("regIsSubCheck");
       const subBox = document.getElementById("regSubFields");
       const subForIn = document.getElementById("regSubForInput");
       const subTypeSel = document.getElementById("regSubTypeSelect");
       const submitBtn = document.getElementById("submitRegBtn");
       const modalTitleEl = regModal?.querySelector("h3");
+      const directProf = getDirectAccessProfile();
 
+      if (directPinIn) {
+        directPinIn.value = "";
+        directPinIn.placeholder = (isEditingMyReg && (mine?.directPinHash || directProf?.pinHash)) ? "•••• (mismo)" : "Ej: 1234";
+      }
       if (isEditingMyReg && mine) {
         if (nameIn) nameIn.value = mine.name || "";
         if (discIn) discIn.value = mine.discord || "";
-        if (manualDiscIn && !getVerifiedDiscord()) manualDiscIn.value = mine.discord || "";
+        if (manualDiscIn && !getVerifiedDiscord()) manualDiscIn.value = mine.discord || directProf?.username || "";
         if (eloSel && mine.elo) eloSel.value = normalizeEloId(mine.elo);
         if (subForIn) subForIn.value = mine.subFor || "";
         if (subTypeSel && mine.subType) subTypeSel.value = mine.subType;
@@ -18876,7 +19050,12 @@
           if (discIn && !discIn.value) discIn.value = mine.discord || "";
           if (manualDiscIn && !manualDiscIn.value && !getVerifiedDiscord()) manualDiscIn.value = mine.discord || "";
           if (eloSel && mine.elo) eloSel.value = normalizeEloId(mine.elo);
+        } else if (manualDiscIn && !manualDiscIn.value && directProf?.username && !getVerifiedDiscord()) {
+          manualDiscIn.value = directProf.username;
         }
+      }
+      if (!getVerifiedDiscord()) {
+        setRegAuthTab("direct");
       }
 
       const subBlockEl = document.getElementById("regSubBlock");
@@ -18899,6 +19078,18 @@
     }
 
     document.getElementById("regConnectDiscordBtn")?.addEventListener("click", () => startDiscordOAuth({ forceConsent: false }));
+    document.getElementById("regAuthTabDirectBtn")?.addEventListener("click", () => setRegAuthTab("direct"));
+    document.getElementById("regAuthTabOAuthBtn")?.addEventListener("click", () => setRegAuthTab("oauth"));
+    document.getElementById("regSwitchToDirectBtn")?.addEventListener("click", () => {
+      const prev = getVerifiedDiscord();
+      setVerifiedDiscord(null);
+      setRegAuthTab("direct");
+      const mIn = document.getElementById("regDiscordManualInput");
+      if (mIn && prev?.username) mIn.value = prev.username;
+    });
+    document.getElementById("regDirectPinInput")?.addEventListener("input", (e) => {
+      e.target.value = String(e.target.value || "").replace(/\D/g, "").slice(0, 4);
+    });
     document.getElementById("regChangeDiscordBtn")?.addEventListener("click", () => {
       setVerifiedDiscord(null);
       startDiscordOAuth({ forceConsent: true });
@@ -18913,6 +19104,7 @@
     });
 
     const handleAppResume = () => {
+      if (isAdminUser) return;
       if (document.visibilityState && document.visibilityState !== "visible") return;
       try {
         if (typeof window.TrufasApp?.loadState === "function") window.TrufasApp.loadState();
@@ -18959,15 +19151,11 @@
     });
 
     regBtn.addEventListener("click", () => {
-      if (!isAdminUser) {
-        let mineNow = null;
-        try { mineNow = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
-        if (mineNow && mineNow.name) {
-          publicBrowsingHome = false;
-          renderPublicPortal();
-          if (typeof window.showToast === "function") window.showToast("🎟️ De vuelta en tu interfaz del torneo.");
-          return;
-        }
+      if (computeHasMySession()) {
+        publicBrowsingHome = false;
+        renderPublicPortal();
+        if (typeof window.showToast === "function") window.showToast("🎟️ De vuelta en tu interfaz del torneo.");
+        return;
       }
       openRegModal(false);
     });
@@ -19080,7 +19268,17 @@
       const myTeam = teams.find(tm => (tm.players || []).some(p => String(p?.name || p || "").trim().toLowerCase() === myNameLow));
       const champTeam = teams.find(tm => tm.id === t.championTeamId);
       if (myTeam && champTeam) {
-        showPublicEndResultModal(champTeam.id === myTeam.id, t.runnerUpTeamId === myTeam.id, myTeam, champTeam);
+        const myP = (myTeam.players || []).find(p => String(p?.name || p || "").trim().toLowerCase() === myNameLow);
+        const rFirst = Math.max(0, Number(t.rewards?.firstPlace ?? 50000));
+        const rSecond = Math.max(0, Number(t.rewards?.secondPlace ?? 25000));
+        const rConsol = Math.max(0, Number(t.rewards?.consolation ?? 10000));
+        const fmtT = (n) => Number(n || 0).toLocaleString("en-US");
+        let trufasTxt = "";
+        if (myP?.isStaffSub) trufasTxt = "0 Trufas (🛡️ Suplente de Staff)";
+        else if (champTeam.id === myTeam.id) trufasTxt = `🥇 ${fmtT(rFirst)} Trufas (1.er Lugar)`;
+        else if (t.runnerUpTeamId === myTeam.id) trufasTxt = `🥈 ${fmtT(rSecond)} Trufas (2.º Lugar)`;
+        else trufasTxt = `🥉 ${fmtT(rConsol)} Trufas (Premio de Consuelo)`;
+        showPublicEndResultModal(champTeam.id === myTeam.id, t.runnerUpTeamId === myTeam.id, myTeam, champTeam, trufasTxt);
       }
     });
 
@@ -19091,17 +19289,12 @@
       if (typeof window.showToast === "function") {
         window.showToast("👋 Has salido del torneo. ¡Nos vemos en el próximo!");
       }
-      renderPublicPortal();
+      applyRoleUI();
     };
     document.getElementById("publicEndGoHomeBtn")?.addEventListener("click", leaveTournamentClean);
     document.getElementById("publicEndExitBtn")?.addEventListener("click", leaveTournamentClean);
     document.getElementById("publicFinishedExitBtn")?.addEventListener("click", leaveTournamentClean);
 
-    const resetMine = () => {
-      publicBrowsingHome = false;
-      try { localStorage.removeItem("trufas_my_registration_v1"); } catch {}
-      applyRoleUI();
-    };
     document.getElementById("publicResetSessionBtn")?.addEventListener("click", () => {
       let mineNow = null;
       try { mineNow = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
@@ -19201,7 +19394,7 @@
     const recoverErr = document.getElementById("publicRecoverError");
     const openRecoverModal = () => {
       if (recoverErr) { recoverErr.classList.add("hidden"); recoverErr.textContent = ""; }
-      const vd = getVerifiedDiscord();
+      const vd = getVerifiedDiscord() || getDirectAccessProfile();
       if (recoverInput) recoverInput.value = vd?.username || "";
       recoverModal?.classList.remove("hidden");
       recoverModal?.classList.add("flex");
@@ -19228,7 +19421,7 @@
         if (recoverErr) { recoverErr.textContent = "Este torneo ya ha finalizado. Espera al próximo torneo."; recoverErr.classList.remove("hidden"); }
         return;
       }
-      const teams = Array.isArray(t.teams) ? t.teams : [];
+      const teams = (Array.isArray(t.teams) ? t.teams : []).filter(tm => !tm.disqualified);
       const regPlayers = Array.isArray(t.registeredPlayers) ? t.registeredPlayers : [];
       const discMap = (t.discordUsers && typeof t.discordUsers === "object") ? t.discordUsers : {};
 
@@ -19292,14 +19485,18 @@
       const name = document.getElementById("regNameInput").value.trim();
       const elo = document.getElementById("regEloSelect").value;
       const verifiedDiscord = getVerifiedDiscord();
+      const directProf = getDirectAccessProfile();
       const manualDisc = (document.getElementById("regDiscordManualInput")?.value || "").trim().replace(/^@+/, "");
-      const discord = (verifiedDiscord?.username || manualDisc || document.getElementById("regDiscordInput").value || "").trim().replace(/^@+/, "");
-      const cleanManualSlug = manualDisc ? manualDisc.toLowerCase().replace(/[^a-z0-9_-]/g, "") : "";
-      const discordId = String(verifiedDiscord?.id || document.getElementById("regDiscordIdInput")?.value || (manualDisc ? `manual_${cleanManualSlug || Date.now()}` : "")).trim();
+      const directPinRaw = (document.getElementById("regDirectPinInput")?.value || "").trim();
+      const isOAuthFlow = Boolean(verifiedDiscord && verifiedDiscord.id);
+      const discord = (isOAuthFlow ? verifiedDiscord.username : (manualDisc || document.getElementById("regDiscordInput").value || "")).trim().replace(/^@+/, "");
       const isSub = !!document.getElementById("regIsSubCheck")?.checked;
       const subFor = (document.getElementById("regSubForInput")?.value || "").trim();
       const subType = document.getElementById("regSubTypeSelect")?.value || "player_sub";
       const status = document.getElementById("regStatusMsg");
+
+      let prevMine = null;
+      try { prevMine = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
 
       if (name.length < 2) {
         status.className = "text-xs font-bold text-rose-300";
@@ -19308,10 +19505,33 @@
       }
       if (!discord || discord.length < 2) {
         status.className = "text-xs font-bold text-rose-300";
-        status.textContent = "Conecta tu Discord o escribe tu usuario manualmente en el campo de respaldo.";
+        status.textContent = "Escribe tu usuario de Discord en Acceso Directo o conéctalo con el botón de Discord.";
         return;
       }
-      if (!canPublicSubmit(isSub)) {
+
+      let directPinHash = "";
+      if (!isOAuthFlow) {
+        const prevPinHash = (prevMine?.discord?.toLowerCase() === discord.toLowerCase() && prevMine?.directPinHash)
+          ? prevMine.directPinHash
+          : ((directProf?.username?.toLowerCase() === discord.toLowerCase() && directProf?.pinHash) ? directProf.pinHash : "");
+        if (directPinRaw) {
+          if (!/^\d{4}$/.test(directPinRaw)) {
+            status.className = "text-xs font-bold text-rose-300";
+            status.textContent = "El PIN de Acceso Directo debe tener exactamente 4 números (ej: 1234).";
+            return;
+          }
+          directPinHash = hashDirectPin(discord, directPinRaw);
+        } else if (prevPinHash) {
+          directPinHash = prevPinHash;
+        } else {
+          status.className = "text-xs font-bold text-rose-300";
+          status.textContent = "Elige un PIN de 4 dígitos (ej: 1234) para proteger tu acceso directo y tu historial.";
+          document.getElementById("regDirectPinInput")?.focus();
+          return;
+        }
+      }
+
+      if (!isEditingMyReg && !canPublicSubmit(isSub)) {
         status.className = "text-xs font-bold text-rose-300";
         status.textContent = isSub
           ? "El registro de reemplazos está cerrado."
@@ -19319,8 +19539,10 @@
         return;
       }
 
-      let prevMine = null;
-      try { prevMine = JSON.parse(localStorage.getItem("trufas_my_registration_v1") || "null"); } catch {}
+      const cleanManualSlug = discord.toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      const discordId = isOAuthFlow
+        ? String(verifiedDiscord.id).trim()
+        : `direct_${cleanManualSlug || Date.now()}`;
       const existingRegId = (isEditingMyReg && prevMine?.id) ? prevMine.id : "";
 
       status.className = "text-xs font-bold text-amber-200";
@@ -19331,15 +19553,20 @@
           elo: normalizeEloId(elo),
           discord,
           discordId,
-          avatarUrl: verifiedDiscord?.avatarUrl || "",
-          discordVerified: Boolean(verifiedDiscord && verifiedDiscord.id),
+          avatarUrl: isOAuthFlow ? (verifiedDiscord.avatarUrl || "") : "",
+          discordVerified: isOAuthFlow,
+          authMethod: isOAuthFlow ? "discord_oauth" : "direct",
+          directPinHash: isOAuthFlow ? "" : directPinHash,
           isSub,
           subFor,
           subType,
-          createdAt: Date.now(),
+          createdAt: (isEditingMyReg && prevMine?.createdAt) ? prevMine.createdAt : Date.now(),
           updatedAt: isEditingMyReg ? Date.now() : 0
         };
-        const pushedRef = await cloud.submitRegistration(regPayload, existingRegId);
+        const pushedRef = await cloud.submitRegistration(regPayload, existingRegId, isEditingMyReg);
+        if (!isOAuthFlow) {
+          setDirectAccessProfile({ username: discord, pinHash: directPinHash, updatedAt: Date.now() });
+        }
         // Si existía un registro viejo con otro ID distinto al determinista, limpiarlo para evitar duplicados
         if (prevMine?.id && pushedRef?.key && prevMine.id !== pushedRef.key) {
           cloud.removeRegistration(prevMine.id).catch(() => {});
@@ -19355,12 +19582,13 @@
         document.getElementById("regNameInput").value = "";
         document.getElementById("regDiscordInput").value = "";
         if (document.getElementById("regDiscordManualInput")) document.getElementById("regDiscordManualInput").value = "";
+        if (document.getElementById("regDirectPinInput")) document.getElementById("regDirectPinInput").value = "";
         if (document.getElementById("regSubForInput")) document.getElementById("regSubForInput").value = "";
         setTimeout(() => {
           regModal.classList.add("hidden");
           regModal.classList.remove("flex");
-          renderPublicPortal();
-        }, 450);
+          applyRoleUI();
+        }, 420);
       } catch (err) {
         status.className = "text-xs font-bold text-rose-300";
         status.textContent = "No se pudo enviar (verifica si las inscripciones están abiertas).";
@@ -19383,6 +19611,8 @@
       try { current = JSON.parse(localStorage.getItem(activeKey) || "{}"); } catch {}
       current.registrationOpen = nextRegOpen;
       current.subRegistrationOpen = nextSubOpen;
+      current.archive = loadArchiveList();
+      current.gameMode = window.TrufasApp?.getGameMode?.() || "aram";
       origSetItem(activeKey, JSON.stringify(current));
       try {
         await cloud.publishTournament(current);
@@ -19511,7 +19741,7 @@
         if (!curMine || String(curMine.id || "") !== targetId) return;
         const nLow = String(curMine.name || "").trim().toLowerCase();
         const inPoolNow = (tNow.registeredPlayers || []).some(p => String(p?.name || "").trim().toLowerCase() === nLow);
-        const inTeamNow = (tNow.teams || []).some(tm => (tm.players || []).some(p => String(p || "").trim().toLowerCase() === nLow));
+        const inTeamNow = (tNow.teams || []).some(tm => (tm.players || []).some(p => String(p?.name || p || "").trim().toLowerCase() === nLow));
         if (inPoolNow || inTeamNow) return;
         try { localStorage.removeItem("trufas_my_registration_v1"); } catch {}
         publicBrowsingHome = false;
@@ -19787,6 +20017,14 @@
             <span class="text-xs font-bold text-amber-200/70">Semana del 21 al 27 Dic 2026</span>
           </div>
           <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/55 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">⚡ Acceso Directo</span>
+              <span><strong>Acceso alternativo a prueba de errores (<code>@Discord</code> + PIN de 4 dígitos):</strong> ahora todos los jugadores pueden inscribirse, editar sus datos, recuperar ficha y consultar <strong>Mi Historial</strong> en privado con su usuario de Discord + PIN de 4 dígitos (sin redirecciones ni bloqueos en móvil/WhatsApp/incógnito), manteniendo además la opción oficial de conectar con Discord (avatar + ✓).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-amber-300/55 bg-amber-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-hexgoldlight">🛠️ Auditoría</span>
+              <span><strong>Corrección integral tras auditoría completa:</strong> arreglado el botón <strong>✏️ Corregir mis datos</strong> (fallo de variable en <code>openRegModal</code> y permiso de edición aun con inscripciones cerradas), corregidas las falsas expulsiones en reemplazos y al entrar a un equipo, detección real de equipos descalificados, preservación del archivo/modo al alternar banderas Admin, sincronización de rol <strong>🛡️ Staff</strong> al aceptar desde bandeja y protección de inputs del Admin al hacer Alt-Tab.</span>
+            </li>
             <li class="flex items-start gap-2.5">
               <span class="shrink-0 rounded-md border border-indigo-400/55 bg-indigo-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-indigo-200">🔗 Discord Fix</span>
               <span><strong>Verificación de Discord blindada para todos los navegadores y móviles:</strong> migrado a la URL oficial <code>discord.com/oauth2/authorize</code> + API <code>v10</code> con reintentos automáticos y respaldo de dominio, corregido fallo en cuentas sin avatar personalizado, soporte en modo incógnito/navegadores internos (WhatsApp/Discord/iOS), captura real de errores OAuth con salto directo al respaldo manual y arreglado el botón de verificación en <strong>Mi Historial</strong>.</span>
@@ -20136,7 +20374,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.S52-r4";
+      const APP_VERSION = "2026.S52-r5";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
