@@ -920,6 +920,19 @@
       #v37MyTurnBar { left: 50%; right: auto; transform: translateX(-50%); bottom: 18px; max-width: 92vw; }
     }
 
+    /* v41 · beneficio con dueño visible + podio / pantallas finales */
+    #publicBenefitSlot.v37-ben-own { border-color: #22C55E !important; background-color: rgba(34, 197, 94, 0.14) !important; }
+    #publicBenefitSlot.v37-ben-rival { border-color: #E11D48 !important; background-color: rgba(225, 29, 72, 0.13) !important; }
+    #publicBenefitSlot.v37-ben-own #publicBenefitSlotLabel { background: #059669 !important; color: #FFFFFF !important; border-color: #065F46 !important; }
+    #publicBenefitSlot.v37-ben-rival #publicBenefitSlotLabel { background: #E11D48 !important; color: #FFFFFF !important; border-color: #9F1239 !important; }
+    @keyframes v41PedestalRise { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+    .v41-pedestal { animation: v41PedestalRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .v41-trophy-medallion {
+      border-radius: 9999px !important;
+      background: radial-gradient(circle at 35% 30%, #FFF3C4 0%, #FFC621 55%, #B45309 100%) !important;
+      box-shadow: 0 0 44px rgba(255, 198, 33, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.6) !important;
+    }
+
   </style>
   <script>
     (function initTrufasErrorReporting() {
@@ -1344,8 +1357,8 @@
             <span class="inline-block rounded-lg bg-hexcyan/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-hexcyan">2. Misión (En Partida)</span>
             <p id="publicWheel2Text" class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-relaxed">Sin girar aún...</p>
           </div>
-          <div class="rounded-2xl border border-emerald-400/35 bg-hexbg/85 p-4 space-y-1.5">
-            <span class="inline-block rounded-lg bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-emerald-300">3. Beneficio</span>
+          <div id="publicBenefitSlot" class="rounded-2xl border border-emerald-400/35 bg-hexbg/85 p-4 space-y-1.5">
+            <span id="publicBenefitSlotLabel" class="inline-block rounded-lg bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-emerald-300">3. Beneficio</span>
             <p id="publicWheel3Text" class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-relaxed">Ninguno aún...</p>
           </div>
         </div>
@@ -2690,13 +2703,13 @@
   <!-- ========================================================= -->
   <div id="championCelebrationModal" role="dialog" aria-modal="true" class="modal-backdrop-in fixed inset-0 z-[80] hidden items-center justify-center bg-black/88 p-4 backdrop-blur-md overflow-y-auto">
     <canvas id="celebrationConfettiCanvas" class="pointer-events-none fixed inset-0 z-0 h-full w-full"></canvas>
-    <div class="modal-pop-in relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[2rem] border-2 border-hexgold bg-gradient-to-b from-[#2f1a0d]/95 via-hexpanel/98 to-[#120a05]/98 p-6 sm:p-9 text-center shadow-[0_0_80px_rgba(255,204,0,0.35)] space-y-6">
+    <div class="modal-pop-in v41-champion-card relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[2rem] border-2 border-hexgold bg-gradient-to-b from-[#2f1a0d]/95 via-hexpanel/98 to-[#120a05]/98 p-6 sm:p-9 text-center shadow-[0_0_80px_rgba(255,204,0,0.35)] space-y-6">
       <!-- Botón cerrar arriba -->
       <button id="closeCelebrationTopBtn" class="absolute right-5 top-5 rounded-xl border border-amber-200/25 bg-hexcard/90 px-3.5 py-1.5 text-sm font-bold text-amber-100 hover:border-hexgold">✕</button>
 
       <!-- Trofeo animado -->
       <div class="flex flex-col items-center gap-3">
-        <div class="animate-trophy-float flex h-24 w-24 items-center justify-center rounded-3xl border-2 border-hexgold/70 bg-gradient-to-br from-hexgold/30 via-amber-500/20 to-hexbg text-6xl shadow-[0_0_40px_rgba(255,204,0,0.45)]">
+        <div class="animate-trophy-float v41-trophy-medallion flex h-24 w-24 items-center justify-center rounded-full border-2 border-hexgold/70 bg-gradient-to-br from-hexgold/30 via-amber-500/20 to-hexbg text-6xl shadow-[0_0_40px_rgba(255,204,0,0.45)]">
           🏆
         </div>
         <span class="rounded-full border border-hexgold/60 bg-hexgold/15 px-4 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-hexgoldlight">
@@ -2724,10 +2737,11 @@
       </div>
 
       <!-- Acciones post-festejo -->
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-2">
-        <button id="celebrationGoRewardsBtn" class="btn-trufa-primary rounded-2xl py-3.5 px-5 font-display text-base font-bold">
+      <div class="flex flex-col gap-3 pt-2">
+        <button id="celebrationGoRewardsBtn" class="btn-trufa-primary w-full rounded-2xl py-3.5 px-5 font-display text-base font-bold">
           🪙 Ir a Trufas y Exportar Resultados
         </button>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <button id="celebrationCopyDiscordBtn" class="rounded-2xl border-2 border-indigo-400/70 bg-indigo-500/25 py-3.5 px-5 font-display text-base font-bold text-indigo-100 hover:bg-indigo-500/40">
           📋 Copiar Resultados para Discord
         </button>
@@ -2737,6 +2751,7 @@
         <button id="celebrationCloseBtn" class="rounded-2xl border border-amber-200/25 bg-hexbg/90 py-3 px-5 font-display text-base font-bold text-amber-100 hover:border-hexgold/60">
           Continuar en el Torneo
         </button>
+        </div>
       </div>
     </div>
   </div>
@@ -10336,11 +10351,14 @@
         ? [byRank[2], byRank[1], byRank[3]].filter(Boolean)
         : [byRank[2], byRank[1]].filter(Boolean);
 
+      const standingsByIdV41 = new Map();
+      try { (computeLeagueStandings() || []).forEach(r => standingsByIdV41.set(r.teamId, r)); } catch (e) {}
+
       return `
-        <div class="rounded-2xl border border-hexgold/35 bg-hexbg/80 p-4 sm:p-5 space-y-3">
+        <div class="rounded-3xl border border-hexgold/35 bg-hexbg/80 p-4 sm:p-5 space-y-3">
           <p class="text-xs font-extrabold uppercase tracking-widest text-hexgold text-center">🏆 PODIO OFICIAL DEL TORNEO</p>
-          <div class="grid grid-cols-1 ${slots.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"} gap-3 items-end pt-2">
-            ${slots.map(slot => {
+          <div class="flex items-end justify-center gap-3 pt-2">
+            ${slots.map((slot, idx) => {
               const isFirst = slot.rank === 1;
               const isSecond = slot.rank === 2;
               const isMine = highlightTeamId && slot.team.id === highlightTeamId;
@@ -10349,10 +10367,14 @@
                 : (isSecond
                     ? "border-slate-300/60 bg-gradient-to-b from-slate-400/20 via-hexpanel to-hexbg"
                     : "border-amber-600/60 bg-gradient-to-b from-amber-700/20 via-hexpanel to-hexbg");
-              const pedestalH = isFirst ? "sm:min-h-[195px]" : (isSecond ? "sm:min-h-[168px]" : "sm:min-h-[148px]");
+              const pedestalMinH = isFirst ? 232 : (isSecond ? 168 : 138);
               const pedestalBar = isFirst
                 ? "bg-gradient-to-r from-amber-500 via-hexgold to-amber-500 text-hexbg"
                 : (isSecond ? "bg-gradient-to-r from-slate-400 via-slate-200 to-slate-400 text-slate-950" : "bg-gradient-to-r from-amber-700 via-amber-500 to-amber-700 text-amber-50");
+              const stRow = standingsByIdV41.get(slot.team.id);
+              const metaText = stRow && (stRow.points > 0 || stRow.wins > 0 || stRow.losses > 0)
+                ? `${stRow.points} pts · ${stRow.wins}V-${stRow.losses}D`
+                : (slot.team.wins ? `${slot.team.wins} victorias` : "");
               const avatars = (slot.team.players || []).map((p, i) =>
                 buildAvatarTileHtml(p, {
                   size: "sm",
@@ -10362,19 +10384,17 @@
                 })
               ).join("");
               return `
-                <div class="flex flex-col justify-between rounded-2xl border-2 ${borderCls} ${pedestalH} overflow-hidden ${isMine ? "ring-2 ring-emerald-400/80" : ""}">
-                  <div class="p-3.5 space-y-2.5 text-center">
-                    <div class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-hexbg/80 px-2.5 py-0.5 text-[11px] font-extrabold text-white">
-                      <span class="text-base">${slot.medal}</span>
-                      <span>${slot.label}</span>
-                    </div>
-                    <p class="font-display text-base sm:text-lg font-bold ${isFirst ? "text-hexgold" : "text-white"} truncate" title="${escapeHtml(slot.team.name)}">${escapeHtml(slot.team.name)}</p>
-                    <div class="flex flex-wrap items-start justify-center gap-2 pt-2">
+                <div class="v41-pedestal flex w-full max-w-[250px] flex-1 flex-col justify-between overflow-hidden rounded-2xl border-2 ${borderCls} ${isMine ? "ring-2 ring-emerald-400/80" : ""}" style="min-height:${pedestalMinH}px;animation-delay:${idx * 140}ms">
+                  <div class="space-y-2 p-3.5 text-center">
+                    <div class="text-3xl leading-none">${slot.medal}</div>
+                    <p class="font-display text-base font-bold uppercase leading-tight sm:text-lg ${isFirst ? "text-hexgold" : "text-white"}">${escapeHtml(slot.team.name)}</p>
+                    ${metaText ? `<p class="text-[11px] font-extrabold text-amber-200/85">${escapeHtml(metaText)}</p>` : ""}
+                    <div class="flex flex-wrap items-start justify-center gap-2 pt-1.5">
                       ${avatars}
                     </div>
                   </div>
-                  <div class="${pedestalBar} py-1.5 text-center font-display text-xs font-extrabold tracking-widest uppercase">
-                    ${slot.medal} PUESTO #${slot.rank}
+                  <div class="${pedestalBar} py-2 text-center font-display text-xs font-extrabold uppercase tracking-widest">
+                    Puesto #${slot.rank}
                   </div>
                 </div>
               `;
@@ -11458,7 +11478,7 @@
           if (noBen) {
             assignHint.textContent = "🚫 Cruce de Eliminatoria / En Espera: no se otorgan beneficios en esta partida.";
           } else {
-            assignHint.textContent = "🎁 Beneficio OPCIONAL — El equipo puede aceptarlo o rechazarlo libremente:";
+            assignHint.textContent = "🎁 Beneficio OPCIONAL — Aceptar para un equipo = ese equipo se lo impone al rival. Cada jugador lo verá con el cartel de su equipo:";
             [t1, t2].filter(Boolean).forEach((tm, idx) => {
               const rosterNames = (tm.players || []).map(p => p.name || p).join(", ");
               const btn = document.createElement("button");
@@ -19491,14 +19511,33 @@
       }
       if (w3El) {
         const myBens = Array.isArray(myTeam.benefits) ? myTeam.benefits : [];
+        const rivalTeamForBen = isInActiveMatch ? (isT1Active ? activeT2 : activeT1) : null;
+        const rivalBens = rivalTeamForBen && Array.isArray(rivalTeamForBen.benefits) ? rivalTeamForBen.benefits : [];
+        const benTextOf = arr => arr.map(b => typeof b === "string" ? b : (b.text || b.title || "")).filter(Boolean).join(" • ");
+        const benLabelEl = document.getElementById("publicBenefitSlotLabel");
+        const benSlotEl = document.getElementById("publicBenefitSlot");
+        const setBenSlot = (label, mode) => {
+          if (benLabelEl) benLabelEl.textContent = label;
+          if (benSlotEl) {
+            benSlotEl.classList.toggle("v37-ben-own", mode === "own");
+            benSlotEl.classList.toggle("v37-ben-rival", mode === "rival");
+          }
+        };
         if (myBens.length) {
-          w3El.textContent = `Tuyo (${myTeam.name}): ${myBens.map(b => typeof b === "string" ? b : (b.text || b.title || "")).join(" • ")}`;
+          w3El.textContent = `Beneficio de tu equipo contra ${rivalTeamForBen ? rivalTeamForBen.name : "el rival"}: ${benTextOf(myBens)}`;
+          setBenSlot("3. Beneficio · Tuyo", "own");
+        } else if (isInActiveMatch && rivalBens.length) {
+          w3El.textContent = `Lo impuso ${rivalTeamForBen.name}: ${benTextOf(rivalBens)}`;
+          setBenSlot("⚠️ Beneficio rival · Contra ti", "rival");
         } else if (isInActiveMatch && w3Winners.length) {
-          w3El.textContent = w3Winners.join(" • ");
+          w3El.textContent = `Pendiente de aceptación: ${w3Winners.join(" • ")}`;
+          setBenSlot("3. Beneficio · Pendiente", "none");
         } else if (hasLiveStageMatch) {
           w3El.textContent = `Tu equipo (${myTeam.name}) no tiene beneficios activos por el momento.`;
+          setBenSlot("3. Beneficio", "none");
         } else {
           w3El.textContent = "Sin beneficio activo por el momento.";
+          setBenSlot("3. Beneficio", "none");
         }
       }
 
@@ -20137,14 +20176,14 @@
         if (msg) msg.textContent = "¡Increíble torneo! Dominasteis las partidas y os lleváis el primer lugar. Tus Trufas quedarán registradas con tu usuario de Discord.";
         if (boxLabel) boxLabel.textContent = "Integrantes Campeones";
       } else {
-        card.className = "modal-pop-in relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-[2rem] border-2 border-hexcyan/70 bg-gradient-to-b from-[#251314]/95 via-hexpanel/98 to-[#120a05]/98 p-6 sm:p-8 text-center shadow-[0_0_60px_rgba(251,146,60,0.25)] space-y-5";
+        card.className = "modal-pop-in relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-[2rem] border-2 border-sky-300/70 bg-gradient-to-b from-[#17293d]/95 via-hexpanel/98 to-[#120a05]/98 p-6 sm:p-8 text-center shadow-[0_0_60px_rgba(56,189,248,0.22)] space-y-5";
         if (iconWrap) {
-          iconWrap.className = "animate-trophy-float flex h-24 w-24 items-center justify-center rounded-3xl border-2 border-hexcyan/70 bg-hexcyan/15 text-6xl shadow-[0_0_30px_rgba(251,146,60,0.3)]";
+          iconWrap.className = "animate-trophy-float flex h-24 w-24 items-center justify-center rounded-full border-2 border-sky-400/70 bg-sky-500/15 text-6xl shadow-[0_0_30px_rgba(56,189,248,0.3)]";
           iconWrap.textContent = isRunnerUp ? "🥈" : "💪";
         }
         if (tag) tag.textContent = isRunnerUp ? "SOMOS TRUFAS • 2.º LUGAR" : "SOMOS TRUFAS • FIN DEL TORNEO";
         if (headline) {
-          headline.className = "font-display text-3xl sm:text-5xl font-bold tracking-wide text-orange-200";
+          headline.className = "font-display text-3xl sm:text-5xl font-bold tracking-wide text-sky-200";
           headline.textContent = isRunnerUp ? "¡CASI LA COPA, GG!" : "¡BUEN INTENTO, EQUIPO!";
         }
         if (teamLine) teamLine.textContent = `🏆 Ganador del torneo: ${champTeam.name}`;
@@ -20157,7 +20196,7 @@
       }
 
       if (msg && trufasText) {
-        msg.innerHTML = `${esc(msg.textContent)}<br/><span class="mt-2 inline-block rounded-xl border border-hexgold/55 bg-hexgold/15 px-4 py-1.5 text-sm sm:text-base font-extrabold text-hexgoldlight">🪙 Premio ganado: ${esc(trufasText)}</span>`;
+        msg.innerHTML = `${esc(msg.textContent)}<br/><span class="mt-3 inline-flex items-center gap-2 rounded-2xl border-2 border-hexgold/60 bg-hexgold/20 px-5 py-2.5 font-display text-lg font-extrabold text-hexgoldlight shadow-[0_0_24px_rgba(255,204,0,0.25)] sm:text-xl">🪙 Premio ganado: ${esc(trufasText)}</span>`;
       }
       const listTeam = isWinner ? champTeam : myTeam;
       const myMood = isWinner ? "win" : "lose";
@@ -20972,6 +21011,10 @@
           </div>
           <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
             <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/60 bg-rose-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🏆 Final v41</span>
+              <span><strong>Beneficio con dueño y pantallas finales renovadas:</strong> en tu portal verás si el beneficio es tuyo, del rival contra ti o sigue pendiente; y el podio ahora se levanta en pedestales (1.º centro, puntos y récord), con campeón y jugador (victoria/derrota) rediseñados en ambos temas.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
               <span class="shrink-0 rounded-md border border-fuchsia-400/60 bg-fuchsia-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-fuchsia-200">🎡 Misiones v40</span>
               <span><strong>Más opciones, sin desbalancear:</strong> Misiones ARAM 18→30 y Grieta 20→32; Beneficios 10→18 por modo. Carreras simétricas para ambos equipos y efectos cortos con tope de minutos; las opciones nuevas llegan solas a tus listas guardadas sin borrar tus ediciones del Gestor.</span>
             </li>
@@ -21364,7 +21407,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.S52-r11";
+      const APP_VERSION = "2026.S52-r12";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
