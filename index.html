@@ -19838,7 +19838,9 @@
       const allowIds = new Set([
         "homeLogoBtn", "openSidebarBtn", "closeSidebarBtn", "openRulesBtn", "openChangelogBtn",
         "sidebarArchiveQuickBtn", "sidebarRulesQuickBtn", "sidebarChangelogQuickBtn", "cloudRegisterBtn", "cloudAdminBtn",
-        "cloudToggleRegOpenBtn", "cloudToggleSubOpenBtn"
+        "cloudToggleRegOpenBtn", "cloudToggleSubOpenBtn",
+        "themeToggleBtn", "settingsOpenBtn", "sidebarSettingsBtn", "sidebarThemeBtn",
+        "v36BottomHomeBtn", "v36BottomWheelsBtn", "v36BottomTourBtn", "v36BottomMenuBtn", "v37MyTurnBar"
       ]);
       const selfManagedDisabledIds = new Set([
         "navBackBtn", "navForwardBtn", "globalUndoBtn", "globalRedoBtn", "tourUndoBtn", "tourRedoBtn",
@@ -19859,6 +19861,7 @@
           el.closest("#tournamentArchiveModal") ||
           el.closest("#adminAlarmOverlayModal") ||
           el.closest("#publicRejectedModal") ||
+          el.closest("#settingsModal") ||
           el.closest("#changelogModal")
         );
         if (isAdminUser || isPublicInteractive) {
@@ -20912,6 +20915,10 @@
           </div>
           <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
             <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/60 bg-emerald-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">📱 Móvil v39</span>
+              <span><strong>Botones móviles activos para jugadores:</strong> corregido el bloqueo por rol que dejaba semitransparentes y sin responder el conmutador de tema, Ajustes y la barra inferior en el teléfono. Ahora funcionan en modo jugador; en escritorio el bloqueo de controles de admin sigue igual.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
               <span class="shrink-0 rounded-md border border-rose-400/60 bg-rose-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🛠️ Contraste v38</span>
               <span><strong>Tema claro sin letras perdidas:</strong> el panel de Partida Activa y todos los degradados con nombre de color ahora se pintan en claro, con KDA visible, botones de victoria sólidos y cobertura de texto para todas las familias (cyan, teal, slate…), además de navigation móvil directa y aviso si la conexión en vivo no arranca en tu navegador.</span>
             </li>
@@ -21296,7 +21303,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.S52-r9";
+      const APP_VERSION = "2026.S52-r10";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
