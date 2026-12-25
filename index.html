@@ -532,6 +532,161 @@
       visibility: visible;
     }
 
+    /* ===== v36 · TRUFA PREMIUM ARCADE (capa visual global) ===== */
+    body {
+      -webkit-tap-highlight-color: transparent;
+      background-image:
+        radial-gradient(circle at 12% -4%, rgba(255, 166, 0, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(255, 204, 0, 0.13) 0%, transparent 40%),
+        radial-gradient(circle at 50% 115%, rgba(180, 83, 9, 0.16) 0%, transparent 55%),
+        linear-gradient(180deg, #170c06 0%, #120a05 48%, #0b0502 100%);
+    }
+    h1, h2, h3 { text-wrap: balance; }
+    .font-display { letter-spacing: 0.012em; }
+    :focus-visible {
+      outline: 2px solid #ffcc00;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: rgba(18, 10, 5, 0.6); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #8a5a24, #4a2a12);
+      border-radius: 9999px;
+      border: 2px solid rgba(18, 10, 5, 0.7);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ffcc00, #b45309); }
+
+    .trufa-header {
+      border-bottom: 1px solid rgba(255, 204, 0, 0.18);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 247, 222, 0.05);
+    }
+    .hex-border, .hex-border-cyan, .hex-border-emerald {
+      background-image: linear-gradient(180deg, rgba(255, 247, 222, 0.055) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.16) 100%);
+    }
+    .hex-border:hover, .hex-border-cyan:hover, .hex-border-emerald:hover { filter: brightness(1.035); }
+    .modal-pop-in {
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 204, 0, 0.10), 0 0 44px rgba(255, 166, 0, 0.08);
+    }
+    .live-dot { box-shadow: 0 0 10px rgba(34, 197, 94, 0.85), 0 0 0 3px rgba(34, 197, 94, 0.14); }
+
+    .trufa-header h1, #publicWelcomeTitle {
+      background: linear-gradient(180deg, #fff3c4 0%, #ffcc00 52%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .v36-hero-card { box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 247, 222, 0.10), inset 0 -3px 0 rgba(255, 204, 0, 0.20); }
+    .v36-hero-wheel {
+      display: none;
+      position: absolute;
+      right: -54px;
+      top: -54px;
+      width: 270px;
+      height: 270px;
+      border-radius: 9999px;
+      background: repeating-conic-gradient(from -9deg, #8f1d22 0deg 12deg, #1b1109 12deg 24deg, #065f46 24deg 27deg, #b45309 27deg 30deg);
+      border: 12px solid #4a2a12;
+      box-shadow: 0 0 44px rgba(255, 166, 0, 0.28), inset 0 0 34px rgba(0, 0, 0, 0.55);
+      opacity: 0.5;
+      animation: v36HeroWheelSpin 26s linear infinite;
+      pointer-events: none;
+    }
+    .v36-hero-wheel::before {
+      content: "";
+      position: absolute;
+      inset: 34%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 32%, #fff3c4 0%, #d97706 55%, #7c2d12 100%);
+      border: 3px solid rgba(255, 247, 222, 0.55);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+    .v36-hero-wheel::after {
+      content: "";
+      position: absolute;
+      inset: 9%;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 225, 150, 0.28);
+    }
+    @keyframes v36HeroWheelSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @media (min-width: 1024px) { .v36-hero-wheel { display: block; } }
+
+    .v36-bottom-nav {
+      width: 100vw;
+      max-width: 100vw;
+      box-sizing: border-box;
+      background: linear-gradient(180deg, rgba(29, 17, 9, 0.92), rgba(14, 8, 4, 0.97));
+      border-top: 1px solid rgba(255, 204, 0, 0.28);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .v36-bottom-active {
+      background: linear-gradient(135deg, #ffd426, #f59e0b) !important;
+      color: #1a0e07 !important;
+      border-color: rgba(255, 243, 196, 0.85) !important;
+      box-shadow: 0 6px 18px rgba(255, 178, 0, 0.35);
+    }
+
+    input, select, textarea { transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease; }
+    input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.16); }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 6;
+      background: #241407;
+      box-shadow: inset 0 -1px 0 rgba(255, 204, 0, 0.25);
+    }
+    tbody tr { transition: background-color 0.15s ease; }
+    tbody tr:hover { background-color: rgba(255, 204, 0, 0.045); }
+
+    /* Rueda casino v36: escenario más grande y halo vivo al girar */
+    .wheel-wrap {
+      max-width: 540px;
+      padding: 12px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255, 220, 130, 0.20) 0%, rgba(255, 204, 0, 0.05) 52%, transparent 72%),
+        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.12) 78%, transparent 100%);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 204, 0, 0.14), inset 0 0 34px rgba(0, 0, 0, 0.45);
+    }
+    .wheel-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: conic-gradient(from 205deg, transparent 0deg, rgba(255, 236, 170, 0.16) 42deg, transparent 96deg, transparent 180deg, rgba(255, 204, 0, 0.10) 228deg, transparent 282deg);
+      pointer-events: none;
+    }
+    @keyframes v36WheelHalo {
+      from { box-shadow: 0 0 34px rgba(255, 204, 0, 0.30), 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 0 0 1.5px rgba(255, 204, 0, 0.45); }
+      to { box-shadow: 0 0 64px rgba(255, 204, 0, 0.55), 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 0 0 1.5px rgba(255, 225, 140, 0.75); }
+    }
+    .wheel-wrap[class*="wheel-spinning-"] { animation: v36WheelHalo 0.72s ease-in-out infinite alternate; }
+    .wheel-live-ticker {
+      min-height: 2.75rem;
+      font-size: 0.9rem;
+      padding-top: 0.55rem;
+      padding-bottom: 0.55rem;
+      background: linear-gradient(180deg, rgba(38, 22, 11, 0.94), rgba(15, 8, 4, 0.97));
+    }
+    @keyframes v36TickerGlow {
+      from { box-shadow: 0 0 12px rgba(255, 204, 0, 0.16), inset 0 1px 0 rgba(255, 247, 222, 0.12); }
+      to { box-shadow: 0 0 26px rgba(255, 204, 0, 0.34), inset 0 1px 0 rgba(255, 247, 222, 0.20); }
+    }
+    .wheel-live-ticker.ticker-active { animation: v36TickerGlow 0.9s ease-in-out infinite alternate; }
+
+    @media (max-width: 639px) {
+      body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+      #toastBox { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+      .wheel-wrap { padding: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wheel-wrap[class*="wheel-spinning-"],
+      .wheel-live-ticker.ticker-active,
+      .v36-hero-wheel { animation: none; }
+    }
+
   </style>
   <script>
     (function initTrufasErrorReporting() {
@@ -768,8 +923,9 @@
 
     <!-- ESTADO 1: BIENVENIDA -->
     <section id="publicWelcomeCard" class="space-y-6">
-      <div class="hex-border relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2d180c] via-[#1c1008] to-[#110804] p-6 sm:p-9 shadow-2xl space-y-6">
+      <div class="hex-border v36-hero-card relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2d180c] via-[#1c1008] to-[#110804] p-6 sm:p-9 shadow-2xl space-y-6">
         <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-hexgold/12 blur-3xl"></div>
+        <div aria-hidden="true" class="v36-hero-wheel"></div>
         <div class="relative flex flex-wrap items-center justify-between gap-3">
           <div class="inline-flex items-center gap-2 rounded-full border border-hexgold/45 bg-hexgold/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-hexgoldlight">
             <span class="live-dot"></span>
@@ -9630,6 +9786,35 @@
     }
 
 
+    function playLaunchWhoosh() {
+      if (!state.soundOn) return;
+      initAudio();
+      if (!audioCtx) return;
+      try {
+        const dur = 0.5;
+        const buffer = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        const src = audioCtx.createBufferSource();
+        src.buffer = buffer;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.Q.value = 1.1;
+        filter.frequency.setValueAtTime(320, audioCtx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(2600, audioCtx.currentTime + dur * 0.75);
+        filter.frequency.exponentialRampToValueAtTime(700, audioCtx.currentTime + dur);
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        src.start();
+        src.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
     function playChampionFanfare() {
       if (!state.soundOn) return;
       initAudio();
@@ -10095,16 +10280,25 @@
       } else {
         const sliceAngle = (Math.PI * 2) / n;
         const baseOffset = -Math.PI / 2;
-        const outerTextR = radius - 14;
-        const innerTextR = Math.max(50, radius * 0.30);
+        const outerTextR = radius - 16;
+        const innerTextR = Math.max(56, radius * 0.62);
         const maxTextW = outerTextR - innerTextR;
-        const arcChord = 2 * (radius * 0.66) * Math.sin(sliceAngle / 2);
+        const arcChord = 2 * ((outerTextR + innerTextR) / 2) * Math.sin(sliceAngle / 2);
         const fontSize = Math.max(6.2, Math.min(13.5, arcChord * 0.66));
 
         for (let i = 0; i < n; i++) {
           const startA = baseOffset + i * sliceAngle;
           const endA = startA + sliceAngle;
-          const baseColor = w.palette[i % w.palette.length];
+          const itemLower = String(items[i] || "").toLowerCase();
+          const categoryLower = String(getCategory(items[i]) || "").toLowerCase();
+          const isGoldRare = wheelId === "w1" && typeof getConditionBalanceProfile === "function" && getConditionBalanceProfile(items[i]).tier >= 4;
+          const isEmeraldSpecial = categoryLower.includes("comod") || categoryLower.includes("beneficio") || itemLower.includes("comodín") || itemLower.includes("comodin") || (wheelId === "w3" && i % 5 === 4);
+          let baseColor;
+          if (isGoldRare) baseColor = i % 2 ? "#b45309" : "#d97706";
+          else if (isEmeraldSpecial) baseColor = i % 2 ? "#065f46" : "#047857";
+          else if (wheelId === "w2") baseColor = i % 2 ? "#7c2d12" : "#1d1008";
+          else if (wheelId === "w3") baseColor = i % 2 ? "#7f1d2d" : "#0c1710";
+          else baseColor = i % 2 ? "#8f1d22" : "#1b1109";
 
           dctx.beginPath();
           dctx.moveTo(cx, cy);
@@ -10113,9 +10307,16 @@
           dctx.fillStyle = baseColor;
           dctx.fill();
 
-          // Separador nítido
-          dctx.strokeStyle = n > 80 ? "rgba(10, 5, 2, 0.45)" : "rgba(10, 5, 2, 0.72)";
-          dctx.lineWidth = n > 80 ? 0.55 : 1.15;
+          // Separador metálico tipo bolsillo de casino
+          dctx.strokeStyle = n > 80 ? "rgba(216, 179, 106, 0.38)" : "rgba(216, 179, 106, 0.55)";
+          dctx.lineWidth = n > 80 ? 0.55 : 1.3;
+          dctx.stroke();
+
+          // Brillo interior del bolsillo
+          dctx.beginPath();
+          dctx.arc(cx, cy, radius * 0.82, startA + sliceAngle * 0.12, endA - sliceAngle * 0.12);
+          dctx.strokeStyle = "rgba(255, 240, 200, 0.10)";
+          dctx.lineWidth = 2;
           dctx.stroke();
 
           if (fontSize >= 6.2) {
@@ -10137,7 +10338,7 @@
             // Borde oscuro fino en lugar de shadowBlur pesado para nitidez máxima
             dctx.fillStyle = "rgba(10, 5, 2, 0.72)";
             dctx.fillText(label, outerTextR + 0.8, 0.9);
-            dctx.fillStyle = "#fffaf0";
+            dctx.fillStyle = isGoldRare ? "#2a1602" : "#fffaf0";
             dctx.fillText(label, outerTextR, 0);
             dctx.restore();
           }
@@ -10154,6 +10355,33 @@
         dctx.fillStyle = depthGrad;
         dctx.fill();
 
+        // Cuenco central casino (gira con el disco, bajo el medallón estático)
+        const bowlR = radius * 0.60;
+        const bowlGrad = dctx.createRadialGradient(cx - bowlR * 0.28, cy - bowlR * 0.38, bowlR * 0.08, cx, cy, bowlR);
+        bowlGrad.addColorStop(0, "#3d2313");
+        bowlGrad.addColorStop(0.55, "#211207");
+        bowlGrad.addColorStop(1, "#0d0704");
+        dctx.beginPath();
+        dctx.arc(cx, cy, bowlR, 0, Math.PI * 2);
+        dctx.fillStyle = bowlGrad;
+        dctx.fill();
+        dctx.strokeStyle = "rgba(255, 204, 0, 0.22)";
+        dctx.lineWidth = 2;
+        dctx.stroke();
+        dctx.beginPath();
+        dctx.moveTo(cx - bowlR * 0.82, cy);
+        dctx.lineTo(cx + bowlR * 0.82, cy);
+        dctx.moveTo(cx, cy - bowlR * 0.82);
+        dctx.lineTo(cx, cy + bowlR * 0.82);
+        dctx.strokeStyle = "rgba(255, 204, 0, 0.13)";
+        dctx.lineWidth = Math.max(1.2, radius * 0.008);
+        dctx.stroke();
+        dctx.beginPath();
+        dctx.arc(cx, cy, radius * 0.34, 0, Math.PI * 2);
+        dctx.strokeStyle = "rgba(255, 247, 222, 0.10)";
+        dctx.lineWidth = 1.4;
+        dctx.stroke();
+
         // Clavijas metálicas en el borde del disco (giran con la ruleta)
         const pegStep = n > 48 ? Math.ceil(n / 36) : 1;
         for (let i = 0; i < n; i += pegStep) {
@@ -10161,8 +10389,8 @@
           const px = cx + Math.cos(a) * (radius - 3.5);
           const py = cy + Math.sin(a) * (radius - 3.5);
           dctx.beginPath();
-          dctx.arc(px, py, 2.0, 0, Math.PI * 2);
-          dctx.fillStyle = "#fff7de";
+          dctx.arc(px, py, n > 48 ? 1.5 : 2.2, 0, Math.PI * 2);
+          dctx.fillStyle = "#e7c47c";
           dctx.fill();
         }
       }
@@ -10185,15 +10413,26 @@
       octx.fillStyle = glassGrad;
       octx.fill();
 
-      // Bisel metálico exterior de doble capa
+      // Aro exterior casino: madera/bronce con doble ranura
       const rimGrad = octx.createLinearGradient(0, 0, size, size);
-      rimGrad.addColorStop(0, "#3b2214");
-      rimGrad.addColorStop(0.5, "#160b05");
-      rimGrad.addColorStop(1, "#3b2214");
+      rimGrad.addColorStop(0, "#7a4a21");
+      rimGrad.addColorStop(0.35, "#2c1709");
+      rimGrad.addColorStop(0.62, "#5d3615");
+      rimGrad.addColorStop(1, "#1d0f06");
       octx.beginPath();
-      octx.arc(cx, cy, radius + 6, 0, Math.PI * 2);
-      octx.lineWidth = 12;
+      octx.arc(cx, cy, radius + 7, 0, Math.PI * 2);
+      octx.lineWidth = 14;
       octx.strokeStyle = rimGrad;
+      octx.stroke();
+      octx.beginPath();
+      octx.arc(cx, cy, radius + 12.5, 0, Math.PI * 2);
+      octx.lineWidth = 1.6;
+      octx.strokeStyle = "rgba(10, 5, 2, 0.65)";
+      octx.stroke();
+      octx.beginPath();
+      octx.arc(cx, cy, radius + 1.8, 0, Math.PI * 2);
+      octx.lineWidth = 1.8;
+      octx.strokeStyle = "rgba(255, 225, 150, 0.35)";
       octx.stroke();
 
       // Anillo luminoso de acento
@@ -10241,7 +10480,20 @@
       octx.strokeStyle = "rgba(255, 247, 222, 0.28)";
       octx.stroke();
 
-      if (wheelId === "w1") {
+      const hubLogoImg = document.getElementById("trufasOfficialLogo");
+      let drewHubLogo = false;
+      if (hubLogoImg && hubLogoImg.complete && hubLogoImg.naturalWidth > 0) {
+        octx.save();
+        octx.beginPath();
+        octx.arc(cx, cy, hubR - 5, 0, Math.PI * 2);
+        octx.clip();
+        const logoSize = (hubR - 5) * 2;
+        octx.drawImage(hubLogoImg, cx - (hubR - 5), cy - (hubR - 5), logoSize, logoSize);
+        octx.restore();
+        drewHubLogo = true;
+      }
+
+      if (!drewHubLogo && wheelId === "w1") {
         // Emblema geométrico moderno (estrella/diamante dorado nítido en vector)
         octx.save();
         octx.translate(cx, cy);
@@ -10273,7 +10525,7 @@
         octx.fillStyle = "#fff7de";
         octx.fill();
         octx.restore();
-      } else {
+      } else if (!drewHubLogo) {
         octx.fillStyle = "#fff7de";
         octx.font = `700 ${Math.round(hubR * 0.82)}px Fredoka, sans-serif`;
         octx.textAlign = "center";
@@ -10352,6 +10604,63 @@
         ctx.arc(sx, sy, isLit ? 2.5 : 1.7, 0, Math.PI * 2);
         ctx.fillStyle = isLit ? "#fff7de" : w.accent;
         ctx.fill();
+      }
+
+      // v36: resplandor del bolsillo ganador tras la parada
+      const nowMs = performance.now();
+      if (!w.spinning && typeof w.highlightIdx === "number" && w.highlightUntil && nowMs < w.highlightUntil) {
+        const hlItems = getFilteredItems(wheelId);
+        const hn = hlItems.length;
+        if (hn > 0 && w.highlightIdx < hn) {
+          const hSlice = (Math.PI * 2) / hn;
+          const hStart = -Math.PI / 2 + w.highlightIdx * hSlice;
+          const hEnd = hStart + hSlice;
+          const pulse = 0.55 + 0.45 * Math.sin(nowMs / 110);
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(w.angle);
+          ctx.beginPath();
+          ctx.arc(0, 0, cache.radius, hStart, hEnd);
+          ctx.arc(0, 0, cache.radius * 0.60, hEnd, hStart, true);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(255, 204, 0, " + (0.16 + 0.16 * pulse).toFixed(3) + ")";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255, 225, 140, " + (0.55 + 0.45 * pulse).toFixed(3) + ")";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // v36: bola de casino contrarrotante
+      if (w.ballVisible && typeof w.ballAngle === "number" && typeof w.ballRadius === "number") {
+        const bx = cx + Math.cos(w.ballAngle) * w.ballRadius;
+        const by = cy + Math.sin(w.ballAngle) * w.ballRadius;
+        const br = Math.max(5, Math.min(9, cache.radius * 0.045));
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(bx, by, br * 1.9, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 230, 160, 0.20)";
+        ctx.fill();
+        const ballGrad = ctx.createRadialGradient(bx - br * 0.35, by - br * 0.4, br * 0.15, bx, by, br);
+        ballGrad.addColorStop(0, "#ffffff");
+        ballGrad.addColorStop(0.35, "#fde68a");
+        ballGrad.addColorStop(0.75, "#d97706");
+        ballGrad.addColorStop(1, "#7c2d12");
+        ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fillStyle = ballGrad;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.beginPath();
+        ctx.arc(bx - br * 0.32, by - br * 0.38, br * 0.28, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.fill();
+        ctx.restore();
       }
 
       ctx.restore();
@@ -10485,6 +10794,7 @@
       }
 
       initAudio();
+      playLaunchWhoosh();
       w.spinning = true;
       const wrapEl = document.getElementById(`wheelWrap${wheelId.toUpperCase()}`);
       const glowCls = wheelId === "w1" ? "wheel-spinning-gold" : wheelId === "w2" ? "wheel-spinning-cyan" : "wheel-spinning-emerald";
@@ -10514,7 +10824,18 @@
       const extraSpins = (6 + Math.floor(Math.random() * 3)) * Math.PI * 2;
       const startAngle = w.angle;
       const totalDelta = extraSpins + deltaMod;
-      const duration = 3900;
+      const reduceMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const duration = reduceMotion ? 1300 : (n > 40 ? 6400 : n > 18 ? 5600 : 4800);
+      const spinCanvas = document.getElementById(`canvas${wheelId.toUpperCase()}`);
+      const spinRect = spinCanvas ? spinCanvas.getBoundingClientRect() : null;
+      const spinRadius = Math.max(260, Math.floor((spinRect && spinRect.width) || 410)) / 2 - 16;
+      const ballOuterR = spinRadius + 6;
+      const ballPocketR = Math.max(40, spinRadius - 11);
+      const ballTurns = Math.max(3, Math.floor(totalDelta / (Math.PI * 2)) - 1);
+      const ballTravel = ballTurns * Math.PI * 2 + Math.PI / 2;
+      const endBallAngle = -Math.PI / 2;
+      w.ballVisible = !reduceMotion;
+      w.highlightUntil = 0;
       const tStart = performance.now();
       let lastSliceTick = -1;
 
@@ -10524,6 +10845,19 @@
         // Curva quintic ultra fluida con frenado natural y suspenso final
         const eased = 1 - Math.pow(1 - p, 4.5);
         w.angle = startAngle + totalDelta * eased;
+        const ballEase = 1 - Math.pow(1 - p, 2.2);
+        w.ballAngle = endBallAngle + ballTravel * (1 - ballEase);
+        let ballR;
+        if (p < 0.52) {
+          ballR = ballOuterR;
+        } else {
+          const q = Math.min(1, (p - 0.52) / 0.34);
+          const smooth = q * q * (3 - 2 * q);
+          ballR = ballOuterR + (ballPocketR - ballOuterR) * smooth;
+          ballR += Math.sin(p * 36) * 1.6 * (1 - p);
+        }
+        if (p > 0.82) ballR += Math.sin((p - 0.82) * Math.PI * 10) * (1 - p) * 4;
+        w.ballRadius = ballR;
         drawWheel(wheelId);
 
         const norm = (((-w.angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
@@ -10539,6 +10873,11 @@
           requestAnimationFrame(animate);
         } else {
           w.spinning = false;
+          w.highlightIdx = chosenIndices[0];
+          w.highlightUntil = performance.now() + 2200;
+          w.ballVisible = !reduceMotion;
+          w.ballAngle = endBallAngle;
+          w.ballRadius = ballPocketR;
           if (wrapEl) wrapEl.classList.remove(glowCls);
           drawWheel(wheelId);
           w.lastWinners = winners;
@@ -10548,7 +10887,14 @@
           updateCombinedBar();
           renderTournamentUI();
           saveState();
-          if (openModal) openResultModal(wheelId, winners);
+          if (openModal) {
+            const modalWheelId = wheelId;
+            const modalWinners = winners;
+            setTimeout(() => {
+              const mw = state.wheels[modalWheelId];
+              if (mw && !mw.spinning) openResultModal(modalWheelId, modalWinners);
+            }, reduceMotion ? 150 : 650);
+          }
         }
       }
 
@@ -20196,6 +20542,14 @@
           </div>
           <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
             <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-rose-400/55 bg-rose-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🎡 Casino v36</span>
+              <span><strong>Ruletas tipo casino con bola y misterio:</strong> aro de madera/bronce con luces LED, bolsillos negro/rojo con separadores metálicos, dorados para giros extremos y verdes para comodines/beneficios, centro dorado con el logo Trufas y una <strong>bola que gira en sentido contrario</strong>, desciende saltando entre bolsillos y se asienta en el ganador con resplandor antes de revelar el resultado.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-sky-400/55 bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-200">✨ Diseño v36</span>
+              <span><strong>Rediseño visual completo “Trufa Premium Arcade”:</strong> fondo luminoso en capas, hero con mini-rueda casino, títulos dorados, halo al girar las ruletas, navegación inferior móvil (Inicio · Ruletas · Torneo · Menú) y foco visible dorado en toda la página. Sin cambios en Firebase, sorteos ni reglas de torneo.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
               <span class="shrink-0 rounded-md border border-sky-400/55 bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-200">🧹 Auditoría v35</span>
               <span><strong>Auditoría de código aplicada:</strong> guarda de administrador en el borrado de inscripciones desde Firebase, protección <code>state</code> en Discord OAuth con token solo por fragmento y limpieza completa de la URL al volver, errores globales visibles (consola + aviso) en vez de fallos silenciosos, y claves de Firebase sin colisiones al sanearlas.</span>
             </li>
@@ -20560,7 +20914,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.S52-r6";
+      const APP_VERSION = "2026.S52-r7";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
@@ -20749,6 +21103,55 @@
           });
         });
         observer.observe(document.body, { childList: true, subtree: true });
+      }
+    })();
+  </script>
+
+  <!-- v36: navegación inferior móvil -->
+  <nav id="v36BottomNav" class="v36-bottom-nav fixed inset-x-0 bottom-0 z-[40] sm:hidden" aria-label="Navegación principal">
+    <div class="mx-auto grid max-w-lg grid-cols-4 gap-1.5 px-3 pb-2.5 pt-2">
+      <button id="v36BottomHomeBtn" type="button" aria-current="page" class="v36-bottom-btn v36-bottom-active flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-2xl border border-transparent px-1 py-1.5 text-[11px] font-extrabold text-amber-100/85 transition hover:border-hexgold/40 hover:text-hexgoldlight"><span class="text-base leading-none">🏠</span><span>Inicio</span></button>
+      <button id="v36BottomWheelsBtn" type="button" class="v36-bottom-btn flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-2xl border border-transparent px-1 py-1.5 text-[11px] font-extrabold text-amber-100/85 transition hover:border-hexgold/40 hover:text-hexgoldlight"><span class="text-base leading-none">🎡</span><span>Ruletas</span></button>
+      <button id="v36BottomTourBtn" type="button" class="v36-bottom-btn flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-2xl border border-transparent px-1 py-1.5 text-[11px] font-extrabold text-amber-100/85 transition hover:border-hexgold/40 hover:text-hexgoldlight"><span class="text-base leading-none">🏆</span><span>Torneo</span></button>
+      <button id="v36BottomMenuBtn" type="button" aria-label="Abrir menú lateral" class="v36-bottom-btn flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-2xl border border-transparent px-1 py-1.5 text-[11px] font-extrabold text-amber-100/85 transition hover:border-hexgold/40 hover:text-hexgoldlight"><span class="text-base leading-none">☰</span><span>Menú</span></button>
+    </div>
+  </nav>
+
+  <script>
+    (function initV36BottomNav() {
+      var routes = [
+        ["v36BottomHomeBtn", "navHomeBtn"],
+        ["v36BottomWheelsBtn", "navWheelsBtn"],
+        ["v36BottomTourBtn", "navTournamentBtn"]
+      ];
+      function setActive(activeId) {
+        routes.forEach(function (route) {
+          var btn = document.getElementById(route[0]);
+          if (!btn) return;
+          var isActive = route[0] === activeId;
+          btn.classList.toggle("v36-bottom-active", isActive);
+          if (isActive) btn.setAttribute("aria-current", "page");
+          else btn.removeAttribute("aria-current");
+        });
+      }
+      routes.forEach(function (route) {
+        var btn = document.getElementById(route[0]);
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          setActive(route[0]);
+          var target = document.getElementById(route[1]);
+          if (target) target.click();
+          else if (typeof switchMainView === "function") {
+            switchMainView(route[0] === "v36BottomHomeBtn" ? "home" : route[0] === "v36BottomWheelsBtn" ? "wheels" : "tournament");
+          }
+        });
+      });
+      var menuBtn = document.getElementById("v36BottomMenuBtn");
+      if (menuBtn) {
+        menuBtn.addEventListener("click", function () {
+          var opener = document.getElementById("openSidebarBtn");
+          if (opener) opener.click();
+        });
       }
     })();
   </script>
