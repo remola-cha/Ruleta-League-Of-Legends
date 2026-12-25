@@ -2,8 +2,46 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    (function initTrufasThemeV37() {
+      var root = document.documentElement;
+      try {
+        var savedTheme = localStorage.getItem("trufas_theme_v37");
+        root.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+        if (localStorage.getItem("trufas_motion_v37") === "off") root.dataset.motion = "off";
+        if (localStorage.getItem("trufas_textsize_v37") === "large") root.dataset.textsize = "large";
+      } catch (e) { root.dataset.theme = "light"; }
+      root.style.colorScheme = root.dataset.theme === "dark" ? "dark" : "light";
+    })();
+    window.__trufasSetSyncStatus = function (state, when) {
+      var pill = document.getElementById("syncStatusPill");
+      var txt = document.getElementById("syncStatusText");
+      var dot = document.getElementById("syncStatusDot");
+      if (!pill || !txt) return;
+      var timeText = "";
+      if (when) {
+        try { timeText = new Date(when).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch (e) {}
+      } else if (window.__trufasLastSyncAt) {
+        try { timeText = new Date(window.__trufasLastSyncAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch (e) {}
+      }
+      if (state === "synced") {
+        window.__trufasLastSyncAt = when || Date.now();
+        txt.textContent = timeText ? ("En vivo · " + timeText) : "En vivo";
+        pill.dataset.state = "synced";
+        if (dot) dot.style.background = "#22c55e";
+      } else if (state === "connected") {
+        txt.textContent = "Conectando…";
+        pill.dataset.state = "connecting";
+        if (dot) dot.style.background = "#f59e0b";
+      } else if (state === "disconnected") {
+        txt.textContent = "Sin conexión · reintentando";
+        pill.dataset.state = "disconnected";
+        if (dot) dot.style.background = "#f43f5e";
+      }
+    };
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#120a05" />
+  <meta name="theme-color" content="#FFF6E9" />
   <meta name="color-scheme" content="dark" />
   <meta name="description" content="Plataforma oficial de torneos Somos Trufas — ARAM Ruleta y Grieta Ruleta en vivo: ruletas, equipos, ELO, sanciones y Trufas para la comunidad de League of Legends." />
   <meta property="og:type" content="website" />
@@ -22,7 +60,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -38,8 +76,8 @@
             hexemerald: '#22c55e'
           },
           fontFamily: {
-            display: ['Fredoka', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif']
+            display: ['Oswald', 'Poppins', 'sans-serif'],
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif']
           }
         }
       }
@@ -64,7 +102,7 @@
         radial-gradient(circle at 50% 16%, #2c180c 0%, #140b06 58%, #0b0502 100%);
       background-attachment: fixed;
       color: #fff7de;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Poppins', sans-serif;
       min-height: 100vh;
       min-height: 100dvh;
       overflow-x: hidden;
@@ -580,8 +618,8 @@
     .v36-hero-wheel {
       display: none;
       position: absolute;
-      right: -54px;
-      top: -54px;
+      right: -84px;
+      top: -84px;
       width: 270px;
       height: 270px;
       border-radius: 9999px;
@@ -687,6 +725,155 @@
       .v36-hero-wheel { animation: none; }
     }
 
+    /* ===== v37 · TEMA CLARO SÓLIDO + CONMUTADOR + SHELL ===== */
+    html[data-textsize="large"] { font-size: 18px; }
+    html[data-motion="off"] *,
+    html[data-motion="off"] *::before,
+    html[data-motion="off"] *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    h1.font-display, h2.font-display, h3.font-display { text-transform: uppercase; }
+    .theme-icon-moon { display: none; }
+    html[data-theme="dark"] .theme-icon-moon { display: inline; }
+    html[data-theme="dark"] .theme-icon-sun { display: none; }
+
+    html[data-theme="light"] body {
+      background-color: #FFF6E9 !important;
+      background-image:
+        radial-gradient(circle at 12% -4%, rgba(255, 198, 33, 0.26) 0%, transparent 42%),
+        radial-gradient(circle at 90% 4%, rgba(242, 167, 203, 0.16) 0%, transparent 40%),
+        linear-gradient(180deg, #FFF9EF 0%, #FFF3DF 58%, #FFEDD0 100%) !important;
+      color: #2B1A12;
+    }
+    html[data-theme="light"] ::selection { background: #FFC621; color: #2B1A12; }
+    html[data-theme="light"] [class*="bg-hexpanel"] { background-color: #FFFFFF !important; background-image: none !important; }
+    html[data-theme="light"] [class*="bg-hexbg"] { background-color: #FFF3DF !important; background-image: none !important; }
+    html[data-theme="light"] [class*="bg-hexcard"] { background-color: #FFEDCE !important; background-image: none !important; }
+    html[data-theme="light"] [class*="bg-[#1"], html[data-theme="light"] [class*="bg-[#2"] { background-color: #FFFFFF !important; }
+    html[data-theme="light"] [class*="from-[#1"], html[data-theme="light"] [class*="from-[#2"], html[data-theme="light"] [class*="from-[#3"] { --tw-gradient-from: #FFF8EA var(--tw-gradient-from-position); }
+    html[data-theme="light"] [class*="via-[#1"], html[data-theme="light"] [class*="via-[#2"] { --tw-gradient-via: #FFFFFF var(--tw-gradient-via-position); }
+    html[data-theme="light"] [class*="to-[#1"], html[data-theme="light"] [class*="to-[#2"] { --tw-gradient-to: #FFF1DC var(--tw-gradient-to-position); }
+    html[data-theme="light"] [class*="text-amber-50"], html[data-theme="light"] [class*="text-amber-100"] { color: #5C3D24 !important; }
+    html[data-theme="light"] [class*="text-amber-200"], html[data-theme="light"] [class*="text-amber-300"] { color: #7A4A12 !important; }
+    html[data-theme="light"] .text-hexgoldlight { color: #3A2410 !important; }
+    html[data-theme="light"] .text-hexgold { color: #92400E !important; }
+    html[data-theme="light"] :is(p, span, div, h1, h2, h3, h4, label, td, th).text-white { color: #2B1A12 !important; }
+    html[data-theme="light"] [class*="text-emerald-100"], html[data-theme="light"] [class*="text-emerald-200"] { color: #065F46 !important; }
+    html[data-theme="light"] [class*="text-sky-100"], html[data-theme="light"] [class*="text-sky-200"] { color: #075985 !important; }
+    html[data-theme="light"] [class*="text-rose-100"], html[data-theme="light"] [class*="text-rose-200"] { color: #9F1239 !important; }
+    html[data-theme="light"] [class*="text-purple-100"], html[data-theme="light"] [class*="text-purple-200"] { color: #6B21A8 !important; }
+    html[data-theme="light"] [class*="text-indigo-100"], html[data-theme="light"] [class*="text-indigo-200"] { color: #3730A3 !important; }
+    html[data-theme="light"] [class*="border-amber-"] { border-color: #EAD9AF !important; }
+    html[data-theme="light"] [class*="border-hexgold"] { border-color: #E3B341 !important; }
+    html[data-theme="light"] .hex-border, html[data-theme="light"] .hex-border-cyan, html[data-theme="light"] .hex-border-emerald { border-color: #E3B341; }
+    html[data-theme="light"] [class*="bg-black/"] { background-color: rgba(43, 26, 18, 0.45) !important; }
+    html[data-theme="light"] [class*="backdrop-blur"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    html[data-theme="light"] .trufa-header { background: #FFFBF2 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-bottom: 1px solid #EAD9AF; }
+    html[data-theme="light"] .trufa-header h1, html[data-theme="light"] #publicWelcomeTitle {
+      background: linear-gradient(180deg, #B45309 0%, #92400E 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent !important;
+    }
+    html[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]), html[data-theme="light"] select, html[data-theme="light"] textarea {
+      background-color: #FFFFFF !important; color: #2B1A12 !important; border-color: #DEC9A3 !important;
+    }
+    html[data-theme="light"] ::placeholder { color: #A07B4F; opacity: 1; }
+    html[data-theme="light"] thead th { background: #FFF3DF !important; color: #5C3D24 !important; }
+    html[data-theme="light"] .wheel-stage { background: #FFF6E9; border: 1px solid #EAD9AF; border-radius: 24px; padding: 14px; }
+    html[data-theme="light"] .v36-bottom-nav { background: #FFFBF2 !important; backdrop-filter: none !important; }
+    html[data-theme="light"] .v36-bottom-btn { color: #7A4A12 !important; }
+    html[data-theme="light"] .ambient-orb-1, html[data-theme="light"] .ambient-orb-2 { opacity: 0.35; }
+    html[data-theme="light"] aside[class*="bg-[#"] { background-color: #FFFFFF !important; }
+
+    /* Sidebar permanente en escritorio ancho (estilo somostrufas.org) */
+    @media (min-width: 1200px) {
+      #trufasSidebar { left: 0 !important; visibility: visible !important; width: 264px !important; }
+      #trufasSidebarBackdrop { display: none !important; }
+      #closeSidebarBtn, #openSidebarBtn { display: none !important; }
+      .trufa-header { margin-left: 264px; }
+      body > main { margin-left: 264px !important; }
+      #trufasPublicPortal { margin-left: 264px; margin-right: auto; }
+    }
+
+    /* Home admin en bento + hero */
+    .v37-home-hero::before {
+      content: "";
+      position: absolute;
+      right: -64px; top: -64px;
+      width: 290px; height: 290px;
+      border-radius: 9999px;
+      background: repeating-conic-gradient(from -9deg, #8f1d22 0deg 12deg, #1b1109 12deg 24deg, #065f46 24deg 27deg, #b45309 27deg 30deg);
+      border: 12px solid rgba(122, 74, 18, 0.55);
+      opacity: 0.45;
+      animation: v36HeroWheelSpin 30s linear infinite;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) { .v37-home-hero::before { animation: none; } }
+    html[data-motion="off"] .v37-home-hero::before { animation: none; }
+    .v37-mode-card { min-height: 340px; }
+    html[data-theme="light"] .v36-hero-card,
+    html[data-theme="light"] .v37-home-hero,
+    html[data-theme="light"] #publicWaitingCard,
+    html[data-theme="light"] #publicFinishedBanner {
+      background-image: linear-gradient(135deg, #FFF3D6 0%, #FFFFFF 55%, #FFEFC4 100%) !important;
+    }
+    html[data-theme="light"] .modal-pop-in {
+      background-color: #FFFFFF !important;
+      background-image: linear-gradient(180deg, #FFF8EA 0%, #FFFFFF 70%) !important;
+    }
+    html[data-theme="light"] #grietaSabotageBanner {
+      background-image: linear-gradient(120deg, #E7F6EC 0%, #FFFFFF 55%, #FFF3D6 100%) !important;
+    }
+    html[data-theme="light"] #grietaSabotageBanner [class*="text-emerald-300"] { color: #065F46 !important; }
+    html[data-theme="light"] #activeMatchTopBanner {
+      background-image: linear-gradient(90deg, #EFF6FF 0%, #FFFFFF 55%, #FFF1F2 100%) !important;
+    }
+    html[data-theme="light"] #activeMatchTopBanner [class*="text-sky-300"] { color: #075985 !important; }
+    html[data-theme="light"] #activeMatchTopBanner [class*="text-rose-300"] { color: #9F1239 !important; }
+    html[data-theme="light"] [class*="from-[#1"], html[data-theme="light"] [class*="from-[#2"], html[data-theme="light"] [class*="from-[#3"],
+    html[data-theme="light"] [class*="via-[#1"], html[data-theme="light"] [class*="via-[#2"],
+    html[data-theme="light"] [class*="to-[#1"], html[data-theme="light"] [class*="to-[#2"] {
+      background-image: linear-gradient(135deg, #FFF8EA 0%, #FFFFFF 55%, #FFF1DC 100%) !important;
+    }
+    html[data-theme="light"] [class*="text-orange-100"], html[data-theme="light"] [class*="text-orange-200"], html[data-theme="light"] [class*="text-orange-300"] { color: #9A3412 !important; }
+    html[data-theme="light"] [class*="text-amber-400"] { color: #B45309 !important; }
+    #tickerTextW1, #tickerTextW2, #tickerTextW3 { overflow: visible !important; text-overflow: clip !important; white-space: normal !important; line-height: 1.3; }
+
+    /* Filtros de ruleta en una sola fila */
+    #w1Filters, #w2Filters, #w3Filters { flex-wrap: nowrap !important; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    #w1Filters::-webkit-scrollbar, #w2Filters::-webkit-scrollbar, #w3Filters::-webkit-scrollbar { display: none; }
+    #w1Filters > *, #w2Filters > *, #w3Filters > * { flex: 0 0 auto; }
+
+    /* Barra persistente de turno (jugador) */
+    #v37MyTurnBar {
+      position: fixed;
+      left: 12px; right: 12px;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 9999px;
+      background: #2B1A12;
+      color: #FFF3D6;
+      border: 1px solid #FFC621;
+      box-shadow: 0 12px 30px rgba(43, 26, 18, 0.35);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+    #v37MyTurnBar.is-visible { display: flex; }
+    #v37MyTurnBar.is-your-turn { background: #B91C1C; color: #FFFFFF; border-color: #FECACA; }
+    @media (min-width: 640px) {
+      #v37MyTurnBar { left: 50%; right: auto; transform: translateX(-50%); bottom: 18px; max-width: 92vw; }
+    }
+
   </style>
   <script>
     (function initTrufasErrorReporting() {
@@ -726,9 +913,9 @@
     <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <pattern id="trufasBgPattern" width="260" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
-          <text x="12" y="56" fill="none" stroke="#ffcc00" stroke-width="2" font-family="Fredoka, sans-serif" font-size="40" font-weight="700" letter-spacing="3">TRUFAS</text>
-          <text x="154" y="120" fill="none" stroke="#ffb703" stroke-width="2" font-family="Fredoka, sans-serif" font-size="36" font-weight="700" letter-spacing="8">X O X</text>
-          <text x="16" y="122" fill="none" stroke="#ffcc00" stroke-width="1.6" font-family="Fredoka, sans-serif" font-size="28" font-weight="700" letter-spacing="6">O X</text>
+          <text x="12" y="56" fill="none" stroke="#ffcc00" stroke-width="2" font-family="Oswald, sans-serif" font-size="40" font-weight="700" letter-spacing="3">TRUFAS</text>
+          <text x="154" y="120" fill="none" stroke="#ffb703" stroke-width="2" font-family="Oswald, sans-serif" font-size="36" font-weight="700" letter-spacing="8">X O X</text>
+          <text x="16" y="122" fill="none" stroke="#ffcc00" stroke-width="1.6" font-family="Oswald, sans-serif" font-size="28" font-weight="700" letter-spacing="6">O X</text>
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill="url(#trufasBgPattern)" />
@@ -802,6 +989,9 @@
 
       <!-- Derecha: Solo acciones esenciales (sin saturar) -->
       <div id="headerRightActions" class="flex flex-wrap items-center gap-2">
+        <span id="syncStatusPill" class="hidden md:inline-flex items-center gap-2 rounded-full border border-amber-200/30 bg-hexpanel/90 px-3 py-1.5 text-[11px] font-bold text-amber-100/85" role="status" aria-live="polite"><span id="syncStatusDot" class="live-dot" style="background:#f59e0b"></span><span id="syncStatusText">Conectando…</span></span>
+        <button id="themeToggleBtn" type="button" class="theme-toggle-btn inline-flex h-11 items-center gap-1.5 rounded-xl border border-hexgold/45 bg-hexpanel/90 px-3 text-xs font-bold text-hexgoldlight hover:border-hexgold" aria-pressed="false" aria-label="Cambiar a tema oscuro" title="Tema claro / oscuro"><span class="theme-icon-sun" aria-hidden="true">☀️</span><span class="theme-icon-moon" aria-hidden="true">🌙</span><span class="hidden xl:inline">Tema</span></button>
+        <button id="settingsOpenBtn" type="button" class="settings-open-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-amber-200/30 bg-hexpanel/90 text-base text-hexgoldlight hover:border-hexgold" aria-label="Ajustes" title="Ajustes">⚙️</button>
         <button id="openRulesBtn" class="hidden sm:inline-flex items-center rounded-xl border border-emerald-400/55 bg-emerald-500/15 px-3 py-2 text-xs sm:text-sm font-bold text-emerald-100 hover:bg-emerald-500/30">
           📜 Reglas
         </button>
@@ -882,6 +1072,12 @@
         </button>
         <button id="soundToggleBtn" class="w-full flex items-center justify-between rounded-xl border border-amber-200/25 bg-hexcard px-3.5 py-2.5 text-sm font-semibold text-amber-100 hover:border-hexgold/60">
           <span>🔊 ON</span>
+        </button>
+        <button id="sidebarSettingsBtn" type="button" class="settings-open-btn w-full flex items-center justify-between rounded-xl border border-amber-200/25 bg-hexcard px-3.5 py-2.5 text-sm font-semibold text-amber-100 hover:border-hexgold/60">
+          <span>⚙️ Ajustes</span><span class="text-xs opacity-70">→</span>
+        </button>
+        <button id="sidebarThemeBtn" type="button" class="theme-toggle-btn w-full flex items-center justify-between rounded-xl border border-amber-200/25 bg-hexcard px-3.5 py-2.5 text-sm font-semibold text-amber-100 hover:border-hexgold/60" aria-pressed="false" aria-label="Cambiar a tema oscuro">
+          <span><span class="theme-icon-sun" aria-hidden="true">☀️</span><span class="theme-icon-moon" aria-hidden="true">🌙</span> Tema</span><span class="text-xs opacity-70">→</span>
         </button>
         <button id="sidebarArchiveQuickBtn" type="button" class="w-full flex items-center justify-between rounded-xl border border-hexgold/45 bg-hexgold/15 px-3.5 py-2.5 text-sm font-bold text-hexgoldlight hover:bg-hexgold/30">
           <span id="sidebarArchiveLabel">📚 Historial de Torneos</span>
@@ -1213,7 +1409,7 @@
     <!-- ========================================================= -->
     <section id="homeHubView" class="space-y-6">
       <!-- Hero Principal -->
-      <div class="stagger-1 hex-border relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2d180c] via-[#1c1008] to-[#120904] p-6 sm:p-8 shadow-2xl">
+      <div class="stagger-1 hex-border v37-home-hero relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2d180c] via-[#1c1008] to-[#120904] p-6 sm:p-8 shadow-2xl">
         <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-hexgold/10 blur-3xl"></div>
         <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div class="space-y-2.5 max-w-2xl">
@@ -1238,7 +1434,7 @@
       <!-- 2 Tarjetas Principales: ARAM vs GRIETA -->
       <div class="stagger-2 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <!-- Tarjeta ARAM -->
-        <div class="card-interactive group hex-border flex flex-col justify-between rounded-3xl bg-gradient-to-br from-amber-950/45 via-[#1d1109] to-[#120905] p-6 sm:p-7 space-y-5">
+        <div class="card-interactive group hex-border v37-mode-card flex flex-col justify-between rounded-3xl bg-gradient-to-br from-amber-950/45 via-[#1d1109] to-[#120905] p-6 sm:p-7 space-y-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="flex h-14 w-14 items-center justify-center rounded-2xl border border-hexgold/50 bg-hexgold/15 text-3xl shadow-inner transition duration-300 group-hover:scale-110 group-hover:bg-hexgold/25">🌉</span>
@@ -1262,7 +1458,7 @@
         </div>
 
         <!-- Tarjeta GRIETA -->
-        <div class="card-interactive group hex-border-emerald flex flex-col justify-between rounded-3xl bg-gradient-to-br from-emerald-950/50 via-[#151812] to-[#0f110d] p-6 sm:p-7 space-y-5">
+        <div class="card-interactive group hex-border-emerald v37-mode-card flex flex-col justify-between rounded-3xl bg-gradient-to-br from-emerald-950/50 via-[#151812] to-[#0f110d] p-6 sm:p-7 space-y-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/50 bg-emerald-500/15 text-3xl shadow-inner transition duration-300 group-hover:scale-110 group-hover:bg-emerald-500/25">🌲</span>
@@ -10273,7 +10469,7 @@
         dctx.fillStyle = "#1a0f08";
         dctx.fill();
         dctx.fillStyle = "#fde68a";
-        dctx.font = "700 16px 'Plus Jakarta Sans', sans-serif";
+        dctx.font = "700 16px 'Poppins', sans-serif";
         dctx.textAlign = "center";
         dctx.textBaseline = "middle";
         dctx.fillText("Sin opciones activas", cx, cy);
@@ -10281,7 +10477,7 @@
         const sliceAngle = (Math.PI * 2) / n;
         const baseOffset = -Math.PI / 2;
         const outerTextR = radius - 16;
-        const innerTextR = Math.max(56, radius * 0.62);
+        const innerTextR = Math.max(48, radius * 0.38);
         const maxTextW = outerTextR - innerTextR;
         const arcChord = 2 * ((outerTextR + innerTextR) / 2) * Math.sin(sliceAngle / 2);
         const fontSize = Math.max(6.2, Math.min(13.5, arcChord * 0.66));
@@ -10292,7 +10488,7 @@
           const itemLower = String(items[i] || "").toLowerCase();
           const categoryLower = String(getCategory(items[i]) || "").toLowerCase();
           const isGoldRare = wheelId === "w1" && typeof getConditionBalanceProfile === "function" && getConditionBalanceProfile(items[i]).tier >= 4;
-          const isEmeraldSpecial = categoryLower.includes("comod") || categoryLower.includes("beneficio") || itemLower.includes("comodín") || itemLower.includes("comodin") || (wheelId === "w3" && i % 5 === 4);
+          const isEmeraldSpecial = categoryLower.includes("comod") || itemLower.includes("comodín") || itemLower.includes("comodin");
           let baseColor;
           if (isGoldRare) baseColor = i % 2 ? "#b45309" : "#d97706";
           else if (isEmeraldSpecial) baseColor = i % 2 ? "#065f46" : "#047857";
@@ -10323,12 +10519,22 @@
             dctx.save();
             dctx.translate(cx, cy);
             dctx.rotate(startA + sliceAngle / 2);
-            dctx.font = `700 ${fontSize.toFixed(1)}px 'Plus Jakarta Sans', sans-serif`;
+            dctx.font = `700 ${fontSize.toFixed(1)}px 'Poppins', sans-serif`;
             dctx.textAlign = "right";
             dctx.textBaseline = "middle";
 
             let label = getShortWheelLabel(items[i], n);
-            if (dctx.measureText(label).width > maxTextW) {
+            const labelColonIdx = label.indexOf(":");
+            if (labelColonIdx > 0 && labelColonIdx < 26) label = label.slice(labelColonIdx + 1).trim();
+            if (n > 60) {
+              label = (n <= 80 || i % 4 === 0) ? String(i + 1) : "";
+            } else if (n > 24) {
+              const labelWords = label.split(/\s+/).filter(Boolean);
+              label = labelWords.length > 1
+                ? labelWords.slice(0, 3).map(w => w.charAt(0)).join("").toUpperCase()
+                : label.slice(0, 4).toUpperCase();
+            }
+            if (label && dctx.measureText(label).width > maxTextW) {
               while (label.length > 4 && dctx.measureText(label + "…").width > maxTextW) {
                 label = label.slice(0, -1);
               }
@@ -10356,7 +10562,7 @@
         dctx.fill();
 
         // Cuenco central casino (gira con el disco, bajo el medallón estático)
-        const bowlR = radius * 0.60;
+        const bowlR = radius * 0.36;
         const bowlGrad = dctx.createRadialGradient(cx - bowlR * 0.28, cy - bowlR * 0.38, bowlR * 0.08, cx, cy, bowlR);
         bowlGrad.addColorStop(0, "#3d2313");
         bowlGrad.addColorStop(0.55, "#211207");
@@ -10377,7 +10583,7 @@
         dctx.lineWidth = Math.max(1.2, radius * 0.008);
         dctx.stroke();
         dctx.beginPath();
-        dctx.arc(cx, cy, radius * 0.34, 0, Math.PI * 2);
+        dctx.arc(cx, cy, radius * 0.20, 0, Math.PI * 2);
         dctx.strokeStyle = "rgba(255, 247, 222, 0.10)";
         dctx.lineWidth = 1.4;
         dctx.stroke();
@@ -10527,7 +10733,7 @@
         octx.restore();
       } else if (!drewHubLogo) {
         octx.fillStyle = "#fff7de";
-        octx.font = `700 ${Math.round(hubR * 0.82)}px Fredoka, sans-serif`;
+        octx.font = `700 ${Math.round(hubR * 0.82)}px Oswald, sans-serif`;
         octx.textAlign = "center";
         octx.textBaseline = "middle";
         octx.fillText(wheelId === "w3" ? "★" : "⚡", cx, cy + 1);
@@ -10636,12 +10842,20 @@
       if (w.ballVisible && typeof w.ballAngle === "number" && typeof w.ballRadius === "number") {
         const bx = cx + Math.cos(w.ballAngle) * w.ballRadius;
         const by = cy + Math.sin(w.ballAngle) * w.ballRadius;
-        const br = Math.max(5, Math.min(9, cache.radius * 0.045));
+        const br = Math.max(6, Math.min(11, cache.radius * 0.058));
         ctx.save();
         ctx.beginPath();
         ctx.arc(bx, by, br * 1.9, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(255, 230, 160, 0.20)";
         ctx.fill();
+        [0.05, 0.1].forEach((off, gi) => {
+          const gx = cx + Math.cos(w.ballAngle + off) * w.ballRadius;
+          const gy = cy + Math.sin(w.ballAngle + off) * w.ballRadius;
+          ctx.beginPath();
+          ctx.arc(gx, gy, br * (gi === 0 ? 0.8 : 0.6), 0, Math.PI * 2);
+          ctx.fillStyle = gi === 0 ? "rgba(255, 214, 92, 0.35)" : "rgba(255, 214, 92, 0.18)";
+          ctx.fill();
+        });
         const ballGrad = ctx.createRadialGradient(bx - br * 0.35, by - br * 0.4, br * 0.15, bx, by, br);
         ballGrad.addColorStop(0, "#ffffff");
         ballGrad.addColorStop(0.35, "#fde68a");
@@ -10656,6 +10870,9 @@
         ctx.fill();
         ctx.shadowBlur = 0;
         ctx.shadowOffsetY = 0;
+        ctx.strokeStyle = "rgba(43, 26, 18, 0.85)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
         ctx.beginPath();
         ctx.arc(bx - br * 0.32, by - br * 0.38, br * 0.28, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
@@ -10824,7 +11041,7 @@
       const extraSpins = (6 + Math.floor(Math.random() * 3)) * Math.PI * 2;
       const startAngle = w.angle;
       const totalDelta = extraSpins + deltaMod;
-      const reduceMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const reduceMotion = Boolean((window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || document.documentElement.dataset.motion === "off");
       const duration = reduceMotion ? 1300 : (n > 40 ? 6400 : n > 18 ? 5600 : 4800);
       const spinCanvas = document.getElementById(`canvas${wheelId.toUpperCase()}`);
       const spinRect = spinCanvas ? spinCanvas.getBoundingClientRect() : null;
@@ -15960,6 +16177,11 @@
     function recordNavState(viewName, tourTab) {
       if (isNavigatingHistory) return;
       const entry = { view: viewName, tab: tourTab || activeTourTab || "live" };
+      try { localStorage.setItem("trufas_view_v37", JSON.stringify(entry)); } catch {}
+      const targetHash = entry.view === "home" ? "#/inicio" : entry.view === "tournament" ? "#/torneo" : "#/ruletas";
+      if (!window.__trufasPopNavigating && window.location.hash !== targetHash) {
+        try { history.pushState(null, "", targetHash); } catch {}
+      }
       const curr = navHistory[navHistoryIdx];
       if (curr && curr.view === entry.view && (entry.view !== "tournament" || curr.tab === entry.tab)) {
         updateNavHistoryButtons();
@@ -16833,7 +17055,15 @@
       updateCombinedBar();
       renderTournamentUI();
       updateUndoButtons();
-      switchMainView("home");
+      let savedView = null;
+      try { savedView = JSON.parse(localStorage.getItem("trufas_view_v37") || "null"); } catch {}
+      const hashText = String(window.location.hash || "");
+      const hashView = hashText.indexOf("#/torneo") === 0 ? "tournament" : hashText === "#/ruletas" ? "wheels" : hashText === "#/inicio" ? "home" : null;
+      const initialView = hashView || (savedView && savedView.view) || "home";
+      switchMainView(initialView);
+      if (initialView === "tournament" && savedView && savedView.tab && typeof switchTourSubTab === "function") {
+        try { switchTourSubTab(savedView.tab); } catch {}
+      }
     };
   </script>
 
@@ -16875,6 +17105,7 @@
         <div>
           <label class="block text-xs font-extrabold uppercase text-amber-200/80 mb-1">Nombre / Apodo en LoL *</label>
           <input id="regNameInput" type="text" maxlength="32" class="w-full rounded-xl border border-amber-200/25 bg-hexbg px-3.5 py-2.5 text-sm font-semibold text-white outline-none focus:border-emerald-400" placeholder="Ej: TrufaPlayer" />
+          <p id="regNameError" class="hidden mt-1 text-[11px] font-bold text-rose-300">Escribe tu nombre/apodo en LoL.</p>
         </div>
         <div>
           <label class="block text-xs font-extrabold uppercase text-amber-200/80 mb-1">Elo actual *</label>
@@ -16906,10 +17137,12 @@
                 <div class="sm:col-span-7">
                   <label class="block text-[10px] font-extrabold uppercase text-indigo-200/85 mb-1">Usuario de Discord *</label>
                   <input id="regDiscordManualInput" type="text" autocomplete="username" maxlength="36" placeholder="Ej: @tu_usuario" class="w-full rounded-xl border border-indigo-400/45 bg-hexbg px-3 py-2 text-sm font-bold text-white outline-none focus:border-hexgold" />
+                  <p id="regDiscordFieldError" class="hidden mt-1 text-[11px] font-bold text-rose-300">Escribe tu @usuario de Discord.</p>
                 </div>
                 <div class="sm:col-span-5">
                   <label class="block text-[10px] font-extrabold uppercase text-hexgold/90 mb-1">PIN (4 dígitos) *</label>
                   <input id="regDirectPinInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="Ej: 1234" class="w-full rounded-xl border border-hexgold/45 bg-hexbg px-3 py-2 text-center text-sm font-extrabold tracking-[0.25em] text-hexgoldlight outline-none focus:border-hexgold" />
+                  <p id="regPinError" class="hidden mt-1 text-[11px] font-bold text-rose-300">El PIN debe tener 4 dígitos.</p>
                 </div>
               </div>
               <p class="text-[10px] text-amber-200/70 leading-snug">
@@ -16980,6 +17213,12 @@
             </p>
           </div>
         </div>
+        <ul id="regChecklist" class="space-y-1.5 rounded-2xl border border-amber-200/20 bg-hexbg/70 p-3 text-xs font-bold text-amber-100/80" aria-label="Progreso de la inscripción">
+          <li id="regCheckName">○ Nombre en LoL</li>
+          <li id="regCheckElo">○ Elo elegido</li>
+          <li id="regCheckDiscord">○ Discord verificado o @usuario + PIN</li>
+        </ul>
+        <p id="regDraftHint" class="hidden text-[11px] font-semibold text-amber-200/85">💾 Borrador guardado automáticamente.</p>
         <p id="regStatusMsg" class="text-xs font-bold text-emerald-300 min-h-[1rem]"></p>
         <div class="flex justify-end gap-2 pt-1">
           <button id="cancelRegModalBtn" type="button" class="rounded-xl border border-amber-200/25 bg-hexcard px-4 py-2 text-sm font-bold text-amber-100">Cerrar</button>
@@ -17634,6 +17873,15 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h3 class="font-display text-lg font-bold text-emerald-300">📥 INSCRITOS DESDE DISCORD (TIEMPO REAL)</h3>
         <span id="cloudRegCountBadge" class="rounded-xl border border-emerald-400/45 bg-hexbg px-3 py-1 text-xs font-extrabold text-emerald-200">0 pendientes</span>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="inboxSearchInput" type="search" placeholder="Buscar jugador, Discord o Elo…" aria-label="Buscar en inscripciones pendientes" class="w-full sm:flex-1 rounded-xl border border-amber-200/25 bg-hexbg px-3.5 py-2 text-sm font-semibold text-white outline-none focus:border-emerald-400" />
+        <select id="inboxFilterSelect" aria-label="Filtrar inscripciones pendientes" class="rounded-xl border border-amber-200/25 bg-hexbg px-3 py-2 text-sm font-bold text-hexgoldlight outline-none focus:border-emerald-400">
+          <option value="all">Todos</option>
+          <option value="titular">Titulares</option>
+          <option value="sub">Reemplazos</option>
+          <option value="staff">Suplentes Staff</option>
+        </select>
       </div>
       <div id="cloudRegistrationsList" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3"></div>
     `;
@@ -18494,15 +18742,32 @@
     });
 
     function renderRegistrationsInbox() {
+      window.__trufasRenderInbox = renderRegistrationsInbox;
       const listEl = document.getElementById("cloudRegistrationsList");
       const badgeEl = document.getElementById("cloudRegCountBadge");
       if (!listEl || !badgeEl) return;
-      badgeEl.textContent = `${latestRegistrations.length} pendientes`;
+      const inboxQuery = String(window.__trufasInboxQuery || "").trim().toLowerCase();
+      const inboxFilter = String(window.__trufasInboxFilter || "all");
+      const visibleRegs = latestRegistrations.filter(r => {
+        if (inboxFilter === "sub" && !r.isSub) return false;
+        if (inboxFilter === "titular" && r.isSub) return false;
+        if (inboxFilter === "staff" && !(r.isSub && r.subType === "staff_sub")) return false;
+        if (!inboxQuery) return true;
+        const haystack = `${r.name || ""} ${r.discord || ""} ${eloLabel(r.elo)} ${r.teamName || ""}`.toLowerCase();
+        return haystack.includes(inboxQuery);
+      });
+      badgeEl.textContent = visibleRegs.length === latestRegistrations.length
+        ? `${latestRegistrations.length} pendientes`
+        : `${visibleRegs.length} de ${latestRegistrations.length} pendientes`;
       if (!latestRegistrations.length) {
         listEl.innerHTML = `<p class="text-xs text-amber-200/70 col-span-full">No hay inscripciones pendientes por ahora.</p>`;
         return;
       }
-      listEl.innerHTML = latestRegistrations.map(r => {
+      if (!visibleRegs.length) {
+        listEl.innerHTML = `<p class="text-xs text-amber-200/70 col-span-full">Sin resultados para este filtro. Limpia la búsqueda para ver todo.</p>`;
+        return;
+      }
+      listEl.innerHTML = visibleRegs.map(r => {
         const subTag = r.isSub
           ? `<span class="mt-1 inline-block rounded-md border border-purple-400/50 bg-purple-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-purple-200">🔄 ${r.subType === "staff_sub" ? "Suplente Staff" : "Reemplazo"}${r.subFor ? ` por ${esc(r.subFor)}` : ""}</span>`
           : "";
@@ -20184,7 +20449,16 @@
       }
     };
 
+    onValue(ref(db, ".info/connected"), snap => {
+      const isConnected = Boolean(snap.val());
+      if (isConnected) window.__trufasEverConnected = true;
+      if (typeof window.__trufasSetSyncStatus === "function") {
+        window.__trufasSetSyncStatus(isConnected || !window.__trufasEverConnected ? "connected" : "disconnected");
+      }
+    });
+
     onValue(ref(db, "tournament"), snap => {
+      if (typeof window.__trufasSetSyncStatus === "function") window.__trufasSetSyncStatus("synced", Date.now());
       const data = snap.val();
       if (!data) return;
       if (typeof data.registrationOpen === "boolean") {
@@ -20300,7 +20574,7 @@
               }
             });
           if (dupIdsToDelete.length > 0) {
-            dupIdsToDelete.forEach(did => cloud.removeRegistration(did).catch(() => {}));
+            dupIdsToDelete.forEach(did => cloud.removeRegistration(did).catch(err => console.error("[TrufasCloud] No se pudo eliminar la inscripción duplicada:", err)));
           }
           latestRegistrations = Array.from(dedupMap.values());
           latestWithdrawals = allEntries.filter(r => r.type === "withdrawal");
@@ -20541,6 +20815,14 @@
             <span class="text-xs font-bold text-amber-200/70">Semana del 21 al 27 Dic 2026</span>
           </div>
           <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-amber-400/60 bg-amber-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-100">☀️ Diseño v37</span>
+              <span><strong>Rediseño completo claro/oscuro:</strong> tema claro sólido por defecto con conmutador sol/luna (se recuerda tu elección), sidebar lateral fija en escritorio, topbar con estado de sincronización en vivo, home en bento con hero casino y navegación inferior móvil que funciona en modo admin y en modo jugador.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/55 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">🧭 Comodidad v37</span>
+              <span><strong>Todo para jugar sin fricción:</strong> la página recuerda tu última vista y admite enlaces directos (<code>#/ruletas</code>, <code>#/torneo</code>), barra persistente de “mi turno”, ajustes de animaciones/sonido/vibración/texto/pantalla activa, inscripción con checklist y borrador visible, buscador en la bandeja del admin y respaldo completo exportable/importable.</span>
+            </li>
             <li class="flex items-start gap-2.5">
               <span class="shrink-0 rounded-md border border-rose-400/55 bg-rose-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🎡 Casino v36</span>
               <span><strong>Ruletas tipo casino con bola y misterio:</strong> aro de madera/bronce con luces LED, bolsillos negro/rojo con separadores metálicos, dorados para giros extremos y verdes para comodines/beneficios, centro dorado con el logo Trufas y una <strong>bola que gira en sentido contrario</strong>, desciende saltando entre bolsillos y se asienta en el ganador con resplandor antes de revelar el resultado.</span>
@@ -20914,7 +21196,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.S52-r7";
+      const APP_VERSION = "2026.S52-r8";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
@@ -21066,6 +21348,42 @@
     })();
   </script>
 
+  <!-- v37: Ajustes -->
+  <div id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" class="fixed inset-0 z-[98] hidden items-center justify-center bg-black/80 p-4">
+    <div class="modal-pop-in hex-border flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-hexpanel shadow-2xl">
+      <div class="flex items-center justify-between border-b border-amber-200/20 px-5 py-4">
+        <h3 id="settingsModalTitle" class="font-display text-xl font-bold text-hexgoldlight">⚙️ Ajustes</h3>
+        <button id="closeSettingsBtn" type="button" aria-label="Cerrar ajustes" class="rounded-xl border border-amber-200/25 bg-hexcard px-3 py-1 text-sm font-bold text-amber-100">✕</button>
+      </div>
+      <div class="space-y-3 overflow-y-auto px-5 py-4 text-sm font-semibold text-amber-100/90">
+        <div class="flex items-center justify-between gap-3 rounded-2xl border border-amber-200/20 bg-hexbg/70 px-3.5 py-3">
+          <span>☀️ Tema<br><span id="settingThemeState" class="text-xs font-bold text-amber-200/80">Claro</span></span>
+          <button type="button" class="theme-toggle-btn inline-flex h-10 items-center gap-1.5 rounded-xl border border-hexgold/50 bg-hexgold/20 px-3 text-xs font-extrabold text-hexgoldlight hover:border-hexgold" aria-pressed="false" aria-label="Cambiar a tema oscuro"><span class="theme-icon-sun" aria-hidden="true">☀️</span><span class="theme-icon-moon" aria-hidden="true">🌙</span><span>Tema</span></button>
+        </div>
+        <label class="flex items-center justify-between gap-3 rounded-2xl border border-amber-200/20 bg-hexbg/70 px-3.5 py-3 cursor-pointer">🎬 Animaciones <input id="settingMotionChk" type="checkbox" class="h-5 w-5 accent-amber-400" checked /></label>
+        <label class="flex items-center justify-between gap-3 rounded-2xl border border-amber-200/20 bg-hexbg/70 px-3.5 py-3 cursor-pointer">🔊 Sonido <input id="settingSoundChk" type="checkbox" class="h-5 w-5 accent-amber-400" checked /></label>
+        <label class="flex items-center justify-between gap-3 rounded-2xl border border-amber-200/20 bg-hexbg/70 px-3.5 py-3 cursor-pointer">📳 Vibrar al ser tu turno <input id="settingVibrateChk" type="checkbox" class="h-5 w-5 accent-amber-400" /></label>
+        <label class="flex items-center justify-between gap-3 rounded-2xl border border-amber-200/20 bg-hexbg/70 px-3.5 py-3 cursor-pointer">🔠 Texto grande <input id="settingLargeTextChk" type="checkbox" class="h-5 w-5 accent-amber-400" /></label>
+        <div class="flex items-center justify-between gap-3 rounded-2xl border border-amber-200/20 bg-hexbg/70 px-3.5 py-3">
+          <span>🛡️ Pantalla activa</span>
+          <button id="settingWakeBtn" type="button" aria-pressed="false" class="rounded-xl border border-amber-200/30 bg-hexcard px-3 py-1.5 text-xs font-extrabold text-amber-100">OFF</button>
+        </div>
+        <div class="border-t border-amber-200/15 pt-3 space-y-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-200/80">Respaldo y ayuda</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="settingExportBtn" type="button" class="rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-3 py-2.5 text-sm font-bold text-emerald-100">⬇️ Exportar respaldo</button>
+            <button id="settingImportBtn" type="button" class="rounded-xl border border-amber-400/50 bg-amber-500/20 px-3 py-2.5 text-sm font-bold text-amber-100">⬆️ Importar respaldo</button>
+          </div>
+          <input id="settingImportFile" type="file" accept="application/json,.json" class="hidden" />
+          <button id="settingDiagBtn" type="button" class="w-full rounded-xl border border-sky-400/50 bg-sky-500/20 px-3 py-2.5 text-sm font-bold text-sky-100">📋 Copiar diagnóstico para soporte</button>
+          <p class="text-[11px] leading-snug text-amber-100/70">El respaldo guarda el estado local (torneos, ruletas y archivo). Importar requiere sesión de administrador y recarga la página.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="v37MyTurnBar" type="button" aria-label="Ir a tu turno en el torneo"><span id="v37MyTurnIcon" aria-hidden="true">⏳</span><span id="v37MyTurnText">En espera…</span></button>
+
   <script>
     (function initAccessibleControlLabels() {
       function humanizeLabel(text) {
@@ -21118,41 +21436,420 @@
   </nav>
 
   <script>
-    (function initV36BottomNav() {
-      var routes = [
-        ["v36BottomHomeBtn", "navHomeBtn"],
-        ["v36BottomWheelsBtn", "navWheelsBtn"],
-        ["v36BottomTourBtn", "navTournamentBtn"]
-      ];
-      function setActive(activeId) {
-        routes.forEach(function (route) {
-          var btn = document.getElementById(route[0]);
-          if (!btn) return;
-          var isActive = route[0] === activeId;
-          btn.classList.toggle("v36-bottom-active", isActive);
-          if (isActive) btn.setAttribute("aria-current", "page");
+    (function initV37BottomNav() {
+      var btnIds = ["v36BottomHomeBtn", "v36BottomWheelsBtn", "v36BottomTourBtn", "v36BottomMenuBtn"];
+      var btns = btnIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      var lastState = "";
+      var activeIdx = 0;
+      function portalState() {
+        var portal = document.getElementById("trufasPublicPortal");
+        if (!portal || portal.classList.contains("hidden")) return "admin";
+        var dash = document.getElementById("publicPlayerDashboard");
+        if (dash && !dash.classList.contains("hidden")) return "tournament";
+        var waiting = document.getElementById("publicWaitingCard");
+        if (waiting && !waiting.classList.contains("hidden")) return "waiting";
+        return "welcome";
+      }
+      function setBtn(btn, icon, label) {
+        if (!btn) return;
+        var spans = btn.querySelectorAll("span");
+        if (spans[0]) spans[0].textContent = icon;
+        if (spans[1]) spans[1].textContent = label;
+      }
+      function setActive(idx) {
+        activeIdx = idx;
+        btns.forEach(function (btn, i) {
+          var on = i === idx;
+          btn.classList.toggle("v36-bottom-active", on);
+          if (on) btn.setAttribute("aria-current", "page");
           else btn.removeAttribute("aria-current");
         });
       }
-      routes.forEach(function (route) {
-        var btn = document.getElementById(route[0]);
-        if (!btn) return;
-        btn.addEventListener("click", function () {
-          setActive(route[0]);
-          var target = document.getElementById(route[1]);
-          if (target) target.click();
-          else if (typeof switchMainView === "function") {
-            switchMainView(route[0] === "v36BottomHomeBtn" ? "home" : route[0] === "v36BottomWheelsBtn" ? "wheels" : "tournament");
+      function clickId(id) { var t = document.getElementById(id); if (t) t.click(); }
+      function scrollId(id) {
+        var t = document.getElementById(id);
+        if (t) t.scrollIntoView({ behavior: document.documentElement.dataset.motion === "off" ? "auto" : "smooth", block: "start" });
+      }
+      function syncBottomNav() {
+        var st = portalState();
+        var changed = st !== lastState;
+        lastState = st;
+        window.__trufasPortalState = st;
+        var home = btns[0], mid = btns[1], tour = btns[2], menu = btns[3];
+        if (st === "admin") {
+          setBtn(home, "🏠", "Inicio"); setBtn(mid, "🎡", "Ruletas"); setBtn(tour, "🏆", "Torneo");
+          var av = 0;
+          try {
+            if (typeof activeMainView !== "undefined") {
+              if (activeMainView === "wheels") av = 1;
+              else if (activeMainView === "tournament") av = 2;
+            }
+          } catch (e) {}
+          setActive(av);
+        } else if (st === "tournament") {
+          setBtn(home, "🏠", "Inicio"); setBtn(mid, "🎟️", "Mi Torneo"); setBtn(tour, "🔴", "En vivo");
+          setActive(changed ? 1 : activeIdx);
+        } else if (st === "waiting") {
+          setBtn(home, "🏠", "Inicio"); setBtn(mid, "📝", "Mi registro"); setBtn(tour, "📜", "Reglas");
+          setActive(changed ? 1 : activeIdx);
+        } else {
+          setBtn(home, "🏠", "Inicio"); setBtn(mid, "📝", "Inscribirme"); setBtn(tour, "📚", "Historial");
+          setActive(changed ? 0 : activeIdx);
+        }
+        setBtn(menu, "☰", "Menú");
+      }
+      window.__trufasSyncBottomNav = function () { syncBottomNav(); };
+      if (btns[0]) btns[0].addEventListener("click", function () {
+        setActive(0);
+        var st = portalState();
+        if (st === "admin") clickId("navHomeBtn");
+        else if (st === "waiting") clickId("publicWaitingHomeBtn");
+        else if (st === "tournament") scrollId("publicPlayerDashboard");
+        else scrollId("publicWelcomeCard");
+      });
+      if (btns[1]) btns[1].addEventListener("click", function () {
+        setActive(1);
+        var st = portalState();
+        if (st === "admin") clickId("navWheelsBtn");
+        else if (st === "tournament") scrollId("publicPlayerDashboard");
+        else if (st === "waiting") scrollId("publicWaitingDetails");
+        else {
+          var regBtn = document.getElementById("publicOpenRegBtn");
+          if (regBtn) regBtn.click(); else scrollId("publicWelcomeCard");
+        }
+      });
+      if (btns[2]) btns[2].addEventListener("click", function () {
+        setActive(2);
+        var st = portalState();
+        if (st === "admin") clickId("navTournamentBtn");
+        else if (st === "tournament") scrollId("publicTurnStatusBanner");
+        else if (st === "waiting") clickId("publicWaitingRulesBtn");
+        else clickId("publicMyHistoryBtn");
+      });
+      if (btns[3]) btns[3].addEventListener("click", function () { clickId("openSidebarBtn"); });
+      syncBottomNav();
+      setInterval(syncBottomNav, 1200);
+    })();
+  </script>
+
+  <script>
+    (function initTrufasV37() {
+      var root = document.documentElement;
+      function $(id) { return document.getElementById(id); }
+      function toast(msg) { if (typeof window.showToast === "function") window.showToast(msg); }
+
+      window.addEventListener("error", function (e) {
+        window.__trufasLastError = { message: String((e && e.message) || "Error"), at: new Date().toISOString() };
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        var r = e && e.reason;
+        window.__trufasLastError = { message: String((r && r.message) || r || "Promesa rechazada"), at: new Date().toISOString() };
+      });
+
+      function currentTheme() { return root.dataset.theme === "dark" ? "dark" : "light"; }
+      function applyTheme(theme, persist) {
+        root.dataset.theme = theme;
+        root.style.colorScheme = theme;
+        if (persist) { try { localStorage.setItem("trufas_theme_v37", theme); } catch (e) {} }
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#120a05" : "#FFF6E9");
+        document.querySelectorAll(".theme-toggle-btn").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(theme === "dark"));
+          btn.setAttribute("aria-label", theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
+        });
+        var st = $("settingThemeState");
+        if (st) st.textContent = theme === "dark" ? "Oscuro" : "Claro";
+      }
+      document.querySelectorAll(".theme-toggle-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { applyTheme(currentTheme() === "dark" ? "light" : "dark", true); });
+      });
+      applyTheme(currentTheme(), false);
+
+      var settingsModal = $("settingsModal");
+      var lastFocus = null;
+      var wakeLock = null;
+      var wakeDesired = false;
+      function syncWakeBtn() {
+        var b = $("settingWakeBtn");
+        if (!b) return;
+        b.textContent = wakeLock ? "ON" : "OFF";
+        b.setAttribute("aria-pressed", String(Boolean(wakeLock)));
+      }
+      async function setWakeLock(on) {
+        wakeDesired = Boolean(on);
+        try {
+          if (on && navigator.wakeLock) {
+            wakeLock = await navigator.wakeLock.request("screen");
+            wakeLock.addEventListener("release", function () { wakeLock = null; syncWakeBtn(); });
+          } else if (wakeLock) {
+            await wakeLock.release();
+            wakeLock = null;
           }
+        } catch (e) {
+          wakeLock = null;
+          if (on) toast("⚠️ Este navegador no permite mantener la pantalla activa.");
+        }
+        syncWakeBtn();
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (wakeDesired && document.visibilityState === "visible" && !wakeLock) setWakeLock(true);
+      });
+      function syncSettingsControls() {
+        var motionChk = $("settingMotionChk");
+        if (motionChk) motionChk.checked = root.dataset.motion !== "off";
+        var soundChk = $("settingSoundChk");
+        if (soundChk) {
+          var snd = true;
+          try { var stObj = window.TrufasApp && window.TrufasApp.getState && window.TrufasApp.getState(); if (stObj) snd = stObj.soundOn !== false; } catch (e) {}
+          soundChk.checked = snd;
+        }
+        var vibChk = $("settingVibrateChk");
+        if (vibChk) { try { vibChk.checked = localStorage.getItem("trufas_vibrate_v37") === "1"; } catch (e) {} }
+        var largeChk = $("settingLargeTextChk");
+        if (largeChk) largeChk.checked = root.dataset.textsize === "large";
+        syncWakeBtn();
+      }
+      function openSettings() {
+        if (!settingsModal) return;
+        lastFocus = document.activeElement;
+        syncSettingsControls();
+        settingsModal.classList.remove("hidden");
+        settingsModal.classList.add("flex");
+        var c = $("closeSettingsBtn");
+        if (c) c.focus();
+      }
+      function closeSettings() {
+        if (!settingsModal) return;
+        settingsModal.classList.add("hidden");
+        settingsModal.classList.remove("flex");
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+      }
+      document.querySelectorAll(".settings-open-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var sb = $("trufasSidebar");
+          if (sb && sb.classList.contains("sidebar-open")) { var cb = $("closeSidebarBtn"); if (cb) cb.click(); }
+          openSettings();
         });
       });
-      var menuBtn = document.getElementById("v36BottomMenuBtn");
-      if (menuBtn) {
-        menuBtn.addEventListener("click", function () {
-          var opener = document.getElementById("openSidebarBtn");
-          if (opener) opener.click();
-        });
+      var closeSettingsBtn = $("closeSettingsBtn");
+      if (closeSettingsBtn) closeSettingsBtn.addEventListener("click", closeSettings);
+      if (settingsModal) settingsModal.addEventListener("click", function (e) { if (e.target === settingsModal) closeSettings(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && settingsModal && !settingsModal.classList.contains("hidden")) closeSettings();
+      });
+      var motionChk = $("settingMotionChk");
+      if (motionChk) motionChk.addEventListener("change", function () {
+        if (motionChk.checked) { delete root.dataset.motion; try { localStorage.removeItem("trufas_motion_v37"); } catch (e) {} }
+        else { root.dataset.motion = "off"; try { localStorage.setItem("trufas_motion_v37", "off"); } catch (e) {} }
+      });
+      var soundChk = $("settingSoundChk");
+      if (soundChk) soundChk.addEventListener("change", function () {
+        try {
+          var stObj2 = window.TrufasApp && window.TrufasApp.getState && window.TrufasApp.getState();
+          if (stObj2) { stObj2.soundOn = soundChk.checked; if (window.TrufasApp.saveState) window.TrufasApp.saveState(); }
+        } catch (e) {}
+        var stb = $("soundToggleBtn");
+        if (stb) stb.textContent = soundChk.checked ? "🔊 ON" : "🔇 OFF";
+      });
+      var vibChk = $("settingVibrateChk");
+      if (vibChk) vibChk.addEventListener("change", function () {
+        try { localStorage.setItem("trufas_vibrate_v37", vibChk.checked ? "1" : "0"); } catch (e) {}
+        if (vibChk.checked && navigator.vibrate) navigator.vibrate(50);
+      });
+      var largeChk = $("settingLargeTextChk");
+      if (largeChk) largeChk.addEventListener("change", function () {
+        if (largeChk.checked) { root.dataset.textsize = "large"; try { localStorage.setItem("trufas_textsize_v37", "large"); } catch (e) {} }
+        else { delete root.dataset.textsize; try { localStorage.removeItem("trufas_textsize_v37"); } catch (e) {} }
+      });
+      var wakeBtn = $("settingWakeBtn");
+      if (wakeBtn) wakeBtn.addEventListener("click", function () { setWakeLock(!wakeLock); });
+
+      var exportBtn = $("settingExportBtn");
+      if (exportBtn) exportBtn.addEventListener("click", function () {
+        try {
+          var data = { app: "SomosTrufas", version: "index-v37", exportedAt: new Date().toISOString(), theme: currentTheme(), storage: {} };
+          Object.keys(localStorage).forEach(function (k) {
+            if (k.indexOf("lol_") === 0 || k === "trufas_tournament_archive_v1") {
+              try { data.storage[k] = JSON.parse(localStorage.getItem(k)); } catch (e) { data.storage[k] = localStorage.getItem(k); }
+            }
+          });
+          var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+          var a = document.createElement("a");
+          var stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
+          a.href = URL.createObjectURL(blob);
+          a.download = "somos-trufas-respaldo-" + stamp + ".json";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+          toast("⬇️ Respaldo exportado.");
+        } catch (e) { console.error("[Trufas] Export respaldo:", e); toast("⚠️ No se pudo exportar el respaldo."); }
+      });
+      var importBtn = $("settingImportBtn");
+      var importFile = $("settingImportFile");
+      if (importBtn && importFile) importBtn.addEventListener("click", function () { importFile.click(); });
+      if (importFile) importFile.addEventListener("change", async function () {
+        var file = importFile.files && importFile.files[0];
+        importFile.value = "";
+        if (!file) return;
+        var portal = $("trufasPublicPortal");
+        if (portal && !portal.classList.contains("hidden")) { toast("⚠️ Importar respaldo requiere sesión de administrador."); return; }
+        try {
+          var parsed = JSON.parse(await file.text());
+          if (!parsed || typeof parsed !== "object" || !parsed.storage || typeof parsed.storage !== "object") throw new Error("Formato no válido");
+          var ok = (typeof window.showConfirmDialog === "function")
+            ? await window.showConfirmDialog("Se aplicará el respaldo en este dispositivo y la página se recargará. ¿Continuar?", { title: "Importar respaldo", confirmText: "Sí, importar", cancelText: "Cancelar" })
+            : window.confirm("Se aplicará el respaldo y la página se recargará. ¿Continuar?");
+          if (!ok) return;
+          Object.keys(parsed.storage).forEach(function (k) {
+            if (k.indexOf("lol_") === 0 || k === "trufas_tournament_archive_v1") {
+              var v = parsed.storage[k];
+              localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
+            }
+          });
+          toast("⬆️ Respaldo importado. Recargando…");
+          setTimeout(function () { window.location.reload(); }, 700);
+        } catch (e) {
+          console.error("[Trufas] Import respaldo:", e);
+          toast("⚠️ El archivo no es un respaldo válido de Somos Trufas.");
+        }
+      });
+      var diagBtn = $("settingDiagBtn");
+      if (diagBtn) diagBtn.addEventListener("click", function () {
+        var pill = $("syncStatusPill");
+        var diag = {
+          version: "index-v37 (S52)",
+          theme: currentTheme(),
+          motion: root.dataset.motion || "on",
+          textSize: root.dataset.textsize || "normal",
+          hash: window.location.hash,
+          syncState: pill ? pill.dataset.state || "" : "",
+          lastSyncAt: window.__trufasLastSyncAt ? new Date(window.__trufasLastSyncAt).toISOString() : null,
+          lastError: window.__trufasLastError || null,
+          viewport: window.innerWidth + "x" + window.innerHeight,
+          userAgent: navigator.userAgent
+        };
+        var text = JSON.stringify(diag, null, 2);
+        if (typeof window.copyToClipboard === "function") window.copyToClipboard(text, "📋 Diagnóstico copiado para soporte.");
+        else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast("📋 Diagnóstico copiado para soporte."); });
+      });
+
+      var mqDesktop = window.matchMedia("(min-width: 1200px)");
+      function syncSidebarDesktop() {
+        var sb = $("trufasSidebar");
+        if (!sb) return;
+        if (mqDesktop.matches) {
+          sb.setAttribute("aria-hidden", "false");
+          var ob = $("openSidebarBtn");
+          if (ob) ob.setAttribute("aria-expanded", "true");
+        }
       }
+      if (mqDesktop.addEventListener) mqDesktop.addEventListener("change", syncSidebarDesktop);
+      syncSidebarDesktop();
+
+      window.addEventListener("popstate", function () {
+        var h = String(window.location.hash || "");
+        var view = h.indexOf("#/torneo") === 0 ? "tournament" : h === "#/ruletas" ? "wheels" : h === "#/inicio" ? "home" : null;
+        if (!view || typeof switchMainView !== "function") return;
+        window.__trufasPopNavigating = true;
+        try { switchMainView(view); } finally { setTimeout(function () { window.__trufasPopNavigating = false; }, 0); }
+      });
+
+      document.addEventListener("input", function (e) {
+        if (e.target && e.target.id === "inboxSearchInput") {
+          window.__trufasInboxQuery = e.target.value || "";
+          if (typeof window.__trufasRenderInbox === "function") window.__trufasRenderInbox();
+        }
+      });
+      document.addEventListener("change", function (e) {
+        if (e.target && e.target.id === "inboxFilterSelect") {
+          window.__trufasInboxFilter = e.target.value || "all";
+          if (typeof window.__trufasRenderInbox === "function") window.__trufasRenderInbox();
+        }
+      });
+
+      function setCheck(id, ok) {
+        var li = $(id);
+        if (!li) return;
+        li.textContent = (ok ? "✓ " : "○ ") + li.textContent.replace(/^[✓○]\s*/, "");
+        li.className = ok ? "text-emerald-300" : "";
+      }
+      function toggleErr(id, show) {
+        var el = $(id);
+        if (el) el.classList.toggle("hidden", !show);
+      }
+      function syncRegHelpers() {
+        var name = $("regNameInput"), elo = $("regEloSelect"), manual = $("regDiscordManualInput"), pin = $("regDirectPinInput");
+        var verBox = $("regDiscordVerifiedBox");
+        var verified = Boolean(verBox && !verBox.classList.contains("hidden"));
+        var nameOk = Boolean(name && name.value.trim());
+        var eloOk = Boolean(elo && elo.value);
+        var discordOk = verified || Boolean(manual && manual.value.trim() && pin && /^\d{4}$/.test(pin.value.trim()));
+        setCheck("regCheckName", nameOk);
+        setCheck("regCheckElo", eloOk);
+        setCheck("regCheckDiscord", discordOk);
+        toggleErr("regNameError", Boolean(name && name.dataset.touched === "1" && !nameOk));
+        toggleErr("regDiscordFieldError", Boolean(manual && manual.dataset.touched === "1" && !manual.value.trim() && !verified));
+        toggleErr("regPinError", Boolean(pin && pin.dataset.touched === "1" && !/^\d{4}$/.test(pin.value.trim()) && !verified));
+        var hint = $("regDraftHint");
+        var showHint = false;
+        try {
+          var rawDraft = localStorage.getItem("trufas_reg_draft_v1");
+          if (rawDraft) {
+            var draft = JSON.parse(rawDraft);
+            var savedAt = Number(draft && draft.savedAt || 0);
+            if (savedAt) {
+              var minsLeft = Math.max(0, Math.round((15 * 60 * 1000 - (Date.now() - savedAt)) / 60000));
+              if (minsLeft > 0 && hint) {
+                hint.textContent = "💾 Borrador guardado a las " + new Date(savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " · caduca en " + minsLeft + " min";
+                showHint = true;
+              }
+            }
+          }
+        } catch (e) {}
+        if (hint) hint.classList.toggle("hidden", !showHint);
+      }
+      ["regNameInput", "regDiscordManualInput", "regDirectPinInput", "regEloSelect"].forEach(function (id) {
+        var el = $(id);
+        if (!el) return;
+        var mark = function () { el.dataset.touched = "1"; syncRegHelpers(); };
+        el.addEventListener("input", mark);
+        el.addEventListener("change", mark);
+        el.addEventListener("blur", mark);
+      });
+
+      var prevYourTurn = false;
+      function syncMyTurn() {
+        var bar = $("v37MyTurnBar");
+        if (!bar) return;
+        var portal = $("trufasPublicPortal");
+        var dash = $("publicPlayerDashboard");
+        var isPlayer = Boolean(portal && !portal.classList.contains("hidden") && dash && !dash.classList.contains("hidden"));
+        if (!isPlayer) { bar.classList.remove("is-visible", "is-your-turn"); prevYourTurn = false; return; }
+        var titleEl = $("publicTurnStatusTitle"), badgeEl = $("publicTurnStatusBadge");
+        var title = titleEl ? titleEl.textContent : "";
+        var badge = badgeEl ? badgeEl.textContent : "";
+        var your = title.indexOf("ES TU TURNO") !== -1 || badge.indexOf("PELEANDO AHORA") !== -1;
+        bar.classList.add("is-visible");
+        bar.classList.toggle("is-your-turn", your);
+        var icon = $("v37MyTurnIcon"), txt = $("v37MyTurnText");
+        if (icon) icon.textContent = your ? "🔴" : "⏳";
+        if (txt) txt.textContent = your ? "¡Tu equipo está peleando ahora!" : "Estás en espera — toca para ver tu turno";
+        if (your && !prevYourTurn) {
+          try { if (localStorage.getItem("trufas_vibrate_v37") === "1" && navigator.vibrate) navigator.vibrate([60, 40, 60]); } catch (e) {}
+        }
+        prevYourTurn = your;
+      }
+      var myTurnBar = $("v37MyTurnBar");
+      if (myTurnBar) myTurnBar.addEventListener("click", function () {
+        var b = $("publicTurnStatusBanner");
+        if (b) b.scrollIntoView({ behavior: root.dataset.motion === "off" ? "auto" : "smooth", block: "center" });
+      });
+
+      syncSettingsControls();
+      syncRegHelpers();
+      syncMyTurn();
+      setInterval(function () { syncRegHelpers(); syncMyTurn(); }, 1200);
     })();
   </script>
 
