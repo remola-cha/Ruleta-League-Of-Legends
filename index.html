@@ -1361,7 +1361,7 @@
             <div id="publicWheel1Champs" class="pt-1 text-[11px] text-amber-200/80"></div>
           </div>
           <div class="rounded-2xl border border-hexcyan/35 bg-hexbg/85 p-4 space-y-1.5">
-            <span class="inline-block rounded-lg bg-hexcyan/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-hexcyan">2. Misión (En Partida)</span>
+            <span id="publicMissionSlotLabel" class="inline-block rounded-lg bg-hexcyan/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-hexcyan">2. Misión (En Partida)</span>
             <p id="publicWheel2Text" class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-relaxed">Sin girar aún...</p>
           </div>
           <div id="publicBenefitSlot" class="rounded-2xl border border-emerald-400/35 bg-hexbg/85 p-4 space-y-1.5">
@@ -1678,19 +1678,7 @@
         </div>
       </div>
 
-      <!-- v44: fase de Misiones/Beneficios -->
-      <div class="hex-border flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-hexpanel/90 px-4 py-3">
-        <div class="min-w-0">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-hexgold">🎚️ Fase de Misiones y Beneficios</p>
-          <p id="wheelPhaseInfo" class="text-[11px] font-semibold text-amber-100/80">Auto (reloj): Misiones — · Beneficios —</p>
-        </div>
-        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Fase de las ruletas de misiones y beneficios">
-          <button type="button" data-phase="auto" class="v44-phase-btn rounded-lg border border-amber-200/30 bg-hexcard px-2.5 py-1.5 text-xs font-extrabold text-amber-100 transition hover:border-hexgold/60">⏰ Auto</button>
-          <button type="button" data-phase="temprana" class="v44-phase-btn rounded-lg border border-amber-200/30 bg-hexcard px-2.5 py-1.5 text-xs font-extrabold text-amber-100 transition hover:border-hexgold/60">🌅 Temprana</button>
-          <button type="button" data-phase="media" class="v44-phase-btn rounded-lg border border-amber-200/30 bg-hexcard px-2.5 py-1.5 text-xs font-extrabold text-amber-100 transition hover:border-hexgold/60">⚔️ Media</button>
-          <button type="button" data-phase="tardia" class="v44-phase-btn rounded-lg border border-amber-200/30 bg-hexcard px-2.5 py-1.5 text-xs font-extrabold text-amber-100 transition hover:border-hexgold/60">🏁 Tardía</button>
-        </div>
-      </div>
+      <!-- v46: la fase se elige por ruleta con los chips de cada tarjeta -->
 
       <!-- BARRA CONTEXTUAL DE ACCIONES DE RULETAS -->
       <div class="stagger-1 hex-border flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#24140a] via-hexpanel to-[#24140a] px-5 py-3">
@@ -1824,6 +1812,7 @@
               <span id="w2CountBadge" class="shrink-0 rounded-xl border border-hexcyan/45 bg-hexbg px-3 py-1.5 text-sm font-extrabold text-hexcyan">0 / 0</span>
             </div>
             <div id="w2Filters" class="mt-3.5 flex flex-wrap gap-1.5"></div>
+            <div id="w2PhaseFilters" class="mt-2 flex flex-wrap items-center gap-1.5" role="group" aria-label="Fase de Misiones"></div>
           </div>
 
           <div class="my-5 wheel-stage">
@@ -1878,6 +1867,7 @@
               <span>🎁 Beneficios listos para girar</span>
               <span id="w3ActiveText" class="font-extrabold text-emerald-300">25 activos</span>
             </div>
+            <div id="w3PhaseFilters" class="mt-2 flex flex-wrap items-center gap-1.5" role="group" aria-label="Fase de Beneficios"></div>
           </div>
 
           <div class="my-5 wheel-stage">
@@ -2565,6 +2555,13 @@
           <div class="flex flex-wrap gap-2.5">
             <input id="managerSearchInput" type="text" placeholder="🔍 Buscar opción o campeón..." class="flex-1 rounded-2xl border border-amber-200/25 bg-hexbg/90 px-4 py-2.5 text-sm font-semibold text-white outline-none focus:border-hexgold" />
             <select id="managerCategoryFilter" class="rounded-2xl border border-amber-200/25 bg-hexbg/90 px-4 py-2.5 text-sm font-bold text-amber-100 outline-none focus:border-hexgold"></select>
+            <select id="managerPhaseFilter" aria-label="Filtrar por fase" class="rounded-2xl border border-amber-200/25 bg-hexbg/90 px-4 py-2.5 text-sm font-bold text-amber-100 outline-none focus:border-hexgold">
+              <option value="todas">🎚️ Todas las fases</option>
+              <option value="temprana">🌅 Temprana</option>
+              <option value="media">⚔️ Media</option>
+              <option value="tardia">🏁 Tardía</option>
+              <option value="siempre">♾️ Siempre</option>
+            </select>
           </div>
           <div id="managerItemsList" class="max-h-[55vh] space-y-2.5 overflow-y-auto pr-1.5"></div>
         </div>
@@ -3039,7 +3036,6 @@
       "Beneficio: Peaje de Reliquias — Durante 90 segundos, el equipo rival no puede usar sus propias reliquias de vida.",
       "Beneficio: Sin Orbe Guardián — El equipo rival no puede comprar el Orbe Guardián hasta el minuto 8:00.",
       "Beneficio: Torre Blindada — Tu primera torre es invulnerable hasta el minuto 5:00.",
-      "Beneficio: Veto de Campeón — Baneáis 1 campeón del draft rival; debe cambiarlo por otro dentro de su misma temática o condición.",
       "Beneficio: Salida en Filas — El equipo rival sale de la fuente de uno en uno, con 10 segundos de separación, hasta el minuto 2:00.",
       "Beneficio: Sin Segundo Hechizo — 1 rival elegido por tu equipo juega sin su segundo hechizo de invocador hasta el minuto 10:00.",
       "Beneficio: Doble Ración — Durante 2 minutos, tu equipo puede usar las reliquias del lado rival.",
@@ -9492,6 +9488,7 @@
             allItems: [...def.w2],
             activeItems: [...def.w2],
             filter: "Todas",
+            phaseFilter: "auto",
             multiCount: 1,
             angle: 0,
             spinning: false,
@@ -9506,6 +9503,7 @@
             allItems: [...def.w3],
             activeItems: [...def.w3],
             filter: "Todas",
+            phaseFilter: "auto",
             multiCount: 1,
             angle: 0,
             spinning: false,
@@ -9609,6 +9607,7 @@
               state.wheels[id].filter = sw.filter || "Todas";
               state.wheels[id].multiCount = Math.max(1, Math.min(5, Number(sw.multiCount) || 1));
               state.wheels[id].lastWinners = Array.isArray(sw.lastWinners) ? sw.lastWinners : [];
+              state.wheels[id].phaseFilter = ["auto", "temprana", "media", "tardia"].includes(sw.phaseFilter) ? sw.phaseFilter : "auto";
             }
           });
         }
@@ -9687,7 +9686,8 @@
               : [
                   "Beneficio: Sabotaje de Draft — Tu equipo impone 1 campeón obligatorio al rival dentro de su temática o condición actual.",
                   "Beneficio: Escudo Anti-Ban — El equipo rival pierde todos sus bloqueos en la fase de selección (bans en blanco).",
-                  "Beneficio: Intercambio de Campeones — Eliges 2 campeones del roster rival y este entrega 1 de ellos a cambio de 1 de los vuestros a tu elección."
+                  "Beneficio: Intercambio de Campeones — Eliges 2 campeones del roster rival y este entrega 1 de ellos a cambio de 1 de los vuestros a tu elección.",
+                  "Beneficio: Veto de Campeón — Baneáis 1 campeón del draft rival; debe cambiarlo por otro dentro de su misma temática o condición."
                 ]
           };
           ["w2", "w3"].forEach(id => {
@@ -9756,8 +9756,8 @@
           champsDb: state.champsDb,
           wheels: {
             w1: { allItems: state.wheels.w1.allItems, activeItems: state.wheels.w1.activeItems, filter: state.wheels.w1.filter, multiCount: state.wheels.w1.multiCount, lastWinners: state.wheels.w1.lastWinners },
-            w2: { allItems: state.wheels.w2.allItems, activeItems: state.wheels.w2.activeItems, filter: state.wheels.w2.filter, multiCount: state.wheels.w2.multiCount, lastWinners: state.wheels.w2.lastWinners },
-            w3: { allItems: state.wheels.w3.allItems, activeItems: state.wheels.w3.activeItems, filter: state.wheels.w3.filter, multiCount: state.wheels.w3.multiCount, lastWinners: state.wheels.w3.lastWinners }
+            w2: { allItems: state.wheels.w2.allItems, activeItems: state.wheels.w2.activeItems, filter: state.wheels.w2.filter, phaseFilter: state.wheels.w2.phaseFilter || "auto", multiCount: state.wheels.w2.multiCount, lastWinners: state.wheels.w2.lastWinners },
+            w3: { allItems: state.wheels.w3.allItems, activeItems: state.wheels.w3.activeItems, filter: state.wheels.w3.filter, phaseFilter: state.wheels.w3.phaseFilter || "auto", multiCount: state.wheels.w3.multiCount, lastWinners: state.wheels.w3.lastWinners }
           },
           tournament: state.tournament
         };
@@ -10112,8 +10112,8 @@
         champsDb: state.champsDb,
         wheels: {
           w1: { allItems: state.wheels.w1.allItems, activeItems: state.wheels.w1.activeItems, filter: state.wheels.w1.filter, multiCount: state.wheels.w1.multiCount, lastWinners: state.wheels.w1.lastWinners },
-          w2: { allItems: state.wheels.w2.allItems, activeItems: state.wheels.w2.activeItems, filter: state.wheels.w2.filter, multiCount: state.wheels.w2.multiCount, lastWinners: state.wheels.w2.lastWinners },
-          w3: { allItems: state.wheels.w3.allItems, activeItems: state.wheels.w3.activeItems, filter: state.wheels.w3.filter, multiCount: state.wheels.w3.multiCount, lastWinners: state.wheels.w3.lastWinners }
+          w2: { allItems: state.wheels.w2.allItems, activeItems: state.wheels.w2.activeItems, filter: state.wheels.w2.filter, phaseFilter: state.wheels.w2.phaseFilter || "auto", multiCount: state.wheels.w2.multiCount, lastWinners: state.wheels.w2.lastWinners },
+          w3: { allItems: state.wheels.w3.allItems, activeItems: state.wheels.w3.activeItems, filter: state.wheels.w3.filter, phaseFilter: state.wheels.w3.phaseFilter || "auto", multiCount: state.wheels.w3.multiCount, lastWinners: state.wheels.w3.lastWinners }
         },
         tournament: state.tournament
       }));
@@ -10128,6 +10128,7 @@
           state.wheels[id].filter = snap.wheels[id].filter;
           state.wheels[id].multiCount = snap.wheels[id].multiCount;
           state.wheels[id].lastWinners = snap.wheels[id].lastWinners;
+          state.wheels[id].phaseFilter = snap.wheels[id].phaseFilter || "auto";
         }
         renderWheelMeta(id);
         drawWheel(id);
@@ -10726,7 +10727,9 @@
             "Beneficio: Sin Orbe Guardián — El equipo rival no puede comprar el Orbe Guardián hasta el minuto 8:00.",
             "Beneficio: Torre Blindada — Tu primera torre es invulnerable hasta el minuto 5:00.",
             "Beneficio: Sin Segundo Hechizo — 1 rival elegido por tu equipo juega sin su segundo hechizo de invocador hasta el minuto 10:00.",
-            "Beneficio: Embargo de Botas Mejoradas — El equipo rival no puede mejorar sus botas hasta el minuto 10:00."
+            "Beneficio: Embargo de Botas Mejoradas — El equipo rival no puede mejorar sus botas hasta el minuto 10:00.",
+            "Beneficio: Reliquias Regaladas — Las primeras 3 reliquias de vida del puente son gratis para tu equipo sin que el rival pueda pelearlas.",
+            "Beneficio: Salida en Filas — El equipo rival sale de la fuente de uno en uno, con 10 segundos de separación, hasta el minuto 2:00."
           ],
           media: [
             "Beneficio: Prohibido Calzado Exprés — El equipo rival no puede comprar botas durante los próximos 3 minutos.",
@@ -10785,16 +10788,40 @@
       }
     };
 
-    try { window.__trufasPhaseMode = localStorage.getItem("trufas_phase_v44") || "auto"; } catch (e) { window.__trufasPhaseMode = "auto"; }
+    try { localStorage.removeItem("trufas_phase_v44"); } catch (e) {}
+    window.__trufasPhaseMode = "auto";
 
     function getWheelPhaseFor(wheelId) {
       if (wheelId !== "w2" && wheelId !== "w3") return null;
-      const sel = window.__trufasPhaseMode || "auto";
-      if (sel === "temprana" || sel === "media" || sel === "tardia") return sel;
+      const wForPhase = state.wheels[wheelId];
+      if (wForPhase && wForPhase.spinPhase) return wForPhase.spinPhase;
+      const perWheel = wForPhase && wForPhase.phaseFilter;
+      if (perWheel === "temprana" || perWheel === "media" || perWheel === "tardia") return perWheel;
       const timer = activeGameMode === "grieta" ? grietaTimer : aramTimer;
       const elapsed = timer && timer.elapsedSec > 0 ? timer.elapsedSec : 0;
       if (activeGameMode === "grieta") return elapsed < 600 ? "temprana" : elapsed < 1200 ? "media" : "tardia";
       return elapsed < 420 ? "temprana" : elapsed < 840 ? "media" : "tardia";
+    }
+
+    function getItemPhaseTag(wheelId, item) {
+      const pools = WHEEL_PHASE_POOLS[activeGameMode] && WHEEL_PHASE_POOLS[activeGameMode][wheelId];
+      if (!pools) return { phases: [], label: "♾️ Siempre", cls: "border-slate-400/50 bg-slate-500/15 text-slate-300" };
+      const phases = [];
+      if (pools.temprana.includes(item)) phases.push("temprana");
+      if (pools.media.includes(item)) phases.push("media");
+      if (pools.tardia.includes(item)) phases.push("tardia");
+      if (!phases.length) return { phases, label: "♾️ Siempre", cls: "border-slate-400/50 bg-slate-500/15 text-slate-300" };
+      const labelMap = { temprana: "🌅 Temprana", media: "⚔️ Media", tardia: "🏁 Tardía" };
+      const clsMap = {
+        temprana: "border-amber-400/50 bg-amber-500/15 text-amber-200",
+        media: "border-orange-400/50 bg-orange-500/15 text-orange-200",
+        tardia: "border-rose-400/50 bg-rose-500/15 text-rose-200"
+      };
+      return {
+        phases,
+        label: phases.map(p => labelMap[p]).join(" + "),
+        cls: phases.length > 1 ? "border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-200" : clsMap[phases[0]]
+      };
     }
 
     function isItemValidForPhase(wheelId, item, phase) {
@@ -10807,34 +10834,47 @@
       return phase === "temprana" ? inTemprana : phase === "media" ? inMedia : inTardia;
     }
 
-    function updateWheelPhaseInfo() {
-      const info = document.getElementById("wheelPhaseInfo");
-      const phase = getWheelPhaseFor("w2");
-      const phaseLabel = phase === "temprana" ? "Temprana" : phase === "media" ? "Media" : "Tardía";
-      const countFor = (wid) => {
-        const w = state.wheels[wid];
-        if (!w || !phase) return 0;
-        return w.activeItems.filter(item => isItemValidForPhase(wid, item, phase)).length;
-      };
-      if (info) {
-        info.textContent = `${String(window.__trufasPhaseMode || "auto") === "auto" ? "Auto (reloj)" : "Manual"} · Fase ${phaseLabel}: Misiones ${countFor("w2")} · Beneficios ${countFor("w3")}`;
-      }
-      document.querySelectorAll(".v44-phase-btn").forEach(btn => {
-        const isActive = btn.dataset.phase === String(window.__trufasPhaseMode || "auto");
-        btn.classList.toggle("v44-phase-active", isActive);
+    function renderWheelPhaseChips(wheelId) {
+      const wrap = document.getElementById(`${wheelId}PhaseFilters`);
+      if (!wrap) return;
+      const w = state.wheels[wheelId];
+      const current = (w && w.phaseFilter) || "auto";
+      const options = [["auto", "⏰ Auto"], ["temprana", "🌅 Temprana"], ["media", "⚔️ Media"], ["tardia", "🏁 Tardía"]];
+      wrap.innerHTML = "";
+      options.forEach(([val, label]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.phase = val;
+        const isActive = val === current;
+        btn.className = `v44-phase-btn rounded-lg border px-2 py-1 text-[11px] font-extrabold transition ${isActive ? "v44-phase-active border-hexgold bg-hexgold/25 text-hexgoldlight" : "border-amber-200/25 bg-hexbg/75 text-amber-100/80 hover:border-hexgold/50"}`;
+        btn.textContent = label;
         btn.setAttribute("aria-pressed", String(isActive));
+        btn.addEventListener("click", () => {
+          const ww = state.wheels[wheelId];
+          if (!ww) return;
+          ww.phaseFilter = val;
+          renderWheelPhaseChips(wheelId);
+          drawWheel(wheelId);
+          saveState();
+        });
+        wrap.appendChild(btn);
       });
+      const countSpan = document.createElement("span");
+      countSpan.className = "w-full text-[11px] font-semibold text-amber-100/70";
+      const phaseNow = getWheelPhaseFor(wheelId);
+      const phaseName = phaseNow === "temprana" ? "Temprana" : phaseNow === "media" ? "Media" : "Tardía";
+      countSpan.textContent = `Pool ${current === "auto" ? "auto" : "manual"} · Fase ${phaseName}: ${getFilteredItems(wheelId).length} opciones`;
+      wrap.appendChild(countSpan);
     }
 
-    document.querySelectorAll(".v44-phase-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        window.__trufasPhaseMode = btn.dataset.phase || "auto";
-        try { localStorage.setItem("trufas_phase_v44", window.__trufasPhaseMode); } catch (e) {}
-        updateWheelPhaseInfo();
-        drawWheel("w2");
-        drawWheel("w3");
-      });
-    });
+    let lastAutoPhaseKeyV46 = "";
+    function updateWheelPhaseInfo() {
+      const keyNow = [activeGameMode, getWheelPhaseFor("w2"), getWheelPhaseFor("w3"), state.wheels.w2.phaseFilter || "auto", state.wheels.w3.phaseFilter || "auto"].join("|");
+      if (keyNow === lastAutoPhaseKeyV46) return;
+      lastAutoPhaseKeyV46 = keyNow;
+      renderWheelPhaseChips("w2");
+      renderWheelPhaseChips("w3");
+    }
     setInterval(updateWheelPhaseInfo, 1500);
 
     function getFilteredItems(wheelId) {
@@ -10887,6 +10927,8 @@
           });
         }
       }
+
+      if (wheelId === "w2" || wheelId === "w3") renderWheelPhaseChips(wheelId);
 
       const multiEl = document.getElementById(`${wheelId}MultiSelector`);
       if (multiEl) {
@@ -16532,6 +16574,8 @@
 
       const cats = ["Todas", ...new Set(w.allItems.map(getCategory))].sort((a, b) => a === "Todas" ? -1 : a.localeCompare(b));
       const curCat = cats.includes(catSel.value) ? catSel.value : "Todas";
+      const phaseSel = document.getElementById("managerPhaseFilter");
+      const curPhase = phaseSel ? phaseSel.value : "todas";
       catSel.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}" ${c === curCat ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
       updateExportCurrentWheelButtonLabel();
 
@@ -16539,6 +16583,9 @@
       w.allItems.forEach((item, idx) => {
         const cat = getCategory(item);
         if (curCat !== "Todas" && cat !== curCat) return;
+        const phaseTag = getItemPhaseTag(managerState.wheelId, item);
+        if (curPhase === "siempre" && phaseTag.phases.length) return;
+        if (curPhase !== "todas" && curPhase !== "siempre" && !phaseTag.phases.includes(curPhase)) return;
         const champs = state.champsDb[item] || [];
         if (search) {
           const hitText = item.toLowerCase().includes(search);
@@ -16552,6 +16599,7 @@
           <div class="min-w-0 flex-1">
             <p class="truncate font-semibold text-amber-50">${escapeHtml(item)}</p>
             ${champs.length ? `<p class="text-xs text-amber-300">${champs.length} campeones asignados</p>` : ""}
+            <span class="mt-1 inline-block rounded-md border px-1.5 py-0.5 text-[10px] font-extrabold ${phaseTag.cls}">${escapeHtml(phaseTag.label)}</span>
           </div>
         `;
         const btns = document.createElement("div");
@@ -16603,6 +16651,8 @@
         listEl.appendChild(row);
       });
     }
+
+    document.getElementById("managerPhaseFilter")?.addEventListener("change", () => renderManagerList());
 
     function saveEditorItem() {
       const w = state.wheels[managerState.wheelId];
@@ -20023,6 +20073,15 @@
         }
       }
       if (w2El) {
+        const missionLabelEl = document.getElementById("publicMissionSlotLabel");
+        if (missionLabelEl) {
+          let missionPhaseText = "2. Misión (En Partida)";
+          try {
+            const ph2 = getWheelPhaseFor("w2");
+            if (ph2) missionPhaseText += ` · ${ph2 === "temprana" ? "Temprana" : ph2 === "media" ? "Media" : "Tardía"}`;
+          } catch (e) {}
+          missionLabelEl.textContent = missionPhaseText;
+        }
         if (isInActiveMatch) {
           if (assignedR2) w2El.textContent = assignedR2;
           else if (w2Winners.length) w2El.textContent = w2Winners.join(" • ");
@@ -20041,7 +20100,14 @@
         const benLabelEl = document.getElementById("publicBenefitSlotLabel");
         const benSlotEl = document.getElementById("publicBenefitSlot");
         const setBenSlot = (label, mode) => {
-          if (benLabelEl) benLabelEl.textContent = label;
+          if (benLabelEl) {
+            let labelWithPhase = label;
+            try {
+              const ph3 = getWheelPhaseFor("w3");
+              if (ph3) labelWithPhase += ` · ${ph3 === "temprana" ? "Temprana" : ph3 === "media" ? "Media" : "Tardía"}`;
+            } catch (e) {}
+            benLabelEl.textContent = labelWithPhase;
+          }
           if (benSlotEl) {
             benSlotEl.classList.toggle("v37-ben-own", mode === "own");
             benSlotEl.classList.toggle("v37-ben-rival", mode === "rival");
@@ -21535,6 +21601,10 @@
           </div>
           <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
             <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-amber-400/60 bg-amber-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-100">🎚️ Filtros v46</span>
+              <span><strong>Fase visible por ruleta:</strong> Misiones y Beneficios tienen sus propios chips Temprana/Media/Tardía (Auto sigue al reloj), con el conteo del pool en cada tarjeta; el Gestor etiqueta cada opción con su fase y puede filtrar por ella, y el portal del jugador muestra la fase de su misión y beneficio.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
               <span class="shrink-0 rounded-md border border-sky-400/60 bg-sky-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-200">🏆 Quinto v45</span>
               <span><strong>Al llegar el 5.º equipo con la Liga empezada, tú eliges:</strong> convertir a Eliminatoria sembrada por la tabla actual (corta, sin repetir partidos) o seguir en Liga añadiendo solo los cruces del nuevo. La integración tardía cubre también 2→3 (igualando partidos jugados de la serie) y 3→4, sin tocar resultados ya jugados.</span>
             </li>
@@ -21947,7 +22017,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.S52-r16";
+      const APP_VERSION = "2026.S52-r17";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
