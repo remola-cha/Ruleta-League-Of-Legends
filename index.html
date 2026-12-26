@@ -1635,6 +1635,42 @@
         </div>
       </div>
 
+      <!-- BANNER EXCLUSIVO DE ARAM: RELOJ DE MISIONES (INICIO / MIN 7 / MIN 14) -->
+      <div id="aramMissionTimerBanner" class="hidden flex-col gap-3.5 rounded-2xl border-2 border-amber-400/55 bg-gradient-to-r from-amber-950/80 via-hexpanel/95 to-amber-950/60 px-5 py-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/50 bg-amber-500/20 text-xl">🌉</span>
+            <div>
+              <p class="font-display text-sm font-bold tracking-wide text-amber-300 sm:text-base">RELOJ DE MISIONES ARAM</p>
+              <p class="text-xs text-amber-50/90">Al iniciar y en los minutos <strong>7</strong> y <strong>14</strong> se gira automáticamente la Rueta 2 (Misiones).</p>
+            </div>
+          </div>
+          <span class="shrink-0 rounded-xl border border-amber-400/45 bg-amber-500/15 px-3 py-1.5 text-xs font-extrabold text-amber-100">⏰ Hitos 0′ · 7′ · 14′</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-400/35 bg-hexbg/85 px-4 py-2.5">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-hexgold">⏱️ Cronómetro</span>
+            <span id="aramTimerDisplay" class="tabular-nums rounded-lg border border-hexgold/45 bg-hexpanel px-3 py-1 font-mono text-lg font-extrabold tracking-widest text-hexgoldlight sm:text-xl">00:00</span>
+            <div class="flex items-center gap-1.5">
+              <button id="aramTimerToggleBtn" type="button" class="rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-3 py-1.5 text-xs font-extrabold text-emerald-100 hover:bg-emerald-500/35">▶ Iniciar</button>
+              <button id="aramTimerResetBtn" type="button" class="rounded-lg border border-amber-200/25 bg-hexcard px-2.5 py-1.5 text-xs font-bold text-amber-100 hover:border-hexgold/60" title="Reiniciar reloj y hitos">↺</button>
+              <button id="aramTimerMinus1Btn" type="button" class="rounded-lg border border-amber-200/20 bg-hexcard px-2 py-1.5 text-xs font-bold text-amber-100/80 hover:border-hexgold/60" title="Restar 1 minuto">-1m</button>
+              <button id="aramTimerPlus1Btn" type="button" class="rounded-lg border border-amber-200/20 bg-hexcard px-2 py-1.5 text-xs font-bold text-amber-100/80 hover:border-hexgold/60" title="Sumar 1 minuto (sincronizar con LoL)">+1m</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="aramNextMilestoneText" class="text-xs font-bold text-amber-200/80">Próximo giro: Min 0:00</span>
+            <button id="aramMile0Btn" data-mile="0" type="button" title="Girar Misión del inicio ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 0</button>
+            <button id="aramMile7Btn" data-mile="7" type="button" title="Girar Misión del Minuto 7 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 7</button>
+            <button id="aramMile14Btn" data-mile="14" type="button" title="Girar Misión del Minuto 14 ahora" class="rounded-lg border border-orange-400/55 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30">🎯 Min 14</button>
+            <label class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-hexgold/30 bg-hexpanel px-2.5 py-1 text-xs font-bold text-hexgoldlight">
+              <input id="aramAutoSpinCheck" type="checkbox" checked class="h-3.5 w-3.5 accent-hexgold" />
+              Auto-girar
+            </label>
+          </div>
+        </div>
+      </div>
+
       <!-- BARRA CONTEXTUAL DE ACCIONES DE RULETAS -->
       <div class="stagger-1 hex-border flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#24140a] via-hexpanel to-[#24140a] px-5 py-3">
         <div class="flex items-center gap-2.5">
@@ -2098,10 +2134,10 @@
 
                 <!-- Leyenda compacta del sistema de puntaje (Sin Estructuras ni Shutdowns) -->
                 <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-hexgold/25 bg-hexbg/80 px-3.5 py-2.5 text-[11px] sm:text-xs font-bold text-amber-100/90">
-                  <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2 py-0.5 text-hexgold">🏆 Victoria +150</span>
-                  <span class="rounded-lg bg-sky-500/15 border border-sky-400/35 px-2 py-0.5 text-sky-200">💪 Derrota +60</span>
-                  <span class="rounded-lg bg-emerald-500/15 border border-emerald-400/35 px-2 py-0.5 text-emerald-200">⚔️ KDA ×20 (tope +100)</span>
-                  <span class="rounded-lg bg-rose-500/20 border border-rose-400/40 px-2 py-0.5 text-rose-200">⚖️ Sanción -50</span>
+                  <span class="rounded-lg bg-hexgold/20 border border-hexgold/45 px-2 py-0.5 text-hexgold">🏆 Victoria +110</span>
+                  <span class="rounded-lg bg-sky-500/15 border border-sky-400/35 px-2 py-0.5 text-sky-200">💪 Derrota +80</span>
+                  <span class="rounded-lg bg-emerald-500/15 border border-emerald-400/35 px-2 py-0.5 text-emerald-200">⚔️ KDA ×10 (tope +30)</span>
+                  <span class="rounded-lg bg-rose-500/20 border border-rose-400/40 px-2 py-0.5 text-rose-200">⚖️ Sanción -30</span>
                 </div>
 
                 <!-- Tabla de Clasificación -->
@@ -9686,6 +9722,12 @@
         else { sabBanner.classList.add("hidden"); sabBanner.classList.remove("flex"); }
       }
 
+      const aramTimerBanner = document.getElementById("aramMissionTimerBanner");
+      if (aramTimerBanner) {
+        if (!isGrieta) { aramTimerBanner.classList.remove("hidden"); aramTimerBanner.classList.add("flex"); }
+        else { aramTimerBanner.classList.add("hidden"); aramTimerBanner.classList.remove("flex"); }
+      }
+
       const cW1 = document.getElementById("combinedW1Label");
       if (cW1) cW1.textContent = isGrieta ? "1. GRIETA 5VS5" : "1. ARAM 3VS3";
       const w1T = document.getElementById("w1CardTitle");
@@ -9865,6 +9907,128 @@
       });
       renderGrietaTimerUI();
     }
+
+    /* Reloj de Misiones ARAM (hitos 0 / 7 / 14, espejo del de Grieta) */
+    const ARAM_MILESTONES = [0, 7, 14];
+    let aramTimer = {
+      running: false,
+      elapsedSec: 0,
+      intervalId: null,
+      autoSpin: true,
+      triggered: { 0: false, 7: false, 14: false }
+    };
+
+    function renderAramTimerUI() {
+      const disp = document.getElementById("aramTimerDisplay");
+      const toggleBtn = document.getElementById("aramTimerToggleBtn");
+      const nextTxt = document.getElementById("aramNextMilestoneText");
+      const autoChk = document.getElementById("aramAutoSpinCheck");
+
+      if (disp) disp.textContent = formatClockMMSS(aramTimer.elapsedSec);
+      if (autoChk) autoChk.checked = aramTimer.autoSpin;
+      if (toggleBtn) {
+        toggleBtn.textContent = aramTimer.running ? "⏸ Pausar" : (aramTimer.elapsedSec > 0 ? "▶ Reanudar" : "▶ Iniciar");
+        toggleBtn.className = aramTimer.running
+          ? "rounded-lg border border-amber-400/70 bg-amber-500/25 px-3 py-1.5 text-xs font-extrabold text-amber-100 hover:bg-amber-500/40"
+          : "rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-3 py-1.5 text-xs font-extrabold text-emerald-100 hover:bg-emerald-500/35";
+      }
+
+      const nextMile = ARAM_MILESTONES.find(m => !aramTimer.triggered[m]);
+      if (nextTxt) {
+        if (nextMile !== undefined) {
+          const rem = Math.max(0, nextMile * 60 - aramTimer.elapsedSec);
+          nextTxt.textContent = aramTimer.running
+            ? `Faltan ${formatClockMMSS(rem)} para Min ${nextMile}`
+            : `Próximo giro: Min ${nextMile}:00`;
+        } else {
+          nextTxt.textContent = "✓ Hitos 0', 7' y 14' completados";
+        }
+      }
+
+      ARAM_MILESTONES.forEach(m => {
+        const btn = document.getElementById(`aramMile${m}Btn`);
+        if (!btn) return;
+        const done = Boolean(aramTimer.triggered[m]);
+        const isNext = nextMile === m;
+        btn.textContent = done ? `✓ Min ${m}` : `🎯 Min ${m}`;
+        btn.className = done
+          ? "rounded-lg border border-emerald-400/60 bg-emerald-500/25 px-2.5 py-1 text-xs font-extrabold text-emerald-100 hover:bg-emerald-500/35"
+          : isNext
+            ? "rounded-lg border border-hexgold bg-hexgold/20 px-2.5 py-1 text-xs font-extrabold text-hexgoldlight hover:bg-hexgold/35"
+            : "rounded-lg border border-orange-400/45 bg-orange-500/15 px-2.5 py-1 text-xs font-extrabold text-orange-100 hover:bg-orange-500/30";
+      });
+    }
+
+    function triggerAramMilestone(minMark, isManual = false) {
+      aramTimer.triggered[minMark] = true;
+      renderAramTimerUI();
+      playWinSound();
+
+      if (activeGameMode !== "aram") return;
+
+      if (isManual || aramTimer.autoSpin) {
+        if (activeMainView !== "wheels") switchMainView(false);
+        showToast(`⏰ ¡MINUTO ${minMark}:00! Girando Ruleta 2 (Misiones ARAM)...`);
+        setTimeout(() => spinWheel("w2", true), 180);
+      } else {
+        showToast(`⏰ ¡MINUTO ${minMark}:00! Toca girar la Ruleta 2 (Misiones ARAM).`);
+      }
+    }
+
+    function toggleAramTimer() {
+      initAudio();
+      if (aramTimer.running) {
+        aramTimer.running = false;
+        clearInterval(aramTimer.intervalId);
+        aramTimer.intervalId = null;
+      } else {
+        aramTimer.running = true;
+        if (!aramTimer.triggered[0]) triggerAramMilestone(0, false);
+        aramTimer.intervalId = setInterval(() => {
+          aramTimer.elapsedSec += 1;
+          ARAM_MILESTONES.forEach(m => {
+            if (m > 0 && !aramTimer.triggered[m] && aramTimer.elapsedSec >= m * 60) {
+              triggerAramMilestone(m, false);
+            }
+          });
+          renderAramTimerUI();
+        }, 1000);
+      }
+      renderAramTimerUI();
+    }
+
+    function resetAramTimer() {
+      aramTimer.running = false;
+      if (aramTimer.intervalId) {
+        clearInterval(aramTimer.intervalId);
+        aramTimer.intervalId = null;
+      }
+      aramTimer.elapsedSec = 0;
+      aramTimer.triggered = { 0: false, 7: false, 14: false };
+      renderAramTimerUI();
+      showToast("↺ Cronómetro de ARAM reiniciado (00:00).");
+    }
+
+    function adjustAramTimer(deltaSec) {
+      aramTimer.elapsedSec = Math.max(0, aramTimer.elapsedSec + deltaSec);
+      ARAM_MILESTONES.forEach(m => {
+        if (aramTimer.elapsedSec < m * 60) aramTimer.triggered[m] = false;
+      });
+      renderAramTimerUI();
+    }
+
+    document.getElementById("aramTimerToggleBtn")?.addEventListener("click", toggleAramTimer);
+    document.getElementById("aramTimerResetBtn")?.addEventListener("click", resetAramTimer);
+    document.getElementById("aramTimerMinus1Btn")?.addEventListener("click", () => adjustAramTimer(-60));
+    document.getElementById("aramTimerPlus1Btn")?.addEventListener("click", () => adjustAramTimer(60));
+    ARAM_MILESTONES.forEach(m => {
+      document.getElementById(`aramMile${m}Btn`)?.addEventListener("click", () => triggerAramMilestone(m, true));
+    });
+    document.getElementById("aramAutoSpinCheck")?.addEventListener("change", e => {
+      aramTimer.autoSpin = Boolean(e.target.checked);
+      renderAramTimerUI();
+    });
+    renderAramTimerUI();
 
     /* =========================================================================
      * 2B. SISTEMA GLOBAL DE DESHACER (RETROCEDER EN CUALQUIER APARTADO)
@@ -12515,7 +12679,11 @@
         return;
       }
 
-
+      const lateLeagueStarted = t.mode === "points" && (t.leagueMatches || []).some(m => m.played);
+      if (!existing && lateLeagueStarted && t.teams.length + 1 > MAX_POINTS_TEAMS) {
+        showToast(`🚫 La Liga por Puntos admite máximo ${MAX_POINTS_TEAMS} equipos; con el torneo ya empezado no cabe un equipo nuevo.`);
+        return;
+      }
 
       pushUndoSnapshot(existing ? `Editar ${existing.name}` : `Crear ${teamName}`);
       if (existing) {
@@ -12523,7 +12691,7 @@
         existing.players = cleanedPlayers;
         showToast(`✓ ${teamName} actualizado.`);
       } else {
-        t.teams.push({
+        const newTeam = {
           id: `team_${Date.now()}_${t.teams.length + 1}`,
           name: teamName,
           players: cleanedPlayers,
@@ -12532,12 +12700,21 @@
           originTag: "",
           wins: 0,
           benefits: []
-        });
+        };
+        t.teams.push(newTeam);
         const usedSet = new Set(cleanedPlayers.map(p => p.name.toLowerCase()));
         if (Array.isArray(t.registeredPlayers) && t.registeredPlayers.length) {
           t.registeredPlayers = t.registeredPlayers.filter(rp => !usedSet.has(rp.name.toLowerCase()));
         }
-        if (t.teams.length >= MIN_KNOCKOUT_TEAMS && t.mode === "points") {
+        if (lateLeagueStarted) {
+          const addedLate = registerLateLeagueTeam(newTeam.id);
+          showToast(`✓ ${teamName} creado e integrado a la Liga en curso (+${addedLate} cruce(s) pendientes). El progreso anterior no se toca.`);
+        } else if (t.mode === "knockout" && t.bracketRounds && t.bracketRounds.length) {
+          const placedLate = tryPlaceLateTeamInKnockout(newTeam.id);
+          showToast(placedLate
+            ? `✓ ${teamName} creado e insertado en el hueco libre del bracket.`
+            : `✓ ${teamName} creado, pero el bracket ya está cerrado: queda en espera para el próximo torneo.`);
+        } else if (t.teams.length >= MIN_KNOCKOUT_TEAMS && t.mode === "points") {
           t.mode = "knockout";
           showToast(`✓ ${teamName} creado. Al llegar a ${t.teams.length} equipos se activó 🏆 Eliminatoria.`);
         } else if (t.teams.length >= 2 && t.teams.length <= MAX_POINTS_TEAMS && t.mode === "knockout" && (!t.bracketRounds || t.bracketRounds.length === 0)) {
@@ -13623,14 +13800,14 @@
      * 8A-BIS. MOTOR DE LIGA POR PUNTOS (TODOS CONTRA TODOS — BASE 100)
      * ========================================================================= */
     const LEAGUE_POINTS = {
-      WIN: 150,
-      LOSS: 60,
+      WIN: 110,
+      LOSS: 80,
       STRUCTURE: 0,
       MAX_STRUCTURES: 0,
-      KDA_MULT: 20,
-      MAX_KDA_PTS: 100,
+      KDA_MULT: 10,
+      MAX_KDA_PTS: 30,
       SHUTDOWN: 0,
-      SANCTION: 50
+      SANCTION: 30
     };
     function getMaxLeagueStructures() {
       return activeGameMode === "grieta" ? 14 : LEAGUE_POINTS.MAX_STRUCTURES;
@@ -13678,6 +13855,50 @@
     }
 
     // Genera calendario Round-Robin (Circle Method) equilibrado por jornadas
+    function registerLateLeagueTeam(newTeamId) {
+      const t = state.tournament;
+      if (t.mode !== "points" || t.leagueFinalized) return 0;
+      if (!Array.isArray(t.leagueMatches)) t.leagueMatches = [];
+      const pairKey = (a, b) => [a, b].sort().join("|");
+      const existingPairs = new Set(t.leagueMatches.map(m => pairKey(m.t1Id, m.t2Id)));
+      const playedCount = t.leagueMatches.filter(m => m.played).length;
+      let nextRound = t.leagueMatches.reduce((mx, m) => Math.max(mx, Number(m.roundIdx) || 0), 0) + 1;
+      let added = 0;
+      const ts = Date.now();
+      t.teams.filter(tm => tm.id !== newTeamId).forEach((tm, idx) => {
+        if (existingPairs.has(pairKey(newTeamId, tm.id))) return;
+        t.leagueMatches.push({
+          id: `lm_late_${ts}_${idx}`,
+          roundIdx: nextRound++,
+          t1Id: tm.id,
+          t2Id: newTeamId,
+          winnerId: null,
+          played: false,
+          stats: {
+            t1: { structures: 0, shutdowns: 0, kills: 0, deaths: 0, assists: 0, kda: 0, points: 0 },
+            t2: { structures: 0, shutdowns: 0, kills: 0, deaths: 0, assists: 0, kda: 0, points: 0 }
+          }
+        });
+        added++;
+      });
+      const teamObj = t.teams.find(tm => tm.id === newTeamId);
+      if (teamObj) teamObj.joinedLateAtPlayed = playedCount;
+      return added;
+    }
+
+    function tryPlaceLateTeamInKnockout(newTeamId) {
+      const t = state.tournament;
+      if (t.mode !== "knockout" || !Array.isArray(t.bracketRounds)) return false;
+      for (const round of t.bracketRounds) {
+        for (const m of (round.matchups || [])) {
+          if (m.played || m.winnerId) continue;
+          if (!m.t1Id && m.t2Id) { m.t1Id = newTeamId; return true; }
+          if (!m.t2Id && m.t1Id) { m.t2Id = newTeamId; return true; }
+        }
+      }
+      return false;
+    }
+
     function generateLeagueSchedule(skipUndo = false) {
       const t = state.tournament;
       const teams = [...t.teams];
@@ -13838,6 +14059,11 @@
         const r2 = map.get(m.t2Id);
         const s1 = (m.stats && m.stats.t1) || {};
         const s2 = (m.stats && m.stats.t2) || {};
+        const matchPointsFor = (teamId, stats) => {
+          const basePts = m.winnerId === teamId ? LEAGUE_POINTS.WIN : LEAGUE_POINTS.LOSS;
+          const kdaPts = Math.min(LEAGUE_POINTS.MAX_KDA_PTS, Math.round((Number(stats && stats.kda) || 0) * LEAGUE_POINTS.KDA_MULT));
+          return basePts + kdaPts;
+        };
         if (r1) {
           r1.played++;
           if (m.winnerId === m.t1Id) r1.wins++; else r1.losses++;
@@ -13845,7 +14071,7 @@
           r1.kdaSum += Number(s1.kda) || 0;
           r1.shutdowns += Number(s1.shutdowns) || (s1.shutdown ? 1 : 0);
           r1.sanctions += Number(s1.sanctions) || 0;
-          r1.points += Number(s1.points) || 0;
+          r1.points += matchPointsFor(m.t1Id, s1);
         }
         if (r2) {
           r2.played++;
@@ -13854,7 +14080,7 @@
           r2.kdaSum += Number(s2.kda) || 0;
           r2.shutdowns += Number(s2.shutdowns) || (s2.shutdown ? 1 : 0);
           r2.sanctions += Number(s2.sanctions) || 0;
-          r2.points += Number(s2.points) || 0;
+          r2.points += matchPointsFor(m.t2Id, s2);
         }
       });
 
@@ -14080,7 +14306,7 @@
       const lines = [
         `📊 **TABLA DE POSICIONES — LIGA ${activeGameMode === "grieta" ? "GRIETA RULETA" : "ARAM RULETA"} (${t.teamSize}vs${t.teamSize})** 📊`,
         `• Progreso: **${playedM}/${totalM} partidas jugadas**`,
-        `• Sistema: 🏆 Victoria +150 | 💪 Derrota +60 | ⚔️ KDA×20 (máx +100) | ⚖️ Sanción -50`,
+        `• Sistema: 🏆 Victoria +110 | 💪 Derrota +80 | ⚔️ KDA×10 (máx +30) | ⚖️ Sanción -30`,
         ""
       ];
       standings.forEach((r, idx) => {
@@ -21011,6 +21237,10 @@
           </div>
           <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
             <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-amber-400/60 bg-amber-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-100">⏰ Reloj v42</span>
+              <span><strong>Reloj de Misiones ARAM, equipo tardío y puntos recalculados:</strong> cronómetro en ARAM con auto-giro en los minutos 0, 7 y 14; en Liga puedes crear un equipo a mitad de torneo y se añaden solo sus cruces pendientes sin tocar el progreso; y la Liga pasa a Victoria +110 · Derrota +80 · KDA ×10 (máx +30) · Sanción −30, recalculándose al vuelo en toda la tabla.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
               <span class="shrink-0 rounded-md border border-rose-400/60 bg-rose-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-rose-200">🏆 Final v41</span>
               <span><strong>Beneficio con dueño y pantallas finales renovadas:</strong> en tu portal verás si el beneficio es tuyo, del rival contra ti o sigue pendiente; y el podio ahora se levanta en pedestales (1.º centro, puntos y récord), con campeón y jugador (victoria/derrota) rediseñados en ambos temas.</span>
             </li>
@@ -21407,7 +21637,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.S52-r12";
+      const APP_VERSION = "2026.S52-r13";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
