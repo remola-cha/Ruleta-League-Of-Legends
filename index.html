@@ -933,6 +933,13 @@
       box-shadow: 0 0 44px rgba(255, 198, 33, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.6) !important;
     }
 
+    /* v44 · selector de fase de ruletas 2/3 */
+    .v44-phase-active {
+      background: #FFC621 !important;
+      color: #2B1A12 !important;
+      border-color: #B45309 !important;
+    }
+
   </style>
   <script>
     (function initTrufasErrorReporting() {
@@ -1671,6 +1678,20 @@
         </div>
       </div>
 
+      <!-- v44: fase de Misiones/Beneficios -->
+      <div class="hex-border flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-hexpanel/90 px-4 py-3">
+        <div class="min-w-0">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-hexgold">🎚️ Fase de Misiones y Beneficios</p>
+          <p id="wheelPhaseInfo" class="text-[11px] font-semibold text-amber-100/80">Auto (reloj): Misiones — · Beneficios —</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Fase de las ruletas de misiones y beneficios">
+          <button type="button" data-phase="auto" class="v44-phase-btn rounded-lg border border-amber-200/30 bg-hexcard px-2.5 py-1.5 text-xs font-extrabold text-amber-100 transition hover:border-hexgold/60">⏰ Auto</button>
+          <button type="button" data-phase="temprana" class="v44-phase-btn rounded-lg border border-amber-200/30 bg-hexcard px-2.5 py-1.5 text-xs font-extrabold text-amber-100 transition hover:border-hexgold/60">🌅 Temprana</button>
+          <button type="button" data-phase="media" class="v44-phase-btn rounded-lg border border-amber-200/30 bg-hexcard px-2.5 py-1.5 text-xs font-extrabold text-amber-100 transition hover:border-hexgold/60">⚔️ Media</button>
+          <button type="button" data-phase="tardia" class="v44-phase-btn rounded-lg border border-amber-200/30 bg-hexcard px-2.5 py-1.5 text-xs font-extrabold text-amber-100 transition hover:border-hexgold/60">🏁 Tardía</button>
+        </div>
+      </div>
+
       <!-- BARRA CONTEXTUAL DE ACCIONES DE RULETAS -->
       <div class="stagger-1 hex-border flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#24140a] via-hexpanel to-[#24140a] px-5 py-3">
         <div class="flex items-center gap-2.5">
@@ -2118,7 +2139,7 @@
                       <h3 class="font-display text-xl sm:text-2xl font-bold text-hexgold trufa-title-glow">📊 TABLA DE POSICIONES — LIGA POR PUNTOS</h3>
                       <span id="leagueProgressBadge" class="rounded-xl border border-hexgold/45 bg-hexbg px-3 py-1 text-xs font-extrabold text-hexgoldlight">0 / 0 partidas</span>
                     </div>
-                    <p class="text-xs text-amber-100/75">Formato para 2 a 4 equipos (Todos contra Todos). Al completar los cruces, el puntaje define el podio final.</p>
+                    <p class="text-xs text-amber-100/75">Formato Todos contra Todos · admite equipos tardíos tras empezar. Al completar los cruces, el puntaje define el podio final.</p>
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
                     <button id="regenLeagueBtn" type="button" class="rounded-xl border border-hexcyan/50 bg-hexcyan/15 px-3 py-2 text-xs font-bold text-orange-100 hover:bg-hexcyan/30">🎲 Calendario</button>
@@ -2997,7 +3018,13 @@
       "Habilidad: Clutch 1v2 — El primer jugador que consiga una kill estando solo contra 2 enemigos vivos da un giro en Beneficios a su equipo.",
       "Habilidad: Racha del Líder — El primer Líder que llegue a 5 kills sin morir da un giro en Beneficios a su equipo.",
       "Combate: Torre Protegida — El primer equipo que consiga una kill bajo su propia torre mientras los 3 están vivos gana un giro en Beneficios.",
-      "Objetivos: Primera Torre en Equipo — La primera torreta que caiga mientras los 3 jugadores del equipo atacante están vivos da un giro en Beneficios."
+      "Objetivos: Primera Torre en Equipo — La primera torreta que caiga mientras los 3 jugadores del equipo atacante están vivos da un giro en Beneficios.",
+      "Combate: Próxima Kill Limpia — El primer equipo que consiga una kill a partir de ahora sin perder a ningún aliado gana un giro en Beneficios.",
+      "Combate: Carrera de +5 Kills — El primer equipo que sume 5 kills adicionales desde el marcador actual gana un giro en Beneficios.",
+      "Objetivos: Próxima Torreta — El primer equipo que destruya la siguiente torreta enemiga a partir de ahora gana un giro en Beneficios.",
+      "Combate: Kill del que va por Detrás — El primer equipo que, yendo por debajo en el marcador, consiga una kill gana un giro en Beneficios.",
+      "Combate: Kill para Cerrar — La primera kill conseguida con el inhibidor enemigo destruido da un giro en Beneficios a su equipo.",
+      "Combate: Ace de Cierre — El primer Exterminio (Ace) conseguido a partir del minuto 14 gana un giro en Beneficios."
     ];
 
     const DEFAULT_WHEEL_3 = [
@@ -3005,11 +3032,9 @@
       "Beneficio: Prohibido Calzado — El equipo rival tiene prohibido comprar botas (básicas o mejoradas) hasta el minuto 10:00.",
       "Beneficio: Sin Flash — 2 rivales (elegidos por tu equipo) deben jugar toda la partida sin Destello (Flash).",
       "Beneficio: Impuesto de Sangre — 1 rival elegido por su equipo debe regalar la Primera Sangre en el centro del puente antes de que salgan minions.",
-      "Beneficio: Sabotaje de Draft — Tu equipo impone 1 campeón obligatorio al rival dentro de su temática o condición actual.",
       "Beneficio: Salida Tardía — 1 rival (elegido por tu equipo) debe esperar 30 segundos AFK en su fuente al iniciar la partida.",
       "Beneficio: Embargo de Objetos — El equipo rival tiene prohibido completar objetos legendarios enteros hasta el minuto 8:00 (solo componentes).",
       "Beneficio: Cambio de Hechizos Forzado — Tu equipo elige los 2 hechizos de invocador obligatorios para 1 jugador rival.",
-      "Beneficio: Escudo Anti-Ban — El equipo rival pierde todos sus bloqueos en la fase de selección (bans en blanco).",
       "Beneficio: Reliquias Regaladas — Las primeras 3 reliquias de vida del puente son gratis para tu equipo sin que el rival pueda pelearlas.",
       "Beneficio: Peaje de Reliquias — Durante 90 segundos, el equipo rival no puede usar sus propias reliquias de vida.",
       "Beneficio: Sin Orbe Guardián — El equipo rival no puede comprar el Orbe Guardián hasta el minuto 8:00.",
@@ -3018,7 +3043,14 @@
       "Beneficio: Salida en Filas — El equipo rival sale de la fuente de uno en uno, con 10 segundos de separación, hasta el minuto 2:00.",
       "Beneficio: Sin Segundo Hechizo — 1 rival elegido por tu equipo juega sin su segundo hechizo de invocador hasta el minuto 10:00.",
       "Beneficio: Doble Ración — Durante 2 minutos, tu equipo puede usar las reliquias del lado rival.",
-      "Beneficio: Intercambio de Campeones — Eliges 2 campeones del roster rival y este entrega 1 de ellos a cambio de 1 de los vuestros a tu elección."
+      "Beneficio: Sin Señales — El equipo rival no puede usar pings de comunicación durante 3 minutos.",
+      "Beneficio: Ruta Prohibida — Durante 2 minutos, el rival solo puede cruzar el puente por los arbustos laterales, no por el centro.",
+      "Beneficio: Embargo de Botas Mejoradas — El equipo rival no puede mejorar sus botas hasta el minuto 10:00.",
+      "Beneficio: Prohibido Calzado Exprés — El equipo rival no puede comprar botas durante los próximos 3 minutos.",
+      "Beneficio: Embargo Exprés — El equipo rival no puede completar objetos legendarios enteros durante los próximos 3 minutos (solo componentes).",
+      "Beneficio: Sin Orbe por 3 Minutos — El equipo rival no puede comprar el Orbe Guardián durante los próximos 3 minutos.",
+      "Beneficio: Torre Blindada Exprés — Tu primera torre es invulnerable durante los próximos 2 minutos.",
+      "Beneficio: Embargo de Cierre — El equipo rival no puede completar su próximo objeto legendario hasta que pasen 2 minutos."
     ];
 
     const DEFAULT_CHAMPS_DB = {
@@ -6272,7 +6304,10 @@
       "Objetivos: Doble Inhibidor — El primer equipo que tenga dos inhibidores enemigos destruidos a la vez gana un giro en Beneficios.",
       "Objetivos: Torres del Nexo — El primer equipo que destruya una torreta del Nexo enemigo gana un giro en Beneficios.",
       "Objetivos: Ambas Torres del Nexo — El primer equipo que destruya las dos torretas del Nexo enemigo gana un giro en Beneficios.",
-      "Habilidad: Remontada Exprés — Si el equipo que va perdiendo en kills logra empatar o superar el marcador a partir de ahora, gana automáticamente un giro en Beneficios."
+      "Habilidad: Remontada Exprés — Si el equipo que va perdiendo en kills logra empatar o superar el marcador a partir de ahora, gana automáticamente un giro en Beneficios.",
+      "Combate: Kill del Mid Rival — El primer equipo que elimine al Mid Laner enemigo a partir de ahora gana un giro en Beneficios.",
+      "Objetivos: Nexo Expuesto — La primera kill conseguida con el nexo enemigo al descubierto (sin inhibidor) da un giro en Beneficios a su equipo.",
+      "Combate: Ace de Cierre — El primer Exterminio (Ace) conseguido a partir del minuto 20 gana un giro en Beneficios."
     ];
 
     const GRIETA_WHEEL_3 = [
@@ -6280,20 +6315,27 @@
       "Beneficio: Prohibido Calzado — El equipo rival tiene prohibido comprar botas (básicas o mejoradas) hasta el minuto 12:00.",
       "Beneficio: Sin Flash — 2 rivales (elegidos por tu equipo) deben jugar toda la partida sin Destello (Flash).",
       "Beneficio: Impuesto de Sangre — 1 rival elegido por su equipo debe regalar la Primera Sangre en el río antes de que salgan los minions.",
-      "Beneficio: Sabotaje de Draft — Tu equipo impone 1 campeón obligatorio al rival dentro de su temática o condición actual.",
       "Beneficio: Sin Jungla al Inicio — El jungla rival juega sin leash y no puede empezar su primer campamento hasta el min 1:45.",
       "Beneficio: Embargo de Objetos — El equipo rival tiene prohibido completar objetos legendarios enteros hasta el minuto 10:00 (solo componentes).",
       "Beneficio: Cambio de Líneas Forzado — Al minuto 1:00 eliges a 2 rivales que deben intercambiar sus roles/líneas obligatoriamente.",
-      "Beneficio: Escudo Anti-Ban — El equipo rival pierde todos sus bloqueos en la fase de selección (5 bans en blanco).",
       "Beneficio: Dragón Regalado — El primer Dragón Elemental de la partida es gratis para tu equipo sin que el rival pueda contestarlo.",
       "Beneficio: Heraldo Regalado — El primer Heraldo de la partida es gratis para tu equipo sin que el rival pueda contestarlo.",
       "Beneficio: Torre de Mid Blindada — Tu torre de Mid es invulnerable hasta el minuto 6:00.",
-      "Beneficio: Veto de Campeón — Tras los bans, baneáis 1 pick ya elegido por el rival; debe cambiarlo por otro de su mismo rol.",
       "Beneficio: Río Cerrado — El equipo rival no puede usar la mitad del río de su lado antes del minuto 3:00.",
       "Beneficio: Sin Segundo Hechizo del Jungla — El jungla rival juega sin su segundo hechizo de invocador hasta el minuto 10:00.",
       "Beneficio: Sin Leash en Bot — El jungla rival no puede asistir a su bot lane en su primer campamento.",
       "Beneficio: Segundo Dragón Regalado — El segundo Dragón Elemental es gratis para tu equipo sin que el rival pueda contestarlo.",
-      "Beneficio: Centinela Prohibido — El equipo rival no puede colocar centinelas de visión en el río antes del minuto 6:00."
+      "Beneficio: Centinela Prohibido — El equipo rival no puede colocar centinelas de visión en el río antes del minuto 6:00.",
+      "Beneficio: Jungla Cerrada — Durante 3 minutos, el jungla rival no puede entrar en tu jungla.",
+      "Beneficio: Líneas Congeladas — Durante 3 minutos, el rival no puede empujar oleadas más allá del río.",
+      "Beneficio: Silencio en los Pings — El equipo rival no puede usar pings de comunicación durante 3 minutos.",
+      "Beneficio: Prohibido Calzado Exprés — El equipo rival no puede comprar botas durante los próximos 3 minutos.",
+      "Beneficio: Embargo Exprés — El equipo rival no puede completar objetos legendarios enteros durante los próximos 3 minutos (solo componentes).",
+      "Beneficio: Sin Segundo Hechizo Exprés — El jungla rival juega sin su segundo hechizo de invocador durante los próximos 3 minutos.",
+      "Beneficio: Centinela Prohibido Exprés — El equipo rival no puede colocar centinelas de visión en el río durante los próximos 2 minutos.",
+      "Beneficio: Dragón Regalado Tardío — El próximo Dragón Elemental es gratis para tu equipo sin que el rival pueda contestarlo.",
+      "Beneficio: Barón Regalado — El próximo Barón Nashor es gratis para tu equipo sin que el rival pueda contestarlo.",
+      "Beneficio: Torre Blindada Exprés — Tu torre de Mid es invulnerable durante los próximos 2 minutos."
     ];
 
     const GRIETA_CHAMPS_DB = {
@@ -9426,6 +9468,7 @@
         expansionV2Applied: true,
         expansionV31Applied: true,
         expansionV40Applied: true,
+        expansionV44Applied: true,
         champsDb: JSON.parse(JSON.stringify(def.champsDb)),
         wheels: {
           w1: {
@@ -9631,6 +9674,36 @@
           state.expansionV40Applied = true;
           setTimeout(() => saveState(), 50);
         }
+        if (!parsed.expansionV44Applied) {
+          const defV44 = getModeDefaults(activeGameMode);
+          const removalsV44 = {
+            w2: [],
+            w3: activeGameMode === "grieta"
+              ? [
+                  "Beneficio: Sabotaje de Draft — Tu equipo impone 1 campeón obligatorio al rival dentro de su temática o condición actual.",
+                  "Beneficio: Escudo Anti-Ban — El equipo rival pierde todos sus bloqueos en la fase de selección (5 bans en blanco).",
+                  "Beneficio: Veto de Campeón — Tras los bans, baneáis 1 pick ya elegido por el rival; debe cambiarlo por otro de su mismo rol."
+                ]
+              : [
+                  "Beneficio: Sabotaje de Draft — Tu equipo impone 1 campeón obligatorio al rival dentro de su temática o condición actual.",
+                  "Beneficio: Escudo Anti-Ban — El equipo rival pierde todos sus bloqueos en la fase de selección (bans en blanco).",
+                  "Beneficio: Intercambio de Campeones — Eliges 2 campeones del roster rival y este entrega 1 de ellos a cambio de 1 de los vuestros a tu elección."
+                ]
+          };
+          ["w2", "w3"].forEach(id => {
+            const w = state.wheels[id];
+            w.allItems = w.allItems.filter(item => !removalsV44[id].includes(item));
+            w.activeItems = w.activeItems.filter(item => !removalsV44[id].includes(item));
+            (defV44[id] || []).forEach(item => {
+              if (!w.allItems.includes(item)) {
+                w.allItems.push(item);
+                if (!w.activeItems.includes(item)) w.activeItems.push(item);
+              }
+            });
+          });
+          state.expansionV44Applied = true;
+          setTimeout(() => saveState(), 50);
+        }
         if (parsed.tournament && typeof parsed.tournament === "object") {
           state.tournament = {
             ...state.tournament,
@@ -9679,6 +9752,7 @@
           expansionV2Applied: true,
           expansionV31Applied: true,
           expansionV40Applied: true,
+          expansionV44Applied: true,
           champsDb: state.champsDb,
           wheels: {
             w1: { allItems: state.wheels.w1.allItems, activeItems: state.wheels.w1.activeItems, filter: state.wheels.w1.filter, multiCount: state.wheels.w1.multiCount, lastWinners: state.wheels.w1.lastWinners },
@@ -10620,11 +10694,158 @@
     /* =========================================================================
      * 4. LÓGICA DE LAS 3 RULETAS: FILTROS, DIBUJO CANVAS Y GIRO (1-5)
      * ========================================================================= */
+    /* v44 · pools por fase (solo ítems restringidos; el resto vale en todas las fases) */
+    const WHEEL_PHASE_POOLS = {
+      aram: {
+        w2: {
+          temprana: [
+            "Combate: Primera Sangre — El primer equipo en conseguir la Primera Sangre gana un giro en Beneficios.",
+            "Combate: Carrera a 10 Kills — El primer equipo en llegar a 10 kills en el marcador gana un giro en Beneficios.",
+            "Combate: Carrera a 15 Kills — El primer equipo en llegar a 15 kills en el marcador gana un giro en Beneficios.",
+            "Objetivos: Primera Torreta — El primer equipo que destruya la primera torreta enemiga gana un giro en Beneficios.",
+            "Objetivos: Primera Torre en Equipo — La primera torreta que caiga mientras los 3 jugadores del equipo atacante están vivos da un giro en Beneficios."
+          ],
+          media: [
+            "Combate: Próxima Kill Limpia — El primer equipo que consiga una kill a partir de ahora sin perder a ningún aliado gana un giro en Beneficios.",
+            "Combate: Carrera de +5 Kills — El primer equipo que sume 5 kills adicionales desde el marcador actual gana un giro en Beneficios.",
+            "Objetivos: Próxima Torreta — El primer equipo que destruya la siguiente torreta enemiga a partir de ahora gana un giro en Beneficios.",
+            "Combate: Kill del que va por Detrás — El primer equipo que, yendo por debajo en el marcador, consiga una kill gana un giro en Beneficios."
+          ],
+          tardia: [
+            "Combate: Kill para Cerrar — La primera kill conseguida con el inhibidor enemigo destruido da un giro en Beneficios a su equipo.",
+            "Combate: Ace de Cierre — El primer Exterminio (Ace) conseguido a partir del minuto 14 gana un giro en Beneficios."
+          ]
+        },
+        w3: {
+          temprana: [
+            "Beneficio: Paseo por el Puente — El equipo enemigo debe quedarse AFK detrás de su primera torre durante los primeros 45s tras salir minions.",
+            "Beneficio: Prohibido Calzado — El equipo rival tiene prohibido comprar botas (básicas o mejoradas) hasta el minuto 10:00.",
+            "Beneficio: Impuesto de Sangre — 1 rival elegido por su equipo debe regalar la Primera Sangre en el centro del puente antes de que salgan minions.",
+            "Beneficio: Salida Tardía — 1 rival (elegido por tu equipo) debe esperar 30 segundos AFK en su fuente al iniciar la partida.",
+            "Beneficio: Embargo de Objetos — El equipo rival tiene prohibido completar objetos legendarios enteros hasta el minuto 8:00 (solo componentes).",
+            "Beneficio: Sin Orbe Guardián — El equipo rival no puede comprar el Orbe Guardián hasta el minuto 8:00.",
+            "Beneficio: Torre Blindada — Tu primera torre es invulnerable hasta el minuto 5:00.",
+            "Beneficio: Sin Segundo Hechizo — 1 rival elegido por tu equipo juega sin su segundo hechizo de invocador hasta el minuto 10:00.",
+            "Beneficio: Embargo de Botas Mejoradas — El equipo rival no puede mejorar sus botas hasta el minuto 10:00."
+          ],
+          media: [
+            "Beneficio: Prohibido Calzado Exprés — El equipo rival no puede comprar botas durante los próximos 3 minutos.",
+            "Beneficio: Embargo Exprés — El equipo rival no puede completar objetos legendarios enteros durante los próximos 3 minutos (solo componentes).",
+            "Beneficio: Sin Orbe por 3 Minutos — El equipo rival no puede comprar el Orbe Guardián durante los próximos 3 minutos.",
+            "Beneficio: Torre Blindada Exprés — Tu primera torre es invulnerable durante los próximos 2 minutos."
+          ],
+          tardia: [
+            "Beneficio: Embargo de Cierre — El equipo rival no puede completar su próximo objeto legendario hasta que pasen 2 minutos.",
+            "Beneficio: Torre Blindada Exprés — Tu primera torre es invulnerable durante los próximos 2 minutos."
+          ]
+        }
+      },
+      grieta: {
+        w2: {
+          temprana: [],
+          media: [
+            "Combate: Kill del Mid Rival — El primer equipo que elimine al Mid Laner enemigo a partir de ahora gana un giro en Beneficios."
+          ],
+          tardia: [
+            "Objetivos: Nexo Expuesto — La primera kill conseguida con el nexo enemigo al descubierto (sin inhibidor) da un giro en Beneficios a su equipo.",
+            "Combate: Ace de Cierre — El primer Exterminio (Ace) conseguido a partir del minuto 20 gana un giro en Beneficios."
+          ]
+        },
+        w3: {
+          temprana: [
+            "Beneficio: Paseo por el Río — El equipo enemigo debe quedarse AFK en el río durante los primeros 45s tras salir minions (o hasta el min 2:00).",
+            "Beneficio: Prohibido Calzado — El equipo rival tiene prohibido comprar botas (básicas o mejoradas) hasta el minuto 12:00.",
+            "Beneficio: Impuesto de Sangre — 1 rival elegido por su equipo debe regalar la Primera Sangre en el río antes de que salgan los minions.",
+            "Beneficio: Sin Jungla al Inicio — El jungla rival juega sin leash y no puede empezar su primer campamento hasta el min 1:45.",
+            "Beneficio: Embargo de Objetos — El equipo rival tiene prohibido completar objetos legendarios enteros hasta el minuto 10:00 (solo componentes).",
+            "Beneficio: Cambio de Líneas Forzado — Al minuto 1:00 eliges a 2 rivales que deben intercambiar sus roles/líneas obligatoriamente.",
+            "Beneficio: Dragón Regalado — El primer Dragón Elemental de la partida es gratis para tu equipo sin que el rival pueda contestarlo.",
+            "Beneficio: Heraldo Regalado — El primer Heraldo de la partida es gratis para tu equipo sin que el rival pueda contestarlo.",
+            "Beneficio: Torre de Mid Blindada — Tu torre de Mid es invulnerable hasta el minuto 6:00.",
+            "Beneficio: Río Cerrado — El equipo rival no puede usar la mitad del río de su lado antes del minuto 3:00.",
+            "Beneficio: Sin Leash en Bot — El jungla rival no puede asistir a su bot lane en su primer campamento.",
+            "Beneficio: Centinela Prohibido — El equipo rival no puede colocar centinelas de visión en el río antes del minuto 6:00.",
+            "Beneficio: Segundo Dragón Regalado — El segundo Dragón Elemental es gratis para tu equipo sin que el rival pueda contestarlo.",
+            "Beneficio: Sin Segundo Hechizo del Jungla — El jungla rival juega sin su segundo hechizo de invocador hasta el minuto 10:00."
+          ],
+          media: [
+            "Beneficio: Prohibido Calzado Exprés — El equipo rival no puede comprar botas durante los próximos 3 minutos.",
+            "Beneficio: Embargo Exprés — El equipo rival no puede completar objetos legendarios enteros durante los próximos 3 minutos (solo componentes).",
+            "Beneficio: Centinela Prohibido Exprés — El equipo rival no puede colocar centinelas de visión en el río durante los próximos 2 minutos.",
+            "Beneficio: Segundo Dragón Regalado — El segundo Dragón Elemental es gratis para tu equipo sin que el rival pueda contestarlo.",
+            "Beneficio: Dragón Regalado Tardío — El próximo Dragón Elemental es gratis para tu equipo sin que el rival pueda contestarlo.",
+            "Beneficio: Torre Blindada Exprés — Tu torre de Mid es invulnerable durante los próximos 2 minutos."
+          ],
+          tardia: [
+            "Beneficio: Dragón Regalado Tardío — El próximo Dragón Elemental es gratis para tu equipo sin que el rival pueda contestarlo.",
+            "Beneficio: Barón Regalado — El próximo Barón Nashor es gratis para tu equipo sin que el rival pueda contestarlo.",
+            "Beneficio: Torre Blindada Exprés — Tu torre de Mid es invulnerable durante los próximos 2 minutos."
+          ]
+        }
+      }
+    };
+
+    try { window.__trufasPhaseMode = localStorage.getItem("trufas_phase_v44") || "auto"; } catch (e) { window.__trufasPhaseMode = "auto"; }
+
+    function getWheelPhaseFor(wheelId) {
+      if (wheelId !== "w2" && wheelId !== "w3") return null;
+      const sel = window.__trufasPhaseMode || "auto";
+      if (sel === "temprana" || sel === "media" || sel === "tardia") return sel;
+      const timer = activeGameMode === "grieta" ? grietaTimer : aramTimer;
+      const elapsed = timer && timer.elapsedSec > 0 ? timer.elapsedSec : 0;
+      if (activeGameMode === "grieta") return elapsed < 600 ? "temprana" : elapsed < 1200 ? "media" : "tardia";
+      return elapsed < 420 ? "temprana" : elapsed < 840 ? "media" : "tardia";
+    }
+
+    function isItemValidForPhase(wheelId, item, phase) {
+      const pools = WHEEL_PHASE_POOLS[activeGameMode] && WHEEL_PHASE_POOLS[activeGameMode][wheelId];
+      if (!pools) return true;
+      const inTemprana = pools.temprana.includes(item);
+      const inMedia = pools.media.includes(item);
+      const inTardia = pools.tardia.includes(item);
+      if (!inTemprana && !inMedia && !inTardia) return true;
+      return phase === "temprana" ? inTemprana : phase === "media" ? inMedia : inTardia;
+    }
+
+    function updateWheelPhaseInfo() {
+      const info = document.getElementById("wheelPhaseInfo");
+      const phase = getWheelPhaseFor("w2");
+      const phaseLabel = phase === "temprana" ? "Temprana" : phase === "media" ? "Media" : "Tardía";
+      const countFor = (wid) => {
+        const w = state.wheels[wid];
+        if (!w || !phase) return 0;
+        return w.activeItems.filter(item => isItemValidForPhase(wid, item, phase)).length;
+      };
+      if (info) {
+        info.textContent = `${String(window.__trufasPhaseMode || "auto") === "auto" ? "Auto (reloj)" : "Manual"} · Fase ${phaseLabel}: Misiones ${countFor("w2")} · Beneficios ${countFor("w3")}`;
+      }
+      document.querySelectorAll(".v44-phase-btn").forEach(btn => {
+        const isActive = btn.dataset.phase === String(window.__trufasPhaseMode || "auto");
+        btn.classList.toggle("v44-phase-active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    document.querySelectorAll(".v44-phase-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        window.__trufasPhaseMode = btn.dataset.phase || "auto";
+        try { localStorage.setItem("trufas_phase_v44", window.__trufasPhaseMode); } catch (e) {}
+        updateWheelPhaseInfo();
+        drawWheel("w2");
+        drawWheel("w3");
+      });
+    });
+    setInterval(updateWheelPhaseInfo, 1500);
+
     function getFilteredItems(wheelId) {
       const w = state.wheels[wheelId];
       if (!w) return [];
-      if (wheelId === "w3" || w.filter === "Todas") return w.activeItems;
-      return w.activeItems.filter(item => getCategory(item) === w.filter);
+      let items = (wheelId === "w3" || w.filter === "Todas") ? w.activeItems : w.activeItems.filter(item => getCategory(item) === w.filter);
+      if (wheelId === "w2" || wheelId === "w3") {
+        const phase = w.spinPhase || getWheelPhaseFor(wheelId);
+        if (phase) items = items.filter(item => isItemValidForPhase(wheelId, item, phase));
+      }
+      return items;
     }
 
     function renderWheelMeta(wheelId) {
@@ -11300,6 +11521,7 @@
       initAudio();
       playLaunchWhoosh();
       w.spinning = true;
+      w.spinPhase = getWheelPhaseFor(wheelId);
       const wrapEl = document.getElementById(`wheelWrap${wheelId.toUpperCase()}`);
       const glowCls = wheelId === "w1" ? "wheel-spinning-gold" : wheelId === "w2" ? "wheel-spinning-cyan" : "wheel-spinning-emerald";
       if (wrapEl) wrapEl.classList.add(glowCls);
@@ -11379,6 +11601,7 @@
           w.spinning = false;
           w.highlightIdx = chosenIndices[0];
           w.highlightUntil = performance.now() + 2200;
+          setTimeout(() => { const sw = state.wheels[wheelId]; if (sw) sw.spinPhase = null; }, 2400);
           w.ballVisible = !reduceMotion;
           w.ballAngle = endBallAngle;
           w.ballRadius = ballPocketR;
@@ -12648,7 +12871,7 @@
       });
     }
 
-    function saveTeamEditorModal() {
+    async function saveTeamEditorModal() {
       const t = state.tournament;
       const nameInput = document.getElementById("teamEditorNameInput");
       const teamName = (nameInput.value || "").trim() || `Equipo ${t.teams.length + 1}`;
@@ -12679,9 +12902,9 @@
         return;
       }
 
-      const lateLeagueStarted = t.mode === "points" && (t.leagueMatches || []).some(m => m.played);
-      if (!existing && lateLeagueStarted && t.teams.length + 1 > MAX_POINTS_TEAMS) {
-        showToast(`🚫 La Liga por Puntos admite máximo ${MAX_POINTS_TEAMS} equipos; con el torneo ya empezado no cabe un equipo nuevo.`);
+      const lateLeagueStarted = t.mode === "points" && Array.isArray(t.leagueMatches) && t.leagueMatches.length > 0;
+      if (!existing && lateLeagueStarted && t.leagueFinalized) {
+        showToast("🚫 La Liga ya está finalizada; no se puede añadir un equipo nuevo.");
         return;
       }
 
@@ -12706,7 +12929,16 @@
         if (Array.isArray(t.registeredPlayers) && t.registeredPlayers.length) {
           t.registeredPlayers = t.registeredPlayers.filter(rp => !usedSet.has(rp.name.toLowerCase()));
         }
-        if (lateLeagueStarted) {
+        if (lateLeagueStarted && t.teams.length >= 5) {
+          const convertIt = await askLateTeamConversionChoice(t.teams.length);
+          if (convertIt) {
+            convertLeagueToSeededKnockout();
+            showToast(`✓ ${teamName} creado. Liga convertida a 🏆 Eliminatoria sembrada por la tabla actual.`);
+          } else {
+            const addedLate = registerLateLeagueTeam(newTeam.id);
+            showToast(`✓ ${teamName} creado e integrado a la Liga en curso (+${addedLate} cruce(s) pendientes, ${t.teams.length} equipos). El progreso anterior no se toca.`);
+          }
+        } else if (lateLeagueStarted) {
           const addedLate = registerLateLeagueTeam(newTeam.id);
           showToast(`✓ ${teamName} creado e integrado a la Liga en curso (+${addedLate} cruce(s) pendientes). El progreso anterior no se toca.`);
         } else if (t.mode === "knockout" && t.bracketRounds && t.bracketRounds.length) {
@@ -12772,7 +13004,33 @@
     }
 
     // FASE 1: Generar Ronda 1 (Cruces 0v0)
-    function generateRoundBracket(skipUndo = false) {
+    async function askLateTeamConversionChoice(teamCount) {
+      const totalLeagueMatches = teamCount * (teamCount - 1) / 2;
+      const msg = `La Liga pasará a ${teamCount} equipos (${totalLeagueMatches} partidos en total). ¿Convertir a Eliminatoria sembrada por la tabla actual o seguir en Liga añadiendo los cruces del equipo nuevo? Si conviertes, los puntos ya jugados sirven como cabezas de serie y el campeón lo deciden las eliminatorias.`;
+      if (typeof showConfirmDialog === "function") {
+        return await showConfirmDialog(msg, {
+          title: `Llega el ${teamCount}.º equipo — ¿cómo seguimos?`,
+          confirmText: "🏆 Convertir a Eliminatoria",
+          cancelText: "📊 Seguir en Liga"
+        });
+      }
+      console.error("[Trufas] showConfirmDialog no disponible para elegir formato tardío; se mantiene la Liga.");
+      return false;
+    }
+    window.__askLateTeamConversionChoice = askLateTeamConversionChoice;
+
+    function convertLeagueToSeededKnockout() {
+      const t = state.tournament;
+      const rows = computeLeagueStandings();
+      const order = new Map(rows.map((r, idx) => [r.teamId, idx]));
+      t.teams.sort((a, b) => (order.get(a.id) ?? 999) - (order.get(b.id) ?? 999));
+      t.mode = "knockout";
+      generateRoundBracket(true, true);
+      return true;
+    }
+    window.__convertLeagueToSeededKnockout = convertLeagueToSeededKnockout;
+
+    function generateRoundBracket(skipUndo = false, seeded = false) {
       const t = state.tournament;
       const alive = t.teams.filter(tm => tm.status !== "eliminated");
       if (alive.length < 2) {
@@ -12802,7 +13060,7 @@
         tm.benefits = [];
       });
 
-      const pool = shuffleArray(alive);
+      const pool = seeded ? [...alive] : shuffleArray(alive);
       const matchups = [];
 
       if (pool.length === 2) {
@@ -12829,23 +13087,40 @@
         t.isFinalRound = false;
 
         if (pool.length % 2 === 1) {
-          const byeTeam = pool.pop();
+          const byeTeam = seeded ? pool.shift() : pool.pop();
           byeTeam.status = "bye";
           byeTeam.hasBenefit = false;
           byeTeam.originTag = "waiting_r1";
           t.waitingTeamId = byeTeam.id;
         }
-        for (let i = 0; i + 1 < pool.length; i += 2) {
-          matchups.push({
-            id: `m_${Date.now()}_r1_${i}`,
-            t1Id: pool[i].id,
-            t2Id: pool[i + 1].id,
-            winnerId: null,
-            phase: "round1",
-            matchType: "round1",
-            benefitMode: "0v0",
-            bracketLabel: `Ronda 1 - 0v0 • Partida ${matchups.length + 1}`
-          });
+        if (seeded) {
+          for (let i = 0; i < pool.length / 2; i++) {
+            const hi = pool[i];
+            const lo = pool[pool.length - 1 - i];
+            matchups.push({
+              id: `m_${Date.now()}_r1_s${i}`,
+              t1Id: hi.id,
+              t2Id: lo.id,
+              winnerId: null,
+              phase: "round1",
+              matchType: "round1",
+              benefitMode: "0v0",
+              bracketLabel: `Ronda 1 - 0v0 • Partida ${matchups.length + 1}`
+            });
+          }
+        } else {
+          for (let i = 0; i + 1 < pool.length; i += 2) {
+            matchups.push({
+              id: `m_${Date.now()}_r1_${i}`,
+              t1Id: pool[i].id,
+              t2Id: pool[i + 1].id,
+              winnerId: null,
+              phase: "round1",
+              matchType: "round1",
+              benefitMode: "0v0",
+              bracketLabel: `Ronda 1 - 0v0 • Partida ${matchups.length + 1}`
+            });
+          }
         }
       }
 
@@ -13860,18 +14135,16 @@
       if (t.mode !== "points" || t.leagueFinalized) return 0;
       if (!Array.isArray(t.leagueMatches)) t.leagueMatches = [];
       const pairKey = (a, b) => [a, b].sort().join("|");
-      const existingPairs = new Set(t.leagueMatches.map(m => pairKey(m.t1Id, m.t2Id)));
       const playedCount = t.leagueMatches.filter(m => m.played).length;
-      let nextRound = t.leagueMatches.reduce((mx, m) => Math.max(mx, Number(m.roundIdx) || 0), 0) + 1;
+      const others = t.teams.filter(tm => tm.id !== newTeamId);
       let added = 0;
       const ts = Date.now();
-      t.teams.filter(tm => tm.id !== newTeamId).forEach((tm, idx) => {
-        if (existingPairs.has(pairKey(newTeamId, tm.id))) return;
+      const appendMatch = (xId, yId, roundIdx, suffix) => {
         t.leagueMatches.push({
-          id: `lm_late_${ts}_${idx}`,
-          roundIdx: nextRound++,
-          t1Id: tm.id,
-          t2Id: newTeamId,
+          id: `lm_late_${ts}_${suffix}`,
+          roundIdx,
+          t1Id: xId,
+          t2Id: yId,
           winnerId: null,
           played: false,
           stats: {
@@ -13880,7 +14153,32 @@
           }
         });
         added++;
-      });
+      };
+
+      if (others.length === 2) {
+        // Caso especial 2→3: la liga de 2 es una serie de 3 partidos entre ellos.
+        // Se cancelan los no jugados de la serie y el nuevo juega contra cada uno
+        // tantas veces como la serie acumulada, para igualar partidos jugados.
+        const [a, b] = others;
+        const abKey = pairKey(a.id, b.id);
+        const playedAB = t.leagueMatches.filter(m => m.played && pairKey(m.t1Id, m.t2Id) === abKey).length;
+        t.leagueMatches = t.leagueMatches.filter(m => !(pairKey(m.t1Id, m.t2Id) === abKey && !m.played));
+        let nextRound = t.leagueMatches.reduce((mx, m) => Math.max(mx, Number(m.roundIdx) || 0), 0) + 1;
+        const timesVsEach = Math.max(1, playedAB);
+        for (let k = 0; k < timesVsEach; k++) {
+          appendMatch(k % 2 ? newTeamId : a.id, k % 2 ? a.id : newTeamId, nextRound++, `a${k}`);
+          appendMatch(k % 2 ? newTeamId : b.id, k % 2 ? b.id : newTeamId, nextRound++, `b${k}`);
+        }
+        if (playedAB === 0) appendMatch(a.id, b.id, nextRound++, "ab0");
+      } else {
+        const existingPairs = new Set(t.leagueMatches.map(m => pairKey(m.t1Id, m.t2Id)));
+        let nextRound = t.leagueMatches.reduce((mx, m) => Math.max(mx, Number(m.roundIdx) || 0), 0) + 1;
+        others.forEach((tm, idx) => {
+          if (existingPairs.has(pairKey(newTeamId, tm.id))) return;
+          appendMatch(tm.id, newTeamId, nextRound++, idx);
+        });
+      }
+
       const teamObj = t.teams.find(tm => tm.id === newTeamId);
       if (teamObj) teamObj.joinedLateAtPlayed = playedCount;
       return added;
@@ -21237,6 +21535,18 @@
           </div>
           <ul class="space-y-2.5 text-xs sm:text-sm text-amber-50/90 leading-relaxed">
             <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-sky-400/60 bg-sky-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-200">🏆 Quinto v45</span>
+              <span><strong>Al llegar el 5.º equipo con la Liga empezada, tú eliges:</strong> convertir a Eliminatoria sembrada por la tabla actual (corta, sin repetir partidos) o seguir en Liga añadiendo solo los cruces del nuevo. La integración tardía cubre también 2→3 (igualando partidos jugados de la serie) y 3→4, sin tocar resultados ya jugados.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-fuchsia-400/60 bg-fuchsia-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-fuchsia-200">🎚️ Fases v44</span>
+              <span><strong>Misiones y Beneficios por fase de partida:</strong> cada giro usa solo opciones válidas para el minuto actual (Temprana/Media/Tardía, automáticas por tu reloj o manuales desde el selector de fase). Eliminados los beneficios de bans/draft —aquí no se banean campeones— y rehechos los plazos absolutos como duraciones desde la aceptación.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 rounded-md border border-emerald-400/60 bg-emerald-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200">📱 Integración v43</span>
+              <span><strong>Equipo manual integrado aunque no se haya jugado aún:</strong> si el calendario de Liga ya estaba generado (aunque vaya 0/3), el equipo nuevo recibe automáticamente sus cruces pendientes contra todos, sin tocar lo ya programado. Si la Liga ya está finalizada, el alta se bloquea con aviso.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
               <span class="shrink-0 rounded-md border border-amber-400/60 bg-amber-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-100">⏰ Reloj v42</span>
               <span><strong>Reloj de Misiones ARAM, equipo tardío y puntos recalculados:</strong> cronómetro en ARAM con auto-giro en los minutos 0, 7 y 14; en Liga puedes crear un equipo a mitad de torneo y se añaden solo sus cruces pendientes sin tocar el progreso; y la Liga pasa a Victoria +110 · Derrota +80 · KDA ×10 (máx +30) · Sanción −30, recalculándose al vuelo en toda la tabla.</span>
             </li>
@@ -21637,7 +21947,7 @@
 
   <script>
     (function initChangelogModal() {
-      const APP_VERSION = "2026.S52-r13";
+      const APP_VERSION = "2026.S52-r16";
       const SEEN_KEY = "trufas_seen_version_v1";
       const modal = document.getElementById("changelogModal");
       const openBtn = document.getElementById("openChangelogBtn");
